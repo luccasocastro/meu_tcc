@@ -3,6 +3,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import reporting
 from .clustering import execution
 from .cleaning import remove_empty_rows_and_columns, remove_infinity_records
 from .config import TICKERS
@@ -19,6 +20,12 @@ def processar_dados(buscar_on_yf=False):
     else:
         df = pd.read_csv(INPUT_CSV)
 
+    # A coluna "Unnamed: 0" é só o índice salvo em CSVs antigos; não é um indicador.
+    df = df.drop(columns=[c for c in df.columns if c.startswith("Unnamed")])
+    # Mantém apenas ações da lista (ex.: BOVA11, um ETF, foi retirado) e sem repetições.
+    df = df[df["ticker"].isin(TICKERS)]
+    df = df.drop_duplicates(subset="ticker").reset_index(drop=True)
+
     df = remove_empty_rows_and_columns(df)
     df.to_csv(INPUT_CSV, index=False)
     return df
@@ -28,6 +35,7 @@ def obter_dados_completos(df, data_inicio, data_fim):
     df_valor = calcular_valorizacao(TICKERS, data_inicio, data_fim)
     df_completo = pd.merge(df, df_valor, on='ticker', how='left')
     df_completo.to_csv(OUTPUT_CSV, index=False)
+    return df_completo
 
 
 def run(buscar_on_yf=False):
@@ -40,27 +48,32 @@ def run(buscar_on_yf=False):
 
     df = remove_infinity_records(df)
 
-    index_silhouette = []
-    index_bouldin = []
+    # Cópia intocada, usada depois para o fit determinístico do relatório final —
+    # `execution` mutua o `df` que recebe ao longo do sweep.
+    df_original = df.copy()
+
+    sweep_results = []
     for i in range(1, 11):
         silhouette, bouldin = execution(
             df=df, numeric_columns=numeric_columns, step=i)
-        index_silhouette.append(silhouette)
-        index_bouldin.append(bouldin)
+        sweep_results.append(
+            {"n_features": i, "silhouette": silhouette, "bouldin": bouldin})
 
     print("\n=-=-=-=-=-=-=-=-=-=-=-=-=")
     print("Resultados finais:")
     print("=-=-=-=-=-=-=-=-=-=-=-=-=")
 
-    obter_dados_completos(df, '2019-06-06', '2024-06-06')
+    # Usa a base original (não normalizada) para que o CSV final tenha os valores reais.
+    df_completo = obter_dados_completos(df_original, '2019-06-06', '2024-06-06')
 
-    for index, sil in enumerate(index_silhouette):
-        print(f"\nSILHOUETTE ITERAÇÃO {index+1}: {sil:.5f}")
+    for r in sweep_results:
+        print(
+            f"\nN_FEATURES {r['n_features']}: SILHOUETTE {r['silhouette']:.5f}, "
+            f"BOULDIN {r['bouldin']:.5f}")
 
-    for index, bou in enumerate(index_bouldin):
-        print(f"\nBOULDIN ITERAÇÃO {index+1}: {bou:.5f}")
-
-    media_silhouette = sum(index_silhouette) / len(index_silhouette)
-    media_bouldin = sum(index_bouldin) / len(index_bouldin)
+    media_silhouette = sum(r["silhouette"] for r in sweep_results) / len(sweep_results)
+    media_bouldin = sum(r["bouldin"] for r in sweep_results) / len(sweep_results)
     print(
         f"\nMÉDIA SILHOUETTE: {media_silhouette:.5f}, MÉDIA BOULDIN: {media_bouldin:.5f}")
+
+    reporting.generate_report(df_original, numeric_columns, sweep_results, df_completo)

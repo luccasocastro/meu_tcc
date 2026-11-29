@@ -28,6 +28,7 @@ meu_tcc/
 │       ├── cleaning.py         # limpeza, tratamento de outliers e normalização
 │       ├── features.py         # seleção de features (RFE não supervisionado)
 │       ├── clustering.py       # busca de clusters com KMeans e avaliação
+│       ├── reporting.py        # gera o relatório final (KPIs, gráficos, considerações)
 │       └── pipeline.py         # orquestra todas as etapas acima
 ├── artigos-uteis/            # artigos acadêmicos usados como referência teórica
 └── LICENSE
@@ -127,12 +128,34 @@ O pipeline é executado por `src/pipeline.py:run()` e passa pelas seguintes etap
   6. Imprime no console o silhouette e o Davies-Bouldin médios de cada uma das 10 repetições, e a
      média geral final.
 
+### 6. Relatório final (`src/reporting.py`)
+
+Ao final de `run()`, `reporting.generate_report()` monta um relatório em `codigo/reports/`:
+
+1. Entre as 10 configurações testadas no sweep (etapa 4), escolhe a de **maior silhouette médio**.
+2. Refaz o clustering para essa configuração com **`clustering.fit_best_model()`** — um fit único e
+   determinístico (`random_state` fixo), diferente do sweep, que serve para produzir clusters
+   reprodutíveis e associá-los às ações (o sweep em si não guarda essa associação, só as métricas
+   médias).
+3. Junta os clusters resultantes com a valorização real de cada ação e calcula KPIs: tamanho de
+   cada cluster, valorização média/mediana/desvio-padrão por cluster, valorização média geral, e o
+   p-valor de uma ANOVA comparando valorização entre clusters.
+4. Gera 5 gráficos (`codigo/reports/figures/*.png`): silhouette/Davies-Bouldin por número de
+   features, dispersão dos clusters (PCA 2D), valorização por cluster (boxplot), tamanho dos
+   clusters e ranking de relevância das features do RFE.
+5. Escreve `codigo/reports/relatorio_final.md` com os KPIs, os gráficos, um rascunho textual
+   objetivo de **considerações finais** (com marcações `✏️` indicando onde complementar com
+   interpretação acadêmica) e uma seção fixa de **limitações** (tamanho da amostra, aleatoriedade
+   do KMeans, qualidade dos dados do `yfinance`, janela fixa de valorização).
+
 ## Dados
 
 - `codigo/data/dados_completos_e_limpos.csv` — base fundamentalista já coletada e limpa, usada
   como entrada padrão (evita reconsultar a API a cada execução).
 - `codigo/data/dados_completos_e_limpos_com_valorizacao.csv` — saída do pipeline: a mesma base
   acrescida da valorização percentual real de cada ação no período analisado.
+- `codigo/reports/relatorio_final.md` e `codigo/reports/figures/` — relatório final com KPIs,
+  gráficos e considerações, gerado automaticamente a cada execução de `python main.py`.
 
 ## Referências
 

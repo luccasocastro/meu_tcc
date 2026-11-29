@@ -57,9 +57,21 @@ The pipeline lives under `codigo/src/`, split by pipeline stage:
   every call), which is intentional given how `run()` reuses the same `df` across its 10 repeats — don't
   "fix" this without confirming with the user, since it's existing behavior baked into the current
   numbers.
+- **`reporting.py`** — `generate_report(df, numeric_columns, sweep_results, df_completo)`, called at the
+  end of `pipeline.run()`. Picks the sweep configuration (`n_features`) with the best average
+  silhouette, re-fits it once deterministically via `clustering.fit_best_model` (separate from the
+  averaging `execution` sweep — `fit_best_model` uses a fixed `random_state` so the report is
+  reproducible), merges the resulting cluster labels with real price appreciation, computes KPIs
+  (cluster sizes, appreciation stats per cluster, one-way ANOVA p-value), and writes
+  `codigo/reports/relatorio_final.md` plus 5 PNG charts under `codigo/reports/figures/` (matplotlib,
+  `Agg` backend). The "considerações finais" section is an auto-generated objective draft with `✏️`
+  markers left for the user to add their own academic interpretation — don't try to make that text
+  more conclusive/interpretive than the numbers support.
 - **`pipeline.py`** — orchestration: `processar_dados` (load + clean), `obter_dados_completos` (merge in
-  real historical price appreciation via `calcular_valorizacao`), and `run()` which ties the whole flow
-  together and is what `main.py` calls.
+  real historical price appreciation via `calcular_valorizacao`, now also returns the merged
+  `df_completo`), and `run()` which ties the whole flow together, keeps an untouched copy of the cleaned
+  `df` for `reporting.generate_report` (since `execution` mutates the `df` it's given), and is what
+  `main.py` calls.
 
 ### Data files
 
@@ -69,6 +81,9 @@ Both live in `codigo/data/`:
   cleaning.
 - `dados_completos_e_limpos_com_valorizacao.csv` — same data plus the computed price-appreciation column,
   written by `obter_dados_completos` at the end of a run.
+
+`codigo/reports/relatorio_final.md` and `codigo/reports/figures/*.png` are also generated on every run
+(by `reporting.py`) and are committed like the data CSVs, not gitignored.
 
 ### `artigos-uteis/`
 

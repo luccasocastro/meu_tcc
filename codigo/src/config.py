@@ -12,7 +12,7 @@ TICKERS = [
     "CSAN3.SA", "BRFS3.SA", "IGTI11.SA", "SEER3.SA", "CIEL3.SA",
     "AALR3.SA", "AMAR3.SA", "ALSO3.SA", "ARZZ3.SA", "BEEF3.SA",
     "BBSE3.SA", "BIDI11.SA", "BIDI3.SA", "BIDI4.SA", "BMGB4.SA",
-    "BOVA11.SA", "BPAN4.SA", "BRDT3.SA", "BRPR3.SA", "BTOW3.SA",
+    "BPAN4.SA", "BRDT3.SA", "BRPR3.SA", "BTOW3.SA",
     "CAML3.SA", "CEPE3.SA", "CGAS5.SA", "CIEL3.SA", "CLSC3.SA",
     "CMIN3.SA", "CNTO3.SA", "COGN3.SA", "CRPG5.SA", "CTSA3.SA",
     "CYRE3.SA", "DIRR3.SA", "DOHL3.SA", "ELET6.SA", "ENGI11.SA",
@@ -22,3 +22,8 @@ TICKERS = [
     "JHSF3.SA", "KLBN11.SA", "LCAM3.SA", "LIGT3.SA", "LREN3.SA",
     "SMFT3.SA"
 ]
+
+
+# Remove tickers repetidos mantendo a ordem original (a lista acima tinha duplicatas,
+# o que gerava linhas repetidas na base e inflava a contagem dos clusters).
+TICKERS = list(dict.fromkeys(TICKERS))
