@@ -22,14 +22,20 @@ meu_tcc/
 │   ├── data/
 │   │   ├── dados_completos_e_limpos.csv                  # base fundamentalista já tratada
 │   │   └── dados_completos_e_limpos_com_valorizacao.csv  # base + valorização real (saída)
+│   ├── reports/
+│   │   ├── relatorio_final.md         # relatório do experimento original
+│   │   ├── relatorio_comparativo.md   # comparação original × indicadores relativos
+│   │   ├── figures/                   # gráficos do experimento original e da comparação
+│   │   └── experimento_relativo/      # relatório e gráficos do experimento relativo
 │   └── src/
-│       ├── config.py           # lista de tickers (iBovespa)
+│       ├── config.py           # tickers (iBovespa) e os 13 indicadores relativos
 │       ├── data_collection.py  # coleta de dados via yfinance
 │       ├── cleaning.py         # limpeza, tratamento de outliers e normalização
 │       ├── features.py         # seleção de features (RFE não supervisionado)
 │       ├── clustering.py       # busca de clusters com KMeans e avaliação
 │       ├── reporting.py        # gera o relatório final (KPIs, gráficos, considerações)
 │       └── pipeline.py         # orquestra todas as etapas acima
+├── TCC2_latex/               # texto do TCC em LaTeX (tcc.tex, figuras, referências, PDF)
 ├── artigos-uteis/            # artigos acadêmicos usados como referência teórica
 └── LICENSE
 ```
@@ -100,16 +106,22 @@ O pipeline é executado por `src/pipeline.py:run()` e passa pelas seguintes etap
 
 ### 4. Busca e avaliação de clusters (`src/clustering.py`)
 
-- **`execution(df, numeric_columns, step)`** — para cada quantidade de features de 1 a 10, repete
-  10 vezes o seguinte ciclo (para suavizar a aleatoriedade da inicialização do KMeans):
+- **`execution(df, numeric_columns, step, return_details=False)`** — para cada quantidade de
+  features `i` de 1 a 10, executa o seguinte ciclo:
   1. Reaplica o ajuste de outliers e a normalização sobre o `df`.
   2. Seleciona as melhores features via `unsupervised_rfe`.
   3. Testa KMeans com `k` de 2 a 9 sobre essas features, escolhendo o `k` com melhor silhouette
      score e registrando também o índice Davies-Bouldin correspondente.
   4. Aplica o KMeans com o `k` escolhido e grava o resultado na coluna `Cluster` do `df`.
-  Retorna a média do silhouette score e do índice Davies-Bouldin das 10 repetições — duas métricas
-  padrão para avaliar qualidade de clustering sem rótulos verdadeiros (silhouette: quanto maior,
-  melhor a separação; Davies-Bouldin: quanto menor, melhor).
+
+  O KMeans usa semente fixa (`random_state = 42 + step * 10 + i`), de modo que cada execução é
+  reprodutível e as dez execuções (`step` de 1 a 10) diferem entre si pela semente. Retorna a
+  média do silhouette score e do índice Davies-Bouldin das 10 quantidades de features — duas
+  métricas padrão para avaliar qualidade de clustering sem rótulos verdadeiros (silhouette: quanto
+  maior, melhor a separação; Davies-Bouldin: quanto menor, melhor). Com `return_details=True`,
+  também devolve as métricas de cada quantidade de features, usadas na figura de variabilidade.
+- **`fit_best_model(df, numeric_columns, n_features, random_state=42)`** — ajuste único e
+  determinístico (RFE + KMeans) usado pelo relatório para associar cada ação a um cluster.
 
 ### 5. Orquestração e validação final (`src/pipeline.py`)
 
@@ -118,15 +130,19 @@ O pipeline é executado por `src/pipeline.py:run()` e passa pelas seguintes etap
 - **`run(buscar_on_yf=False)`** — função principal:
   1. Chama `processar_dados` para obter a base já limpa.
   2. Preenche valores numéricos ausentes com a mediana da coluna (em vez de descartar a linha).
-  3. Remove registros com valores infinitos remanescentes.
-  4. Roda `execution` para `n_features_to_select` de 1 a 10, coletando os pares
-     (silhouette, Davies-Bouldin) de cada configuração.
-  5. Chama `obter_dados_completos`, que calcula a valorização real de cada ticker no período de
-     2019-06-06 a 2024-06-06 (via `calcular_valorizacao`) e faz o merge com a base de dados,
-     salvando o resultado em `codigo/data/dados_completos_e_limpos_com_valorizacao.csv` — essa é a
-     base final usada para comparar os clusters encontrados com o desempenho real das ações.
-  6. Imprime no console o silhouette e o Davies-Bouldin médios de cada uma das 10 repetições, e a
-     média geral final.
+  3. Remove registros com valores infinitos remanescentes e valida a presença das colunas
+     necessárias ao ISF.
+  4. Monta, a partir de uma cópia da base, o conjunto do experimento com os 13 indicadores
+     relativos (`_preparar_dados_relativos`), falhando explicitamente se algum estiver ausente.
+  5. Roda o sweep (`_executar_sweep`, que chama `execution` com `step` de 1 a 10) para os dois
+     experimentos, coletando as médias de silhouette/Davies-Bouldin e as métricas detalhadas.
+  6. Chama `obter_dados_completos`, que obtém a valorização real de cada ticker no período de
+     2019-06-06 a 2024-06-06 e faz o merge com a base de dados, salvando o resultado em
+     `codigo/data/dados_completos_e_limpos_com_valorizacao.csv`. Quando `buscar_on_yf=False` e esse
+     CSV já contém a valorização de todos os tickers, ela é reaproveitada sem consultar a API;
+     caso contrário, é recalculada via `calcular_valorizacao`.
+  7. Calcula o ISF uma única vez (`reporting.calcular_tabela_isf`) e gera o relatório de cada
+     experimento e o relatório comparativo.
 
 ### 6. Relatório final (`src/reporting.py`)
 
@@ -138,15 +154,77 @@ Ao final de `run()`, `reporting.generate_report()` monta um relatório em `codig
    reprodutíveis e associá-los às ações (o sweep em si não guarda essa associação, só as métricas
    médias).
 3. Junta os clusters resultantes com a valorização real de cada ação e calcula KPIs: tamanho de
-   cada cluster, valorização média/mediana/desvio-padrão por cluster, valorização média geral, e o
-   p-valor de uma ANOVA comparando valorização entre clusters.
-4. Gera 5 gráficos (`codigo/reports/figures/*.png`): silhouette/Davies-Bouldin por número de
-   features, dispersão dos clusters (PCA 2D), valorização por cluster (boxplot), tamanho dos
-   clusters e ranking de relevância das features do RFE.
-5. Escreve `codigo/reports/relatorio_final.md` com os KPIs, os gráficos, um rascunho textual
+   cada cluster, valorização média/mediana/desvio-padrão por cluster e valorização média geral.
+   A comparação da valorização entre clusters inclui Shapiro-Wilk por grupo, Levene, ANOVA
+   convencional, ANOVA de Welch, Kruskal-Wallis, IC 95% (Welch) da diferença de médias, g de Hedges
+   e η².
+4. Caracteriza financeiramente os grupos (medianas de ROE, ROA, margens, liquidez e
+   dívida/patrimônio) e calcula o ISF de cada grupo e o η² do ISF (ver seção sobre o ISF abaixo).
+5. Gera os gráficos do sweep, dispersão dos clusters (PCA 2D), perfil fundamentalista médio por
+   cluster (mapa de calor), valorização e ISF por cluster (boxplots), gráfico Q-Q da valorização, variabilidade das métricas
+   nas dez execuções (média ± desvio-padrão), tamanho dos clusters e ranking de relevância das
+   features do RFE.
+6. Escreve `codigo/reports/relatorio_final.md` com os KPIs, os gráficos, um rascunho textual
    objetivo de **considerações finais** (com marcações `✏️` indicando onde complementar com
    interpretação acadêmica) e uma seção fixa de **limitações** (tamanho da amostra, aleatoriedade
    do KMeans, qualidade dos dados do `yfinance`, janela fixa de valorização).
+
+### 7. Experimento complementar com indicadores relativos
+
+Além do experimento original, `run()` executa um segundo experimento usando somente estes 13
+indicadores:
+
+| Indicador | Categoria | Coluna do Yahoo Finance |
+| --- | --- | --- |
+| ROE | Rentabilidade | `returnOnEquity` |
+| ROA | Rentabilidade | `returnOnAssets` |
+| Margem líquida | Rentabilidade | `profitMargins` |
+| Margem bruta | Eficiência operacional | `grossMargins` |
+| Margem operacional | Eficiência operacional | `operatingMargins` |
+| Dívida sobre patrimônio | Endividamento | `debtToEquity` |
+| Liquidez corrente | Liquidez | `currentRatio` |
+| Liquidez seca | Liquidez | `quickRatio` |
+| P/L | Precificação | `trailingPE` |
+| P/L projetado | Precificação | `forwardPE` |
+| P/VP | Precificação | `priceToBook` |
+| EV/EBITDA | Precificação | `enterpriseToEbitda` |
+| EV/Receita | Precificação | `enterpriseToRevenue` |
+
+O experimento usa uma cópia independente dos dados e mantém o pré-processamento, a seleção RFE,
+o K-means, as repetições e as métricas do pipeline original. As variáveis absolutas não entram
+no modelo complementar. Os resultados são gravados separadamente em
+`codigo/reports/experimento_relativo/`, e a comparação dos melhores resultados dos dois
+experimentos em `codigo/reports/relatorio_comparativo.md`; o relatório original permanece em
+`codigo/reports/relatorio_final.md`.
+
+O cache atual precisa conter os 13 indicadores. Se a execução informar que `forwardPE` (ou outro
+indicador) está ausente ou sem valores, atualize a base buscando dados no Yahoo Finance e rode o
+pipeline com `run(buscar_on_yf=True)`. O experimento falha explicitamente em vez de comparar
+silenciosamente um conjunto incompleto de variáveis.
+
+O relatório comparativo traz as melhores configurações de cada experimento, o sweep completo lado
+a lado, a caracterização financeira e o ISF dos grupos dos dois experimentos, e os testes
+estatísticos da valorização, com os gráficos `comparacao_metricas_sweep.png`,
+`comparacao_isf_clusters.png` e `comparacao_dimensoes_isf.png` em `codigo/reports/figures/`.
+
+### Índice de Solidez Financeira (ISF)
+
+O ISF (`reporting.calcular_tabela_isf`) é um índice composto exploratório, proposto neste
+trabalho, que avalia a relevância financeira dos agrupamentos. Ele é calculado sobre os 7
+indicadores abaixo depois do ajuste de outliers e da normalização Min-Max para [0, 1], feitos uma
+única vez sobre toda a amostra para que os dois experimentos usem a mesma escala:
+
+| Dimensão | Fórmula (indicadores normalizados) |
+| --- | --- |
+| Rentabilidade (R) | média de ROE e ROA |
+| Eficiência operacional (E) | média de margem líquida e margem operacional |
+| Liquidez (L) | média de liquidez corrente e liquidez seca |
+| Endividamento (D) | 1 − dívida/patrimônio |
+
+**ISF = (R + E + L + D) / 4**, com pesos iguais e resultado em [0, 1]. O ISF não é uma variável
+de clustering: serve só para caracterizar os grupos depois do agrupamento, e o η² do ISF mede
+quanto da variabilidade do índice é explicada pelos grupos. Como usa indicadores que também estão
+na base de clustering, não é uma validação externa independente.
 
 ## Dados
 
@@ -156,6 +234,12 @@ Ao final de `run()`, `reporting.generate_report()` monta um relatório em `codig
   acrescida da valorização percentual real de cada ação no período analisado.
 - `codigo/reports/relatorio_final.md` e `codigo/reports/figures/` — relatório final com KPIs,
   gráficos e considerações, gerado automaticamente a cada execução de `python main.py`.
+- `codigo/reports/experimento_relativo/` e `codigo/reports/relatorio_comparativo.md` — relatório,
+  gráficos e comparação gerados para o experimento complementar.
+- `codigo/reports/figures/perfil_fundamentalista.png`,
+  `codigo/reports/figures/variabilidade_execucoes.png` e
+  `codigo/reports/figures/solidez_financeira_isf.png` — figuras complementares do experimento
+  original; as versões do experimento relativo ficam em `codigo/reports/experimento_relativo/figures/`.
 
 ## Referências
 
