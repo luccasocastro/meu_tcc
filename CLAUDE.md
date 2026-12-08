@@ -62,11 +62,11 @@ The pipeline lives under `codigo/src/`, split by pipeline stage:
   silhouette/Davies-Bouldin scores, and returns their means over the 10 feature counts (plus per-feature-
   count details when `return_details=True`). KMeans is seeded with `random_state = 42 + step*10 + i`, so
   runs are reproducible; `pipeline.run()` calls it 10 times (`step` 1..10), the repetitions differing
-  only by seed (and by the cumulative in-place preprocessing below). Caveat: `pipeline._executar_sweep`
-  labels each repetition's result as `n_features=step`, even though `execution` already averaged over
-  feature counts 1..10 — so "best `n_features`" in the reports is really "best repetition index". The
-  true per-feature-count stats are in the `execution_metrics` details (used by the variability figure).
-  Raise this with the user before changing it, since the thesis numbers depend on it. Note:
+  only by seed (and by the cumulative in-place preprocessing below). `pipeline._executar_sweep` ignores
+  `execution`'s own averages (which mix feature counts) and builds `sweep_results` by averaging the
+  per-feature-count details over the 10 repetitions — each sweep entry is truly "n features, mean of 10
+  seeds". `reporting._melhor_configuracao` picks the best mean silhouette, breaking ties (at 4 decimals)
+  by fewest features. Note:
   `execution` mutates the `df` it's given in place (outlier clipping and normalization are reapplied on
   every call), which is intentional given how `run()` reuses the same `df` across its 10 repeats — don't
   "fix" this without confirming with the user, since it's existing behavior baked into the current

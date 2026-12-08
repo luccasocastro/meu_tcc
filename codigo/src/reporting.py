@@ -36,8 +36,12 @@ ISF_INPUT_COLUMNS = [
 ISF_DIMENSIONS = ["Rentabilidade", "Eficiencia", "Liquidez", "Endividamento"]
 
 
-def _melhor_configuracao(sweep_results):
-    return max(sweep_results, key=lambda r: r["silhouette"])
+def _melhor_configuracao(sweep_results, casas_decimais=4):
+    """Maior Silhueta média; em empate (na precisão reportada), menor nº de atributos."""
+    return max(
+        sorted(sweep_results, key=lambda r: r["n_features"]),
+        key=lambda r: round(r["silhouette"], casas_decimais),
+    )
 
 
 def calcular_tabela_isf(df_original):
@@ -254,18 +258,50 @@ def _grafico_sweep(sweep_results, melhor, path):
 
 
 def _grafico_dispersao(df_labeled, features, path):
-    if len(features) >= 2:
-        coords = PCA(n_components=2, random_state=42).fit_transform(df_labeled[features])
-    else:
-        coords = np.column_stack([df_labeled[features[0]].to_numpy(), np.zeros(len(df_labeled))])
+    if len(features) < 2:
+        _grafico_dispersao_1d(df_labeled, features[0], path)
+        return
+
+    coords = PCA(n_components=2, random_state=42).fit_transform(df_labeled[features])
 
     fig, ax = plt.subplots(figsize=(7, 6))
     scatter = ax.scatter(coords[:, 0], coords[:, 1], c=df_labeled["Cluster"], cmap="tab10", s=40)
-    ax.set_xlabel("Componente 1" if len(features) >= 2 else features[0])
-    ax.set_ylabel("Componente 2" if len(features) >= 2 else "")
-    ax.set_title("Dispersão dos clusters" + (" (redução via PCA)" if len(features) >= 2 else ""))
+    ax.set_xlabel("Componente 1")
+    ax.set_ylabel("Componente 2")
+    ax.set_title("Dispersão dos clusters (redução via PCA)")
     legend = ax.legend(*scatter.legend_elements(), title="Cluster")
     ax.add_artist(legend)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def _grafico_dispersao_1d(df_labeled, feature, path):
+    """Modelo com um único atributo: uma faixa por grupo, com leve deslocamento vertical
+    determinístico para que pontos com valores próximos não se sobreponham."""
+    clusters = sorted(df_labeled["Cluster"].unique())
+    rng = np.random.default_rng(42)
+    cmap = plt.get_cmap("tab10")
+
+    fig, ax = plt.subplots(figsize=(8, 3 + 0.6 * len(clusters)))
+    for pos, cluster in enumerate(clusters):
+        valores = df_labeled.loc[df_labeled["Cluster"] == cluster, feature].to_numpy()
+        jitter = rng.uniform(-0.15, 0.15, size=len(valores))
+        ax.scatter(
+            valores,
+            np.full(len(valores), pos) + jitter,
+            color=cmap(cluster % 10),
+            s=40,
+            alpha=0.8,
+            label=f"Grupo {cluster} ({len(valores)} ações)",
+        )
+    ax.set_yticks(range(len(clusters)))
+    ax.set_yticklabels([f"Grupo {c}" for c in clusters])
+    ax.set_ylim(-0.6, len(clusters) - 0.4)
+    ax.set_xlabel(f"{feature} (normalizado)")
+    ax.set_title("Dispersão dos clusters (modelo com um único atributo)")
+    ax.grid(axis="x", alpha=0.3)
+    ax.legend(loc="best")
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)

@@ -106,20 +106,37 @@ def _validar_colunas_isf(df):
         )
 
 
-def _executar_sweep(df, numeric_columns):
-    sweep_results = []
+def _executar_sweep(df, numeric_columns, n_repeticoes=10):
+    """Roda `execution` `n_repeticoes` vezes e agrega as métricas por número de atributos.
+
+    Cada chamada de `execution` testa de 1 a 10 atributos com uma semente diferente
+    (definida por `step`). O resultado de cada configuração do sweep é a média, nas
+    repetições, das métricas obtidas com aquela quantidade de atributos.
+    """
     execution_metrics = []
-    for i in range(1, 11):
-        silhouette, bouldin, run_metrics = execution(
+    for step in range(1, n_repeticoes + 1):
+        _, _, run_metrics = execution(
             df=df,
             numeric_columns=numeric_columns,
-            step=i,
+            step=step,
             return_details=True,
         )
-        sweep_results.append(
-            {"n_features": i, "silhouette": silhouette, "bouldin": bouldin}
-        )
-        execution_metrics.extend(run_metrics)
+        for metric in run_metrics:
+            execution_metrics.append({**metric, "repeticao": step})
+
+    agregado = (
+        pd.DataFrame(execution_metrics)
+        .groupby("n_features", sort=True)[["silhouette", "bouldin"]]
+        .mean()
+    )
+    sweep_results = [
+        {
+            "n_features": int(n_features),
+            "silhouette": float(row["silhouette"]),
+            "bouldin": float(row["bouldin"]),
+        }
+        for n_features, row in agregado.iterrows()
+    ]
     return sweep_results, execution_metrics
 
 

@@ -135,7 +135,8 @@ O pipeline é executado por `src/pipeline.py:run()` e passa pelas seguintes etap
   4. Monta, a partir de uma cópia da base, o conjunto do experimento com os 13 indicadores
      relativos (`_preparar_dados_relativos`), falhando explicitamente se algum estiver ausente.
   5. Roda o sweep (`_executar_sweep`, que chama `execution` com `step` de 1 a 10) para os dois
-     experimentos, coletando as médias de silhouette/Davies-Bouldin e as métricas detalhadas.
+     experimentos. O resultado de cada configuração do sweep é a média, nas 10 repetições, do
+     silhouette e do Davies-Bouldin obtidos com aquela quantidade de atributos.
   6. Chama `obter_dados_completos`, que obtém a valorização real de cada ticker no período de
      2019-06-06 a 2024-06-06 e faz o merge com a base de dados, salvando o resultado em
      `codigo/data/dados_completos_e_limpos_com_valorizacao.csv`. Quando `buscar_on_yf=False` e esse
@@ -148,7 +149,8 @@ O pipeline é executado por `src/pipeline.py:run()` e passa pelas seguintes etap
 
 Ao final de `run()`, `reporting.generate_report()` monta um relatório em `codigo/reports/`:
 
-1. Entre as 10 configurações testadas no sweep (etapa 4), escolhe a de **maior silhouette médio**.
+1. Entre as 10 configurações testadas no sweep (1 a 10 atributos), escolhe a de **maior silhouette
+   médio**; em caso de empate (quatro casas decimais), fica a de menos atributos.
 2. Refaz o clustering para essa configuração com **`clustering.fit_best_model()`** — um fit único e
    determinístico (`random_state` fixo), diferente do sweep, que serve para produzir clusters
    reprodutíveis e associá-los às ações (o sweep em si não guarda essa associação, só as métricas
