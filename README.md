@@ -106,22 +106,20 @@ O pipeline é executado por `src/pipeline.py:run()` e passa pelas seguintes etap
 
 ### 4. Busca e avaliação de clusters (`src/clustering.py`)
 
-- **`execution(df, numeric_columns, step, return_details=False)`** — para cada quantidade de
-  features `i` de 1 a 10, executa o seguinte ciclo:
-  1. Reaplica o ajuste de outliers e a normalização sobre o `df`.
-  2. Seleciona as melhores features via `unsupervised_rfe`.
-  3. Testa KMeans com `k` de 2 a 9 sobre essas features, escolhendo o `k` com melhor silhouette
+- **`execution(df, numeric_columns, step, return_details=False)`** — uma repetição do sweep. Aplica
+  o ajuste de outliers e a normalização **uma única vez, sobre uma cópia** do `df` (o `df` recebido
+  não é alterado) e, para cada quantidade de features `i` de 1 a 10:
+  1. Seleciona as melhores features via `unsupervised_rfe`.
+  2. Testa KMeans com `k` de 2 a 9 sobre essas features, escolhendo o `k` com melhor silhouette
      score e registrando também o índice Davies-Bouldin correspondente.
-  4. Aplica o KMeans com o `k` escolhido e grava o resultado na coluna `Cluster` do `df`.
 
-  O KMeans usa semente fixa (`random_state = 42 + step * 10 + i`), de modo que cada execução é
-  reprodutível e as dez execuções (`step` de 1 a 10) diferem entre si pela semente. Retorna a
-  média do silhouette score e do índice Davies-Bouldin das 10 quantidades de features — duas
-  métricas padrão para avaliar qualidade de clustering sem rótulos verdadeiros (silhouette: quanto
-  maior, melhor a separação; Davies-Bouldin: quanto menor, melhor). Com `return_details=True`,
-  também devolve as métricas de cada quantidade de features, usadas na figura de variabilidade.
-- **`fit_best_model(df, numeric_columns, n_features, random_state=42)`** — ajuste único e
-  determinístico (RFE + KMeans) usado pelo relatório para associar cada ação a um cluster.
+  O RFE e o KMeans usam a semente `42 + step * 10 + i`, de modo que cada execução é reprodutível e
+  as dez repetições (`step` de 1 a 10) diferem entre si apenas pela semente. O KMeans usa 10
+  inicializações (`n_init`) no sweep e no RFE; o padrão do scikit-learn (uma única inicialização)
+  deixava o resultado preso a ótimos locais dependentes da semente. Com `return_details=True`,
+  devolve as métricas, o `k`, os atributos selecionados e a semente de cada quantidade de features.
+- **`fit_best_model(df, numeric_columns, n_features, random_state=42)`** — ajuste único (RFE +
+  KMeans com 50 inicializações) usado pelo relatório para associar cada ação a um cluster.
 
 ### 5. Orquestração e validação final (`src/pipeline.py`)
 
@@ -151,10 +149,11 @@ Ao final de `run()`, `reporting.generate_report()` monta um relatório em `codig
 
 1. Entre as 10 configurações testadas no sweep (1 a 10 atributos), escolhe a de **maior silhouette
    médio**; em caso de empate (quatro casas decimais), fica a de menos atributos.
-2. Refaz o clustering para essa configuração com **`clustering.fit_best_model()`** — um fit único e
-   determinístico (`random_state` fixo), diferente do sweep, que serve para produzir clusters
-   reprodutíveis e associá-los às ações (o sweep em si não guarda essa associação, só as métricas
-   médias).
+2. Entre as 10 repetições dessa configuração, identifica a **seleção de atributos mais frequente**
+   e a reajusta com **`clustering.fit_best_model()`**, usando a semente da sua primeira ocorrência,
+   para associar cada ação a um cluster. As demais seleções observadas são ajustadas da mesma
+   forma e reportadas numa tabela de **estabilidade e análise de sensibilidade** (frequência,
+   tamanhos dos grupos, silhouette, η² do ISF e Kruskal-Wallis).
 3. Junta os clusters resultantes com a valorização real de cada ação e calcula KPIs: tamanho de
    cada cluster, valorização média/mediana/desvio-padrão por cluster e valorização média geral.
    A comparação da valorização entre clusters inclui Shapiro-Wilk por grupo, Levene, ANOVA

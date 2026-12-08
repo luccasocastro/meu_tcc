@@ -57,28 +57,28 @@ The pipeline lives under `codigo/src/`, split by pipeline stage:
   finds the best `k` for KMeans (via silhouette score) over the current feature subset, then drops the
   feature(s) whose removal improves/least-hurts the silhouette score, until `n_features_to_select`
   remains.
-- **`clustering.py`** — `execution(df, numeric_columns, step, return_details=False)`, which for
-  `n_features_to_select` from 1 to 10 runs the RFE + KMeans (`k` from 2 to 9) search, tracking the best
-  silhouette/Davies-Bouldin scores, and returns their means over the 10 feature counts (plus per-feature-
-  count details when `return_details=True`). KMeans is seeded with `random_state = 42 + step*10 + i`, so
-  runs are reproducible; `pipeline.run()` calls it 10 times (`step` 1..10), the repetitions differing
-  only by seed (and by the cumulative in-place preprocessing below). `pipeline._executar_sweep` ignores
-  `execution`'s own averages (which mix feature counts) and builds `sweep_results` by averaging the
-  per-feature-count details over the 10 repetitions — each sweep entry is truly "n features, mean of 10
-  seeds". `reporting._melhor_configuracao` picks the best mean silhouette, breaking ties (at 4 decimals)
-  by fewest features. Note:
-  `execution` mutates the `df` it's given in place (outlier clipping and normalization are reapplied on
-  every call), which is intentional given how `run()` reuses the same `df` across its 10 repeats — don't
-  "fix" this without confirming with the user, since it's existing behavior baked into the current
-  numbers. `fit_best_model` is the separate single deterministic fit (RFE + KMeans, `random_state=42`)
-  used by the reports to assign each stock to a cluster.
+- **`clustering.py`** — `execution(df, numeric_columns, step, return_details=False)` is one sweep
+  repetition: it preprocesses a COPY of `df` once (`_preprocessar`: outlier clipping + Min-Max; the
+  caller's `df` is not mutated), then for `n_features_to_select` 1..10 runs the RFE + KMeans (`k` 2..9)
+  search with `seed = 42 + step*10 + i` applied to both RFE and KMeans. Details (`return_details=True`)
+  include per-feature-count metrics, `k`, the selected `features` and the `seed`. `pipeline.run()` calls
+  it 10 times (`step` 1..10), so repetitions differ only by seed. `pipeline._executar_sweep` builds
+  `sweep_results` by averaging the per-feature-count details over the 10 repetitions (each entry is
+  "n features, mean of 10 seeds"); `reporting._melhor_configuracao` picks the best mean silhouette,
+  breaking ties (4 decimals) by fewest features. KMeans uses explicit `n_init`: `N_INIT_SWEEP = 10` in the
+  sweep and RFE, `N_INIT_FINAL = 50` in the final fit — sklearn's default `"auto"` (a single init) got
+  stuck in seed-dependent local optima, so don't drop these. `fit_best_model(..., random_state)` is the
+  single fit the reports use to assign stocks to clusters (its RFE uses `N_INIT_SWEEP` so it reproduces
+  the sweep's selection for the same seed).
 - **`reporting.py`** — `generate_report(df, numeric_columns, sweep_results, df_completo, ...)`, called once
   per experiment at the end of `pipeline.run()` (optional args set the output path/figures dir/title,
   the indicator table, `execution_metrics` and the shared `isf_base`); it returns a KPI summary dict.
   Picks the sweep configuration (`n_features`) with the best average
-  silhouette, re-fits it once deterministically via `clustering.fit_best_model` (separate from the
-  averaging `execution` sweep — `fit_best_model` uses a fixed `random_state` so the report is
-  reproducible), merges the resulting cluster labels with real price appreciation, computes KPIs
+  silhouette; among that configuration's 10 repetitions it takes the MOST FREQUENT selected feature set
+  (`_selecoes_da_configuracao`) and re-fits it via `clustering.fit_best_model` with the seed of its first
+  occurrence (raising if the refit doesn't reproduce that selection). Every other observed selection is
+  fitted the same way as a sensitivity analysis (`kpis["estabilidade"]`: frequency, k, sizes, silhouette,
+  η² of the ISF, Kruskal-Wallis p). It then merges the resulting cluster labels with real price appreciation, computes KPIs
   (cluster sizes, appreciation stats per cluster; Shapiro-Wilk, Levene, one-way ANOVA, Welch ANOVA,
   Kruskal-Wallis, Welch 95% CI, Hedges' g, η²), characterizes clusters financially with the ISF, and
   writes the Markdown report plus PNG charts (matplotlib, `Agg` backend): sweep, PCA scatter,
@@ -99,7 +99,7 @@ The pipeline lives under `codigo/src/`, split by pipeline stage:
   `buscar_on_yf=False` and it covers every ticker, else calls `calcular_valorizacao`),
   `_preparar_dados_relativos` (builds the 13-indicator dataset, raising if any is missing/empty),
   `_executar_sweep`, and `run()` which ties the whole flow together for both experiments, keeps untouched
-  copies of the cleaned dataframes for the reports (since `execution` mutates the `df` it's given), and
+  copies of the cleaned dataframes for the reports, and
   is what `main.py` calls.
 
 ### Data files

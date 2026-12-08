@@ -3,7 +3,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 
-def unsupervised_rfe(df, n_features_to_select=3, step=1, random_state=42):
+def unsupervised_rfe(df, n_features_to_select=3, step=1, random_state=42, n_init=10):
     """
     Implementação de RFE adaptado para clustering não supervisionado.
     """
@@ -15,7 +15,7 @@ def unsupervised_rfe(df, n_features_to_select=3, step=1, random_state=42):
         best_k, best_score = -1, -1
         for k in range(2, min(10, len(X_subset))):
             try:
-                kmeans = KMeans(n_clusters=k, random_state=random_state)
+                kmeans = KMeans(n_clusters=k, random_state=random_state, n_init=n_init)
                 labels = kmeans.fit_predict(X_subset)
                 score = silhouette_score(X_subset, labels)
                 if np.isnan(score):
@@ -35,7 +35,7 @@ def unsupervised_rfe(df, n_features_to_select=3, step=1, random_state=42):
             temp_features = [f for f in features if f != feature]
             try:
                 kmeans = KMeans(n_clusters=optimal_k,
-                                random_state=random_state)
+                                random_state=random_state, n_init=n_init)
                 labels = kmeans.fit_predict(X[temp_features])
                 score = silhouette_score(X[temp_features], labels)
                 if np.isnan(score):

@@ -36,12 +36,44 @@ ISF_INPUT_COLUMNS = [
 ISF_DIMENSIONS = ["Rentabilidade", "Eficiencia", "Liquidez", "Endividamento"]
 
 
+COR_SILHUETA = "tab:blue"
+COR_DB = "tab:orange"
+COR_DESTAQUE = "tab:green"
+COR_NEUTRA = "0.55"
+
+
+def _eixo_atributos(ax, n_features):
+    ax.set_xticks(list(n_features))
+    ax.set_xlabel("Número de atributos selecionados pelo RFE")
+    ax.grid(alpha=0.25)
+
+
 def _melhor_configuracao(sweep_results, casas_decimais=4):
     """Maior Silhueta média; em empate (na precisão reportada), menor nº de atributos."""
     return max(
         sorted(sweep_results, key=lambda r: r["n_features"]),
         key=lambda r: round(r["silhouette"], casas_decimais),
     )
+
+
+def _selecoes_da_configuracao(execution_metrics, n_features):
+    """Agrupa as seleções do RFE nas repetições de uma configuração.
+
+    Retorna uma lista ordenada por frequência (empate: a que apareceu primeiro), cada item
+    com o conjunto de atributos, a frequência, as repetições e a semente da primeira
+    ocorrência — usada para reproduzir exatamente aquela seleção no ajuste final.
+    """
+    selecoes = {}
+    for m in execution_metrics:
+        if m["n_features"] != n_features:
+            continue
+        chave = tuple(m["features"])
+        item = selecoes.setdefault(
+            chave, {"features": list(chave), "frequencia": 0, "repeticoes": [], "seed": m["seed"]}
+        )
+        item["frequencia"] += 1
+        item["repeticoes"].append(m.get("repeticao"))
+    return sorted(selecoes.values(), key=lambda x: (-x["frequencia"], x["repeticoes"][0]))
 
 
 def calcular_tabela_isf(df_original):
@@ -232,26 +264,20 @@ def _grafico_sweep(sweep_results, melhor, path):
     silhouette = [r["silhouette"] for r in sweep_results]
     bouldin = [r["bouldin"] for r in sweep_results]
 
-    fig, ax1 = plt.subplots(figsize=(8, 5))
-    ax1.plot(n_features, silhouette, marker="o", color="tab:blue", label="Silhouette (médio)")
-    ax1.set_xlabel("Número de atributos selecionados")
-    ax1.set_ylabel("Silhouette", color="tab:blue")
-    ax1.tick_params(axis="y", labelcolor="tab:blue")
-    ax1.axvline(
-        melhor["n_features"],
-        color="gray",
-        linestyle="--",
-        alpha=0.6,
-        label="Configuração escolhida",
-    )
-
-    ax2 = ax1.twinx()
-    ax2.plot(n_features, bouldin, marker="s", color="tab:orange", label="Davies-Bouldin (médio)")
-    ax2.set_ylabel("Davies-Bouldin", color="tab:orange")
-    ax2.tick_params(axis="y", labelcolor="tab:orange")
-
-    fig.suptitle("Qualidade do clustering por número de atributos (médias do sweep)")
-    fig.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=3)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    for ax, valores, cor, marcador, titulo in [
+        (ax1, silhouette, COR_SILHUETA, "o", "Silhueta média (maior = melhor)"),
+        (ax2, bouldin, COR_DB, "s", "Davies-Bouldin médio (menor = melhor)"),
+    ]:
+        ax.plot(n_features, valores, marker=marcador, color=cor, linewidth=2, markersize=7)
+        ax.axvline(melhor["n_features"], color=COR_NEUTRA, linestyle="--", linewidth=1.2,
+                   label=f"Configuração escolhida ({melhor['n_features']} atributo(s))")
+        ax.set_title(titulo)
+        _eixo_atributos(ax, n_features)
+        ax.legend(loc="best")
+    ax1.set_ylabel("Silhueta")
+    ax2.set_ylabel("Davies-Bouldin")
+    fig.suptitle("Qualidade do agrupamento por número de atributos (médias de 10 repetições)")
     fig.tight_layout()
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
@@ -312,11 +338,22 @@ def _grafico_valorizacao(df_merged, path):
     dados = [df_merged.loc[df_merged["Cluster"] == c, VALORIZACAO_COL].dropna() for c in clusters]
 
     fig, ax = plt.subplots(figsize=(7, 5))
-    ax.boxplot(dados, tick_labels=[f"Grupo {c}" for c in clusters])
-    ax.axhline(df_merged[VALORIZACAO_COL].mean(), color="gray", linestyle="--", label="Média geral")
+    ax.boxplot(
+        dados,
+        tick_labels=[f"Grupo {c}\n(n={len(v)})" for c, v in zip(clusters, dados)],
+        showmeans=True,
+        meanprops={"marker": "D", "markerfacecolor": "white", "markeredgecolor": "black",
+                   "markersize": 8},
+        medianprops={"color": COR_DB, "linewidth": 2},
+    )
+    ax.axhline(df_merged[VALORIZACAO_COL].mean(), color=COR_NEUTRA, linestyle="--",
+               label="Média geral")
+    ax.plot([], [], "D", color="white", markeredgecolor="black", label="Média do grupo")
+    ax.plot([], [], color=COR_DB, linewidth=2, label="Mediana do grupo")
     ax.set_ylabel("Valorização (%)")
     ax.set_title("Valorização histórica por grupo (2019–2024)")
-    ax.legend()
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend(loc="upper right")
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -342,25 +379,36 @@ def _grafico_tamanho_clusters(df_merged, path):
     contagem = df_merged["Cluster"].value_counts().sort_index()
 
     fig, ax = plt.subplots(figsize=(7, 5))
-    ax.bar([f"Grupo {c}" for c in contagem.index], contagem.values, color="tab:blue")
+    barras = ax.bar([f"Grupo {c}" for c in contagem.index], contagem.values,
+                    color=COR_SILHUETA, width=0.6)
+    ax.bar_label(barras, labels=[f"{v} ações" for v in contagem.values], padding=3)
     ax.set_ylabel("Número de ações")
+    ax.set_ylim(0, contagem.max() * 1.12)
     ax.set_title("Tamanho de cada grupo")
+    ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
 
 
 def _grafico_ranking_features(features_ranking, features_finais, path):
+    """Ordem de eliminação do RFE (posição ordinal, não magnitude de importância)."""
     ordem = list(features_ranking) + list(features_finais)
     posicoes = list(range(1, len(ordem) + 1))
-    cores = ["tab:gray"] * len(features_ranking) + ["tab:green"] * len(features_finais)
+    n_elim = len(features_ranking)
 
-    fig, ax = plt.subplots(figsize=(8, max(4, len(ordem) * 0.4)))
-    ax.barh(posicoes, posicoes, color=cores)
+    fig, ax = plt.subplots(figsize=(8, max(4, len(ordem) * 0.38)))
+    ax.scatter(posicoes[:n_elim], posicoes[:n_elim], color=COR_NEUTRA, s=60, zorder=3,
+               label="Eliminado pelo RFE")
+    ax.scatter(posicoes[n_elim:], posicoes[n_elim:], color=COR_DESTAQUE, s=90, zorder=3,
+               label="Selecionado (modelo final)")
     ax.set_yticks(posicoes)
     ax.set_yticklabels(ordem)
-    ax.set_xlabel("Posição no ranking de relevância (maior = mais relevante)")
-    ax.set_title("Relevância dos atributos (RFE não supervisionado)")
+    ax.set_xticks(posicoes)
+    ax.set_xlabel("Etapa de eliminação (1 = primeiro eliminado; última = permaneceu)")
+    ax.grid(alpha=0.25)
+    ax.legend(loc="lower right")
+    ax.set_title("Ordem de eliminação dos atributos pelo RFE não supervisionado")
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -382,7 +430,7 @@ def _grafico_perfil_fundamentalista(df, df_labeled, numeric_columns, path):
     fig, ax = plt.subplots(
         figsize=(max(8, profile.shape[1] * 1.5), max(5, profile.shape[0] * 0.38))
     )
-    image = ax.imshow(profile.to_numpy(), aspect="auto", cmap="viridis", vmin=0, vmax=1)
+    image = ax.imshow(profile.to_numpy(), aspect="auto", cmap="Blues", vmin=0, vmax=1)
     ax.set_xticks(range(profile.shape[1]))
     ax.set_xticklabels([f"Grupo {cluster}" for cluster in profile.columns])
     ax.set_yticks(range(profile.shape[0]))
@@ -420,37 +468,19 @@ def _grafico_variabilidade_execucoes(execution_metrics, path):
         )
 
     n_features = statistics.index.to_numpy()
-    fig, ax1 = plt.subplots(figsize=(9, 5))
-    ax1.errorbar(
-        n_features,
-        statistics["silhouette_mean"],
-        yerr=statistics["silhouette_std"],
-        marker="o",
-        capsize=4,
-        color="tab:blue",
-        label="Silhouette (média ± 1 desvio-padrão)",
-    )
-    ax1.set_xlabel("Número de indicadores selecionados pelo RFE")
-    ax1.set_ylabel("Silhouette", color="tab:blue")
-    ax1.tick_params(axis="y", labelcolor="tab:blue")
-
-    ax2 = ax1.twinx()
-    ax2.errorbar(
-        n_features,
-        statistics["bouldin_mean"],
-        yerr=statistics["bouldin_std"],
-        marker="s",
-        capsize=4,
-        color="tab:orange",
-        label="Davies-Bouldin (média ± 1 desvio-padrão)",
-    )
-    ax2.set_ylabel("Davies-Bouldin", color="tab:orange")
-    ax2.tick_params(axis="y", labelcolor="tab:orange")
-
-    handles1, labels1 = ax1.get_legend_handles_labels()
-    handles2, labels2 = ax2.get_legend_handles_labels()
-    ax1.legend(handles1 + handles2, labels1 + labels2, loc="best")
-    ax1.set_title("Variabilidade das métricas nas dez execuções")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    for ax, media, desvio, cor, marcador, titulo, rotulo in [
+        (ax1, "silhouette_mean", "silhouette_std", COR_SILHUETA, "o",
+         "Silhueta (média ± 1 desvio-padrão)", "Silhueta"),
+        (ax2, "bouldin_mean", "bouldin_std", COR_DB, "s",
+         "Davies-Bouldin (média ± 1 desvio-padrão)", "Davies-Bouldin"),
+    ]:
+        ax.errorbar(n_features, statistics[media], yerr=statistics[desvio], marker=marcador,
+                    color=cor, linewidth=2, markersize=7, capsize=4)
+        ax.set_title(titulo)
+        ax.set_ylabel(rotulo)
+        _eixo_atributos(ax, n_features)
+    fig.suptitle("Variabilidade das métricas nas dez repetições")
     fig.tight_layout()
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
@@ -484,19 +514,17 @@ def _grafico_comparacao_metricas_sweep(original_sweep, relative_sweep, path):
 
     ax1.plot(n_orig, sil_orig, marker="o", color="tab:blue", label="Experimento original")
     ax1.plot(n_rel, sil_rel, marker="s", color="tab:green", label="Indicadores relativos")
-    ax1.set_title("Índice de Silhueta médio")
-    ax1.set_xlabel("Número de atributos selecionados")
-    ax1.set_ylabel("Silhouette")
+    ax1.set_title("Índice de Silhueta médio (maior = melhor)")
+    _eixo_atributos(ax1, n_orig)
+    ax1.set_ylabel("Silhueta")
     ax1.set_ylim(0, 0.85)
-    ax1.grid(alpha=0.25)
     ax1.legend()
 
     ax2.plot(n_orig, db_orig, marker="o", color="tab:blue", label="Experimento original")
     ax2.plot(n_rel, db_rel, marker="s", color="tab:green", label="Indicadores relativos")
-    ax2.set_title("Índice de Davies-Bouldin médio")
-    ax2.set_xlabel("Número de atributos selecionados")
+    ax2.set_title("Índice de Davies-Bouldin médio (menor = melhor)")
+    _eixo_atributos(ax2, n_orig)
     ax2.set_ylabel("Davies-Bouldin")
-    ax2.grid(alpha=0.25)
     ax2.legend()
 
     fig.suptitle("Comparação das métricas internas entre os experimentos")
@@ -539,10 +567,16 @@ def _grafico_comparacao_dimensoes_isf(original_summary, relative_summary, path):
             )
 
     matrix = np.array(cols).T
-    row_labels = ["Rentabilidade (R)", "Eficiência (E)", "Liquidez (L)", "Endividamento (D)", "ISF"]
+    row_labels = [
+        "Rentabilidade (R)",
+        "Eficiência (E)",
+        "Liquidez (L)",
+        "Baixo endividamento (D)",
+        "ISF",
+    ]
 
     fig, ax = plt.subplots(figsize=(max(7, len(cols) * 1.6), 4.8))
-    im = ax.imshow(matrix, cmap="viridis", aspect="auto", vmin=0, vmax=1)
+    im = ax.imshow(matrix, cmap="Blues", aspect="auto", vmin=0, vmax=1)
     ax.set_xticks(range(len(col_labels)))
     ax.set_xticklabels(col_labels)
     ax.set_yticks(range(len(row_labels)))
@@ -550,9 +584,9 @@ def _grafico_comparacao_dimensoes_isf(original_summary, relative_summary, path):
     for i in range(matrix.shape[0]):
         for j in range(matrix.shape[1]):
             val = matrix[i, j]
-            text_color = "white" if val < 0.55 else "black"
+            text_color = "white" if val > 0.6 else "black"
             ax.text(j, i, f"{val:.3f}", ha="center", va="center", color=text_color, fontweight="bold")
-    ax.set_title("Média das dimensões financeiras e do ISF por grupo")
+    ax.set_title("Média das dimensões financeiras e do ISF por grupo\n(maior = mais sólido; D = 1 − dívida/patrimônio)")
     cbar = fig.colorbar(im, ax=ax)
     cbar.set_label("Escala normalizada (0–1)")
     fig.tight_layout()
@@ -763,7 +797,7 @@ Gerado automaticamente em {datetime.now().strftime('%d/%m/%Y %H:%M')}.
 
 ## Modelo final selecionado
 
-- **Atributos utilizados:** {', '.join(kpis['features_final'])}
+- **Atributos utilizados:** {', '.join(kpis['features_final'])} (selecionados em {kpis['frequencia_final']} de {kpis['n_repeticoes']} repetições)
 - **Número de grupos (k):** {kpis['k_final']}
 - **Silhouette:** {kpis['silhouette_final']:.4f}
 - **Davies-Bouldin:** {kpis['bouldin_final']:.4f}
@@ -771,6 +805,22 @@ Gerado automaticamente em {datetime.now().strftime('%d/%m/%Y %H:%M')}.
 {tickers_md}
 
 ![Dispersão dos grupos]({chart_files['dispersao']})
+
+## Estabilidade da seleção de atributos e análise de sensibilidade
+
+Nas {kpis['n_repeticoes']} repetições da configuração escolhida, o RFE produziu as seleções
+abaixo. O modelo final usa a seleção mais frequente; as demais foram ajustadas da mesma forma
+como análise de sensibilidade.
+
+{_tabela_markdown(
+        ["Atributos", "Frequência", "k", "Tamanhos dos grupos", "Silhouette", "Davies-Bouldin",
+         "Eta² do ISF", "Kruskal-Wallis (p)", "Modelo final"],
+        [[", ".join(e["features"]), f"{e['frequencia']}/{kpis['n_repeticoes']}", e["k"],
+          " / ".join(str(t) for t in e["tamanhos"]), f"{e['silhouette']:.4f}",
+          f"{e['bouldin']:.4f}", f"{e['eta2_isf']:.4f}", _fmt(e["kruskal_p"]),
+          "sim" if e["modelo_final"] else ""]
+         for e in kpis["estabilidade"]],
+    )}
 
 ![Tamanho de cada grupo]({chart_files['tamanho']})
 
@@ -837,7 +887,44 @@ def generate_report(
     figures_dir.mkdir(parents=True, exist_ok=True)
 
     melhor = _melhor_configuracao(sweep_results)
-    resultado_final = fit_best_model(df, numeric_columns, n_features=melhor["n_features"])
+    df_isf_base = isf_base if isf_base is not None else calcular_tabela_isf(df_completo)
+
+    # O modelo final reproduz a seleção de atributos MAIS FREQUENTE nas repetições da melhor
+    # configuração (usando a semente da sua primeira ocorrência), para que represente o sweep.
+    selecoes = _selecoes_da_configuracao(execution_metrics or [], melhor["n_features"])
+    seed_final = selecoes[0]["seed"] if selecoes else 42
+    resultado_final = fit_best_model(
+        df, numeric_columns, n_features=melhor["n_features"], random_state=seed_final
+    )
+    if selecoes and resultado_final["features"] != selecoes[0]["features"]:
+        raise RuntimeError(
+            "O ajuste final não reproduziu a seleção mais frequente do sweep: "
+            f"{resultado_final['features']} != {selecoes[0]['features']}"
+        )
+
+    # Análise de sensibilidade: um ajuste para cada seleção distinta observada no sweep.
+    estabilidade = []
+    for sel in selecoes:
+        r = resultado_final if sel is selecoes[0] else fit_best_model(
+            df, numeric_columns, n_features=melhor["n_features"], random_state=sel["seed"]
+        )
+        merged_sel = pd.merge(
+            r["df_labeled"], df_completo[["ticker", VALORIZACAO_COL]], on="ticker", how="left"
+        )
+        fin_sel = _caracterizacao_financeira(df_completo, r["df_labeled"], df_isf_base)
+        st_sel = _analise_estatistica_valorizacao(merged_sel)
+        estabilidade.append({
+            "features": r["features"],
+            "frequencia": sel["frequencia"],
+            "k": r["k"],
+            "tamanhos": merged_sel["Cluster"].value_counts().sort_index().tolist(),
+            "silhouette": r["silhouette"],
+            "bouldin": r["davies_bouldin"],
+            "eta2_isf": fin_sel["eta2_isf"],
+            "kruskal_p": st_sel["kruskal"]["p"],
+            "anova_p": st_sel["anova"]["p"],
+            "modelo_final": sel is selecoes[0],
+        })
 
     df_merged = pd.merge(
         resultado_final["df_labeled"],
@@ -845,7 +932,6 @@ def generate_report(
         on="ticker",
         how="left",
     )
-    df_isf_base = isf_base if isf_base is not None else calcular_tabela_isf(df_completo)
     stats_val = _analise_estatistica_valorizacao(df_merged)
     financeiro = _caracterizacao_financeira(df_completo, resultado_final["df_labeled"], df_isf_base)
 
@@ -853,6 +939,9 @@ def generate_report(
         melhor, resultado_final, df_merged, sweep_results, stats_val, financeiro
     )
     kpis["sweep_results"] = sweep_results
+    kpis["estabilidade"] = estabilidade
+    kpis["n_repeticoes"] = sum(e["frequencia"] for e in estabilidade)
+    kpis["frequencia_final"] = estabilidade[0]["frequencia"] if estabilidade else None
 
     chart_files = {
         "sweep": f"{figures_dir.name}/silhouette_davies_bouldin.png",
@@ -989,6 +1078,8 @@ def generate_comparison_report(
             ["Silhueta (ajuste final)", f"{original_summary['silhouette_final']:.4f}", f"{relative_summary['silhouette_final']:.4f}"],
             ["Davies-Bouldin (ajuste final)", f"{original_summary['bouldin_final']:.4f}", f"{relative_summary['bouldin_final']:.4f}"],
             ["Número de atributos", original_summary["melhor_n_features"], relative_summary["melhor_n_features"]],
+            ["Atributos do modelo final", ", ".join(original_summary["features_final"]), ", ".join(relative_summary["features_final"])],
+            ["Frequência da seleção nas repetições", f"{original_summary['frequencia_final']}/{original_summary['n_repeticoes']}", f"{relative_summary['frequencia_final']}/{relative_summary['n_repeticoes']}"],
             ["Número de grupos", original_summary["k_final"], relative_summary["k_final"]],
             ["Maior ISF médio entre grupos", f"{max(orig_isf_means):.4f}", f"{max(rel_isf_means):.4f}"],
             ["Menor ISF médio entre grupos", f"{min(orig_isf_means):.4f}", f"{min(rel_isf_means):.4f}"],
