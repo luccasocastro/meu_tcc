@@ -1,0 +1,2811 @@
+Atue como avaliador científico e analise este documento pdf, que é um trabalho de conclusão de curso de nível de graduação. Atribua notas em diferentes critérios e aponte pontos positivos e negativos. Apresente resposta sucinta.
+Avaliação científica do TCC
+Título: Identificação de boas empresas na B3: aplicação de técnica de clustering em dados fundamentalistas
+Autor: Luccas Castro de Souza
+
+O trabalho apresenta uma pesquisa aplicada pertinente à Ciência da Computação, combinando aprendizado de máquina não supervisionado, seleção de atributos e análise fundamentalista. A proposta é adequada ao nível de graduação, embora apresente limitações metodológicas importantes.
+
+1. Avaliação por critérios
+Critério
+
+Nota (0–10)
+
+Relevância do tema
+
+9,0
+
+Clareza dos objetivos
+
+8,0
+
+Fundamentação teórica
+
+7,5
+
+Trabalhos relacionados
+
+7,0
+
+Originalidade e contribuição científica
+
+7,5
+
+Metodologia científica
+
+6,5
+
+Implementação computacional
+
+8,5
+
+Validação experimental
+
+6,0
+
+Análise e discussão dos resultados
+
+8,5
+
+Redação e organização textual
+
+8,0
+
+Nota final (média aritmética)
+
+7,65
+
+2. Pontos positivos
+Relevância interdisciplinar: integração entre aprendizado de máquina e mercado financeiro.
+
+Adaptação do RFE para seleção de atributos em aprendizado não supervisionado.
+
+Avaliação de 80 configurações experimentais, utilizando os índices de Silhueta e Davies-Bouldin.
+
+Utilização de teste estatístico para avaliar os resultados.
+
+Maturidade científica ao reconhecer que o método agrupou empresas pelo porte, e não pela qualidade dos fundamentos.
+
+Disponibilização dos principais códigos-fonte no apêndice.
+
+3. Pontos negativos
+Problema identificado
+
+Gravidade
+
+Ausência de uma definição objetiva do que constitui uma empresa com fundamentos sólidos.
+
+Alta
+
+Viés temporal (look-ahead bias), ao relacionar indicadores fundamentalistas atuais com retornos históricos de 2019 a 2024.
+
+Alta
+
+Ausência de experimentos utilizando exclusivamente indicadores fundamentalistas relativos.
+
+Alta
+
+Ausência de comparação com outros algoritmos de agrupamento e métodos de seleção de atributos.
+
+Alta
+
+Amostra reduzida, com apenas 69 ações.
+
+Moderada
+
+Presença de ações diferentes da mesma empresa, comprometendo a independência das observações.
+
+Moderada
+
+Ausência de verificação dos pressupostos da ANOVA.
+
+Moderada
+
+Trabalhos relacionados predominantemente descritivos e pouco comparativos.
+
+Moderada
+
+Possível viés de sobrevivência na seleção dos ativos.
+
+Moderada
+
+Imprecisões conceituais e financeiras na fundamentação teórica.
+
+Moderada
+
+4. Parecer final
+7,65 / 10
+Recomendado para aprovação
+O trabalho possui qualidade satisfatória para um TCC de graduação em Ciência da Computação. Seu principal mérito científico é demonstrar experimentalmente que a qualidade geométrica de um agrupamento não implica necessariamente sua relevância financeira.
+
+A principal deficiência é encerrar a investigação após identificar o problema metodológico, sem realizar novos experimentos para tentar solucioná-lo, especialmente mediante a exclusão dos indicadores de porte.
+
+O resultado negativo não desqualifica a pesquisa. Entretanto, a fragilidade da validação experimental limita a força das conclusões e o potencial de publicação científica.
+
+Recomendação: aprovação com correções metodológicas e textuais.
+
+Avaliação baseada no documento escrito, com pesos iguais entre os critérios, sem considerar a apresentação oral ou executar os códigos-fonte.
+
+Sobre o critério clareza dos objetivos, a nota foi 8,0. Proponha correção para que a nota seja maior, chegarmos a pelo menos 9,5
+Para elevar a nota de 8,0 para pelo menos 9,5, sugiro reformular os objetivos geral e específicos, tornando-os mais precisos, verificáveis e alinhados ao procedimento metodológico e à natureza exploratória da pesquisa.
+
+1. Problemas nos objetivos atuais
+O conceito de empresas com «fundamentos sólidos» não está objetivamente definido.
+
+O objetivo geral pressupõe que o método será capaz de identificar boas empresas, quando essa capacidade deveria ser objeto de investigação.
+
+Os objetivos específicos não contemplam explicitamente a seleção de atributos, as métricas de avaliação dos agrupamentos e a validação estatística.
+
+Alguns objetivos empregam termos subjetivos, como «empresas mais promissoras».
+
+Não há distinção clara entre qualidade dos fundamentos financeiros e valorização das ações.
+
+2. Proposta de reformulação
+Sugiro substituir integralmente as seções 1.1 e 1.2 pelo seguinte texto:
+
+1.1 Objetivo geral
+Investigar a capacidade de técnicas de aprendizado de máquina não supervisionado, combinadas com métodos de seleção de atributos, de identificar grupos de empresas listadas na B3 com características fundamentalistas semelhantes, avaliando se os agrupamentos obtidos permitem distinguir empresas com fundamentos financeiros sólidos e se apresentam associação com o desempenho histórico de suas ações.
+
+1.2 Objetivos específicos
+Selecionar um conjunto de ações negociadas na B3 e coletar seus respectivos indicadores fundamentalistas.
+
+Aplicar técnicas de pré-processamento dos dados, contemplando o tratamento de valores ausentes, valores atípicos e a normalização dos atributos.
+
+Adaptar o método de eliminação recursiva de atributos (RFE) ao contexto de aprendizado não supervisionado, visando identificar subconjuntos de atributos relevantes para a formação dos agrupamentos.
+
+Aplicar o algoritmo K-means, considerando diferentes quantidades de atributos e de grupos.
+
+Avaliar a qualidade dos agrupamentos obtidos por meio dos índices de Silhueta e Davies-Bouldin.
+
+Caracterizar os grupos identificados com base em seus indicadores fundamentalistas, investigando se a segmentação reflete diferenças na qualidade financeira ou no porte das empresas.
+
+Investigar, por meio de análise estatística, a existência de diferenças significativas na valorização histórica das ações pertencentes aos diferentes grupos.
+
+Identificar as potencialidades e limitações da abordagem proposta para a análise fundamentalista de empresas.
+
+3. Complementação recomendada
+Para fortalecer ainda mais a clareza científica, sugiro acrescentar, ao final da introdução e antes dos objetivos, uma questão de pesquisa explícita:
+
+Questão de pesquisa: técnicas de aprendizado de máquina não supervisionado, combinadas com métodos de seleção de atributos, são capazes de distinguir empresas com fundamentos financeiros sólidos ou tendem a agrupá-las segundo outras características, como o porte econômico?
+
+Também é necessário estabelecer, na delimitação do problema, critérios objetivos para caracterizar a solidez financeira, considerando dimensões como rentabilidade, endividamento, liquidez e geração de caixa. Esses critérios precisam ser efetivamente utilizados na análise, e não apenas mencionados.
+
+4. Reavaliação estimada
+Aspecto
+
+Versão original
+
+Versão proposta
+
+Clareza do objetivo geral
+
+8,0
+
+9,5
+
+Precisão dos objetivos específicos
+
+8,0
+
+10,0
+
+Alinhamento com a metodologia
+
+8,0
+
+10,0
+
+Verificabilidade dos objetivos
+
+7,5
+
+9,5
+
+Delimitação científica
+
+8,5
+
+9,5
+
+Média
+
+8,0
+
+9,7
+
+A principal vantagem dessa reformulação é que ela não condiciona o sucesso da pesquisa à obtenção de um resultado positivo. Demonstrar que o método não consegue distinguir empresas pela qualidade dos fundamentos também passa a constituir um resultado científico válido.
+
+A nota estimada de 9,7 pressupõe a incorporação da definição operacional de solidez financeira. A reformulação textual, isoladamente, não resolve as limitações metodológicas do trabalho.
+
+Apresente resposta com o texto a ser corrigido em latex
+Sugiro realizar três alterações no Capítulo 1 — Introdução.
+
+1. Questão de pesquisa
+Acrescentar o seguinte texto ao final da introdução, imediatamente antes da seção 1.1 Objetivo geral.
+
+Diante desse contexto, estabelece-se a seguinte questão de
+pesquisa: técnicas de aprendizado de máquina não supervisionado,
+combinadas com métodos de seleção de atributos, são capazes de
+identificar grupos de empresas com fundamentos financeiros
+sólidos ou tendem a agrupá-las segundo outras características,
+como o porte econômico?
+2. Objetivo geral
+Substituir integralmente o conteúdo da seção 1.1 Objetivo geral por:
+
+\section{Objetivo geral}
+
+Investigar a capacidade de técnicas de aprendizado de máquina
+não supervisionado, combinadas com métodos de seleção de
+atributos, de identificar grupos de empresas listadas na B3
+com características fundamentalistas semelhantes, avaliando
+se os agrupamentos obtidos permitem distinguir empresas com
+fundamentos financeiros sólidos e se apresentam associação
+com o desempenho histórico de suas ações.
+3. Objetivos específicos
+Substituir integralmente o conteúdo da seção 1.2 Objetivos específicos por:
+
+\section{Objetivos específicos}
+
+\begin{itemize}
+
+    \item Selecionar um conjunto de ações negociadas na B3
+    e coletar seus respectivos indicadores fundamentalistas.
+
+    \item Aplicar técnicas de pré-processamento dos dados,
+    contemplando o tratamento de valores ausentes, valores
+    atípicos e a normalização dos atributos.
+
+    \item Adaptar o método de eliminação recursiva de atributos
+    (RFE) ao contexto de aprendizado não supervisionado,
+    visando identificar subconjuntos de atributos relevantes
+    para a formação dos agrupamentos.
+
+    \item Aplicar o algoritmo K-means, considerando diferentes
+    quantidades de atributos e de grupos.
+
+    \item Avaliar a qualidade dos agrupamentos obtidos por
+    meio dos índices de Silhueta e Davies-Bouldin.
+
+    \item Caracterizar os grupos identificados com base em
+    seus indicadores fundamentalistas, investigando se a
+    segmentação reflete diferenças na qualidade financeira
+    ou no porte das empresas.
+
+    \item Investigar, por meio de análise estatística, a
+    existência de diferenças significativas na valorização
+    histórica das ações pertencentes aos diferentes grupos.
+
+    \item Identificar as potencialidades e limitações da
+    abordagem proposta para a análise fundamentalista
+    de empresas.
+
+\end{itemize}
+4. Delimitação do problema
+Acrescentar o seguinte parágrafo ao final da seção 1.3 Delimitação do problema:
+
+No contexto deste trabalho, a solidez dos fundamentos
+financeiros de uma empresa está associada a dimensões como
+rentabilidade, capacidade de geração de caixa, liquidez e
+nível de endividamento. Ressalta-se que o porte econômico
+de uma empresa, isoladamente, não constitui evidência
+de solidez financeira. Da mesma forma, a valorização
+histórica das ações não representa, necessariamente, uma
+medida direta da qualidade dos fundamentos empresariais.
+Assim, a análise da valorização histórica será utilizada
+como elemento complementar de avaliação dos agrupamentos,
+sem estabelecer relações de causalidade ou capacidade
+preditiva.
+Nota estimada após as correções: 9,5 a 9,7.
+
+Para atingir efetivamente essa nota, recomenda-se também estabelecer critérios mensuráveis de solidez financeira e utilizá-los na análise dos resultados. As alterações textuais melhoram substancialmente a clareza dos objetivos, mas não substituem essa definição operacional.
+
+Apresente resposta em latex dos parágrados em texto corrido
+Diante desse contexto, estabelece-se a seguinte questão de pesquisa: técnicas de aprendizado de máquina não supervisionado, combinadas com métodos de seleção de atributos, são capazes de identificar grupos de empresas com fundamentos financeiros sólidos ou tendem a agrupá-las segundo outras características, como o porte econômico?
+
+\section{Objetivo geral}
+
+Investigar a capacidade de técnicas de aprendizado de máquina não supervisionado, combinadas com métodos de seleção de atributos, de identificar grupos de empresas listadas na B3 com características fundamentalistas semelhantes, avaliando se os agrupamentos obtidos permitem distinguir empresas com fundamentos financeiros sólidos e se apresentam associação com o desempenho histórico de suas ações.
+
+\section{Objetivos específicos}
+
+\begin{itemize}
+
+    \item Selecionar um conjunto de ações negociadas na B3 e coletar seus respectivos indicadores fundamentalistas.
+
+    \item Aplicar técnicas de pré-processamento dos dados, contemplando o tratamento de valores ausentes, valores atípicos e a normalização dos atributos.
+
+    \item Adaptar o método de eliminação recursiva de atributos (RFE) ao contexto de aprendizado não supervisionado, visando identificar subconjuntos de atributos relevantes para a formação dos agrupamentos.
+
+    \item Aplicar o algoritmo K-means, considerando diferentes quantidades de atributos e de grupos.
+
+    \item Avaliar a qualidade dos agrupamentos obtidos por meio dos índices de Silhueta e Davies-Bouldin.
+
+    \item Caracterizar os grupos identificados com base em seus indicadores fundamentalistas, investigando se a segmentação reflete diferenças na qualidade financeira ou no porte das empresas.
+
+    \item Investigar, por meio de análise estatística, a existência de diferenças significativas na valorização histórica das ações pertencentes aos diferentes grupos.
+
+    \item Identificar as potencialidades e limitações da abordagem proposta para a análise fundamentalista de empresas.
+
+\end{itemize}
+Acrescentar ao final da seção 1.3 — Delimitação do problema:
+
+No contexto deste trabalho, a solidez dos fundamentos financeiros de uma empresa está associada a dimensões como rentabilidade, capacidade de geração de caixa, liquidez e nível de endividamento. Ressalta-se que o porte econômico de uma empresa, isoladamente, não constitui evidência de solidez financeira. Da mesma forma, a valorização histórica das ações não representa, necessariamente, uma medida direta da qualidade dos fundamentos empresariais. Assim, a análise da valorização histórica será utilizada como elemento complementar de avaliação dos agrupamentos, sem estabelecer relações de causalidade ou capacidade preditiva.
+Sobre os itens abaixo, proponha correção textual indicando o local exato a ser corrigido.
+
+
+Ausência de uma definição objetiva do que constitui uma empresa com fundamentos sólidos.
+
+
+Viés temporal (look-ahead bias), ao relacionar indicadores fundamentalistas atuais com retornos históricos de 2019 a 2024.
+
+As duas deficiências podem ser parcialmente tratadas por alterações textuais, sem modificar os experimentos realizados. Entretanto, é necessário distinguir a correção da interpretação científica da efetiva correção metodológica.
+
+Apresento as alterações em LaTeX, indicando os locais exatos no PDF original.
+
+1. Ausência de uma definição objetiva de empresa com fundamentos sólidos
+Alteração 1 — Seção 2.2, Dados fundamentalistas (página 16)
+Local: imediatamente antes do parágrafo que começa com:
+
+Nas próximas seções são apresentados alguns dos principais indicadores fundamentalistas...
+
+Inserir:
+
+No contexto deste trabalho, a solidez dos fundamentos financeiros de uma empresa é caracterizada por quatro dimensões principais: rentabilidade, eficiência operacional, liquidez e endividamento. A rentabilidade é analisada por meio dos indicadores ROE e ROA; a eficiência operacional, pelas margens líquida e operacional; a liquidez, pelos índices de liquidez corrente e seca; e o endividamento, pela relação entre dívida e patrimônio líquido.
+
+Sob essa perspectiva, empresas com fundamentos financeiros mais sólidos tendem a apresentar maior rentabilidade, margens operacionais mais elevadas, capacidade adequada de honrar suas obrigações financeiras e níveis sustentáveis de endividamento. A interpretação desses indicadores deve considerar as particularidades dos setores econômicos aos quais as empresas pertencem.
+
+O porte econômico, representado por indicadores absolutos como valor de mercado, receita, EBITDA e caixa total, não constitui, isoladamente, um critério de solidez financeira. Da mesma forma, indicadores de avaliação de mercado, como P/L e P/VP, refletem aspectos relacionados à precificação das empresas, não sendo medidas diretas de sua saúde financeira.
+Alteração 2 — Seção 4.3, Modelo final e composição dos grupos (página 37)
+Local: substituir o último parágrafo da seção, iniciado na página 35 com:
+
+Os indicadores de rentabilidade e de preço, na parte inferior da Tabela 4, não foram usados pelo modelo final.
+
+Substituir por:
+
+Os indicadores de rentabilidade e de preço apresentados na parte inferior da Tabela 4 não foram utilizados pelo modelo final. Embora o Grupo 0 apresente medianas superiores de ROE e margem líquida, esses resultados fornecem apenas evidências parciais de diferenças na qualidade dos fundamentos financeiros. Uma caracterização mais abrangente exigiria a análise conjunta das dimensões de rentabilidade, eficiência operacional, liquidez e endividamento. Portanto, não é possível classificar conclusivamente um dos grupos como financeiramente superior ao outro, uma vez que a separação produzida pelo algoritmo foi predominantemente determinada pelo porte econômico das empresas.
+Essa alteração também elimina a afirmação de que a maior rentabilidade seria uma consequência indireta do porte, relação causal que não foi demonstrada pelo trabalho.
+
+Alteração 3 — Seção 5.1, Limitações (página 40)
+Local: acrescentar ao final da seção.
+
+Outra limitação refere-se à ausência de um critério quantitativo multidimensional para classificar as empresas quanto à solidez de seus fundamentos financeiros. Embora tenham sido identificadas dimensões relevantes para essa caracterização, não foram estabelecidos limiares quantitativos ou mecanismos de ponderação que permitissem determinar objetivamente a superioridade financeira de um grupo em relação aos demais.
+2. Viés temporal (look-ahead bias)
+O problema decorre da utilização de indicadores fundamentalistas coletados em um único momento para analisar a valorização das ações em um período histórico anterior. Essa comparação é válida como análise retrospectiva exploratória, mas não como validação da capacidade preditiva do modelo.
+
+Alteração 4 — Seção 3.1.2, Coleta dos dados (página 27)
+Local: imediatamente após a Equação 17, antes da seção 3.1.3.
+
+Inserir:
+
+Cabe ressaltar que os indicadores fundamentalistas correspondem às informações disponibilizadas pela fonte no momento da coleta, e não necessariamente àquelas disponíveis no início da janela histórica de valorização das ações. Dessa forma, a comparação entre os agrupamentos e o desempenho histórico possui caráter exclusivamente retrospectivo e exploratório, não constituindo uma avaliação da capacidade preditiva do modelo.
+Alteração 5 — Seção 3.1.6, Validação com a valorização real (página 30)
+Local: substituir integralmente o título e o conteúdo da seção.
+
+\subsection{Análise retrospectiva da valorização das ações}
+
+Os grupos obtidos pelo modelo final foram comparados quanto à valorização histórica das ações no período de 2019 a 2024, calculada conforme a Equação 17. Para cada grupo, foram determinadas a média, a mediana e o desvio-padrão da valorização, sendo aplicada uma análise de variância (ANOVA) de um fator para investigar a existência de diferenças entre as médias dos grupos, adotando-se um nível de significância de 5\%.
+
+Essa análise possui caráter exploratório e busca investigar se os grupos formados a partir dos indicadores fundamentalistas disponíveis no momento da coleta apresentam diferenças em relação ao desempenho histórico de suas ações. Não se pretende estabelecer relações de causalidade ou avaliar a capacidade de previsão de retornos futuros, uma vez que os indicadores utilizados no agrupamento não correspondem necessariamente às informações disponíveis no início do período analisado.
+Alteração 6 — Seção 4.4, Grupos e valorização real (página 37)
+Local: acrescentar ao final da seção, imediatamente antes da seção 4.5 — Discussão.
+
+Ressalta-se que os resultados dessa comparação devem ser interpretados exclusivamente como uma análise retrospectiva da associação entre os agrupamentos obtidos e a valorização histórica das ações. A ausência de significância estatística não permite concluir que os indicadores fundamentalistas sejam incapazes de identificar empresas com maior potencial de valorização futura, pois o delineamento experimental adotado não contempla uma avaliação preditiva temporalmente consistente.
+Alteração 7 — Seção 5.1, Limitações (páginas 39 e 40)
+Local: substituir o trecho:
+
+Os indicadores fundamentalistas refletem um único momento, enquanto a valorização foi medida em uma janela fixa de cinco anos, que pode não representar todos os ciclos do mercado.
+
+Substituir por:
+
+Uma limitação metodológica relevante está relacionada à diferença temporal entre os indicadores fundamentalistas e os dados históricos de valorização das ações. Os indicadores refletem as informações disponíveis no momento da coleta, enquanto a valorização foi calculada para o período de 2019 a 2024. Caso essa comparação fosse interpretada como uma avaliação preditiva, haveria a ocorrência de viés temporal, denominado \textit{look-ahead bias}, decorrente da utilização de informações que não estavam necessariamente disponíveis no início do período analisado. Por essa razão, os resultados devem ser interpretados exclusivamente sob uma perspectiva retrospectiva e exploratória. Uma avaliação da capacidade preditiva do método exigiria a utilização de indicadores fundamentalistas efetivamente disponíveis no início de cada janela temporal e a análise dos retornos observados posteriormente.
+Alteração 8 — Seção 5, Conclusão (página 39)
+Local: no primeiro parágrafo, substituir a expressão:
+
+e valida os grupos com a valorização real das ações no período de 2019 a 2024.
+
+Substituir por:
+
+e analisa retrospectivamente a associação entre os grupos obtidos e a valorização histórica das ações no período de 2019 a 2024.
+Recomendo também substituir a expressão «Validação com a valorização real» por «Análise retrospectiva da valorização das ações» em eventuais figuras, fluxogramas e demais ocorrências no documento.
+
+Impacto das correções na avaliação
+Deficiência
+
+Após as correções
+
+Definição conceitual de solidez financeira
+
+Resolvida
+
+Definição quantitativa de solidez financeira
+
+Parcialmente resolvida
+
+Interpretação inadequada da análise temporal
+
+Resolvida
+
+Viés temporal em uma eventual avaliação preditiva
+
+Reconhecido, mas não eliminado experimentalmente
+
+Coerência entre metodologia e conclusões
+
+Substancialmente melhorada
+
+As alterações propostas não exigem a realização de novos experimentos. Elas tornam o trabalho cientificamente mais rigoroso, preservando os resultados obtidos e evitando conclusões que extrapolem as evidências experimentais. A eliminação completa das duas deficiências, contudo, exigiria novos procedimentos metodológicos.
+
+
+TCC2_latex.pdf
+PDF
+Atue como avaliador científico e analise este documento pdf, que é um trabalho de conclusão de curso de nível de graduação. Atribua notas em diferentes critérios e aponte pontos positivos e negativos. Apresente resposta sucinta.
+
+Parecer de avaliação científica
+Trabalho: Identificação de boas empresas na B3: aplicação de técnica de clustering em dados fundamentalistas.
+
+Nível: Trabalho de Conclusão de Curso de graduação em Ciência da Computação.
+
+O trabalho apresenta uma proposta relevante, com metodologia computacional estruturada e resultados interessantes, especialmente ao evidenciar que a qualidade geométrica dos agrupamentos não implica necessariamente relevância financeira. A versão revisada apresenta avanços na clareza dos objetivos, na definição conceitual de solidez financeira e na delimitação da pesquisa.
+
+1. Avaliação por critérios
+Notas de 0 a 10, considerando o nível de exigência de um TCC de graduação e pesos iguais entre os critérios.
+
+Critério
+
+Nota
+
+Relevância do tema e justificativa
+
+9,5
+
+Clareza dos objetivos
+
+9,5
+
+Fundamentação teórica
+
+8,5
+
+Trabalhos relacionados
+
+8,0
+
+Originalidade e contribuição científica
+
+8,5
+
+Metodologia científica
+
+8,5
+
+Implementação computacional
+
+9,0
+
+Rigor experimental e estatístico
+
+7,5
+
+Análise e discussão dos resultados
+
+9,0
+
+Coerência das conclusões
+
+9,0
+
+Reprodutibilidade
+
+8,0
+
+Redação e organização textual
+
+9,0
+
+Nota geral — média aritmética
+8,67
+/ 10
+
+Classificação: Muito bom
+
+2. Pontos positivos
+Questão de pesquisa explícita e objetivos específicos bem definidos.
+
+Adaptação do RFE ao aprendizado não supervisionado, constituindo uma contribuição computacional interessante.
+
+Procedimento metodológico organizado e suficientemente detalhado.
+
+Utilização de duas métricas de avaliação dos agrupamentos e múltiplas execuções experimentais.
+
+Boa interpretação científica dos resultados, mesmo diante da não confirmação da hipótese inicial.
+
+Reconhecimento explícito das limitações metodológicas, especialmente do viés temporal.
+
+Disponibilização dos principais trechos de código-fonte.
+
+3. Pontos negativos
+Deficiência
+
+Gravidade
+
+Ausência de experimentos utilizando exclusivamente indicadores relativos
+
+Alta
+
+Ausência de um critério quantitativo para determinar a solidez financeira
+
+Alta
+
+Ausência de verificação dos pressupostos da ANOVA
+
+Alta
+
+Amostra reduzida e grupos desbalanceados
+
+Moderada
+
+Ausência de comparação com outros algoritmos de agrupamento
+
+Moderada
+
+Ausência de avaliação da estabilidade dos agrupamentos
+
+Moderada
+
+Trabalhos relacionados pouco atualizados
+
+Moderada
+
+Possível viés de sobrevivência na seleção dos ativos
+
+Moderada
+
+Duplicidade de empresas representadas por diferentes classes de ações
+
+Moderada
+
+Pequenos erros gramaticais e conceituais
+
+Baixa
+
+4. Recomendações prioritárias
+Para elevar a qualidade científica do trabalho e alcançar uma nota superior a 9,5, recomendo principalmente:
+
+Realizar um experimento adicional excluindo os indicadores absolutos de porte econômico.
+
+Comparar os resultados do K-means com pelo menos outro algoritmo de agrupamento.
+
+Verificar os pressupostos da ANOVA e considerar testes estatísticos alternativos.
+
+Avaliar a estabilidade dos agrupamentos entre diferentes execuções.
+
+Disponibilizar a base de dados original e o código-fonte completo.
+
+5. Parecer final
+Favorável à aprovação.
+
+O trabalho apresenta qualidade científica e computacional adequada ao nível de graduação. Seu principal mérito científico consiste em demonstrar, no cenário experimental avaliado, que a maximização de métricas internas de agrupamento pode produzir grupos geometricamente consistentes, mas pouco relevantes para o objetivo financeiro.
+
+As correções textuais incorporadas nesta versão melhoraram significativamente o rigor científico. Entretanto, as principais limitações remanescentes são experimentais, não podendo ser completamente resolvidas apenas com alterações textuais.
+
+A nota atribuída considera a análise do documento, sem execução independente dos códigos-fonte ou reprodução dos experimentos.
+
+Sobre os itens abaixo, proponha correção.
+
+Ausência de experimentos utilizando exclusivamente indicadores relativos
+
+Alta
+
+Ausência de um critério quantitativo para determinar a solidez financeira
+
+Alta
+
+Ausência de verificação dos pressupostos da ANOVA
+
+Alta
+As três deficiências podem ser corrigidas sem alterar substancialmente a estrutura do TCC. Entretanto, diferentemente das correções anteriores, essas exigem experimentos complementares e análises quantitativas, além de alterações textuais.
+
+Sugiro preservar os experimentos já realizados e acrescentar os procedimentos a seguir.
+
+1. Ausência de experimentos utilizando exclusivamente indicadores relativos
+Correção metodológica
+Realizar um segundo experimento utilizando exclusivamente indicadores financeiros relativos, eliminando a influência direta das variáveis absolutas associadas ao porte econômico.
+
+Dos 24 indicadores originalmente coletados, sugiro utilizar os seguintes 13:
+
+Indicador
+
+Categoria
+
+ROE
+
+Rentabilidade
+
+ROA
+
+Rentabilidade
+
+Margem líquida
+
+Rentabilidade
+
+Margem bruta
+
+Eficiência operacional
+
+Margem operacional
+
+Eficiência operacional
+
+Dívida sobre patrimônio
+
+Endividamento
+
+Liquidez corrente
+
+Liquidez
+
+Liquidez seca
+
+Liquidez
+
+P/L
+
+Precificação
+
+P/L projetado
+
+Precificação
+
+P/VP
+
+Precificação
+
+EV/EBITDA
+
+Precificação
+
+EV/Receita
+
+Precificação
+
+Manter o mesmo procedimento de pré-processamento, RFE, K-means, número de repetições e métricas de avaliação do experimento original.
+
+Correção textual em LaTeX
+Local: acrescentar uma subseção 3.1.7, ao final da seção 3.1 — Fluxo da pesquisa, após a execução do experimento.
+
+\subsection{Agrupamento utilizando indicadores relativos}
+
+Com o objetivo de investigar a influência dos indicadores de porte econômico na formação dos agrupamentos, foi realizado um experimento complementar utilizando exclusivamente indicadores financeiros relativos. Foram excluídas as variáveis expressas em valores monetários absolutos, preservando-se os indicadores de rentabilidade, eficiência operacional, liquidez, endividamento e precificação.
+
+O experimento manteve os mesmos procedimentos de pré-processamento, seleção de atributos, agrupamento e avaliação empregados no experimento original, permitindo uma análise comparativa entre as duas abordagens. Buscou-se investigar se a exclusão dos indicadores absolutos favorece a formação de grupos com características financeiras distintas, independentemente do porte econômico das empresas.
+Local dos resultados: acrescentar uma subseção 4.5 — Agrupamento utilizando indicadores relativos, antes da atual seção Discussão, que passará a ser a seção 4.6.
+
+Apresentar uma tabela comparativa:
+
+Métrica
+
+Experimento original
+
+Indicadores relativos
+
+Número de atributos disponíveis
+
+24
+
+13
+
+Número de atributos selecionados
+
+6
+
+A calcular
+
+Número de grupos
+
+2
+
+A calcular
+
+Silhueta
+
+0,6676
+
+A calcular
+
+Davies-Bouldin
+
+0,7624
+
+A calcular
+
+Composição dos grupos
+
+10 e 59
+
+A calcular
+
+Uma eventual redução do Índice de Silhueta não deve ser interpretada necessariamente como um resultado negativo. Os novos agrupamentos podem apresentar maior relevância financeira, mesmo sendo geometricamente menos separados.
+
+2. Ausência de um critério quantitativo para determinar a solidez financeira
+Correção metodológica
+Proponho desenvolver um Índice de Solidez Financeira (ISF), fundamentado nas quatro dimensões já estabelecidas na seção 2.2 do TCC.
+
+Dimensão
+
+Indicadores
+
+Peso
+
+Rentabilidade (R)
+
+ROE e ROA
+
+25%
+
+Eficiência operacional (E)
+
+Margens líquida e operacional
+
+25%
+
+Liquidez (L)
+
+Liquidez corrente e seca
+
+25%
+
+Endividamento (D)
+
+Dívida sobre patrimônio
+
+25%
+
+Após a normalização Min-Max dos indicadores, calcular:
+
+R
+=
+R
+O
+E
+′
++
+R
+O
+A
+′
+2
+R= 
+2
+ROE 
+′
+ +ROA 
+′
+ 
+​
+ 
+E
+=
+M
+L
+′
++
+M
+O
+′
+2
+E= 
+2
+ML 
+′
+ +MO 
+′
+ 
+​
+ 
+L
+=
+L
+C
+′
++
+L
+S
+′
+2
+L= 
+2
+LC 
+′
+ +LS 
+′
+ 
+​
+ 
+D
+=
+1
+−
+D
+P
+′
+D=1−DP 
+′
+ 
+O índice de solidez financeira será dado por:
+
+I
+S
+F
+=
+R
++
+E
++
+L
++
+D
+4
+ISF= 
+4
+R+E+L+D
+​
+ 
+​
+ 
+O ISF varia entre 0 e 1, sendo que valores mais elevados representam maior solidez financeira relativa, segundo os critérios adotados.
+
+Recomendo utilizar o índice para caracterizar os grupos, sem introduzi-lo como atributo do K-means.
+
+Correção textual em LaTeX
+Local: acrescentar uma subseção 3.1.8, imediatamente após a subseção proposta anteriormente.
+
+\subsection{Índice de Solidez Financeira}
+
+Com o objetivo de estabelecer um critério quantitativo para avaliar a qualidade dos fundamentos financeiros das empresas, propõe-se um Índice de Solidez Financeira (ISF), composto por quatro dimensões: rentabilidade, eficiência operacional, liquidez e endividamento.
+
+Inicialmente, os indicadores são normalizados pelo método Min-Max, de modo que seus valores pertençam ao intervalo $[0,1]$. As dimensões são calculadas conforme as seguintes equações:
+
+\begin{equation}
+R = \frac{ROE' + ROA'}{2}
+\end{equation}
+
+\begin{equation}
+E = \frac{ML' + MO'}{2}
+\end{equation}
+
+\begin{equation}
+L = \frac{LC' + LS'}{2}
+\end{equation}
+
+\begin{equation}
+D = 1 - DP'
+\end{equation}
+
+Em que $ML$ representa a margem líquida, $MO$ a margem operacional, $LC$ a liquidez corrente, $LS$ a liquidez seca e $DP$ a relação entre dívida e patrimônio líquido. O símbolo $'$ indica o valor normalizado do respectivo indicador.
+
+O Índice de Solidez Financeira é definido pela média aritmética das quatro dimensões:
+
+\begin{equation}
+ISF = \frac{R + E + L + D}{4}
+\end{equation}
+
+A atribuição de pesos iguais às dimensões constitui uma escolha metodológica exploratória, evitando privilegiar previamente uma dimensão financeira específica.
+
+O índice assume valores entre zero e um, sendo que valores mais elevados representam maior solidez financeira relativa segundo os critérios adotados. O ISF não é utilizado como atributo de entrada do algoritmo de agrupamento, mas como instrumento complementar de caracterização financeira dos grupos obtidos.
+Local dos resultados: acrescentar uma subseção 4.6 — Avaliação da solidez financeira dos grupos.
+
+Calcular, para cada grupo dos dois experimentos, a média, a mediana e o desvio-padrão do ISF.
+
+Ressalvas metodológicas: o ISF é uma proposta exploratória, não um índice financeiro consolidado na literatura. Recomenda-se normalizar os indicadores dentro de setores comparáveis, tratar separadamente empresas com patrimônio líquido negativo e considerar indicadores específicos para instituições financeiras. Além disso, como o ISF utiliza indicadores presentes na base de agrupamento, ele constitui uma avaliação complementar, e não uma validação externa independente.
+
+3. Ausência de verificação dos pressupostos da ANOVA
+Correção metodológica
+Antes de aplicar a ANOVA, devem ser avaliados seus três pressupostos fundamentais.
+
+Pressuposto
+
+Procedimento recomendado
+
+Normalidade dos resíduos
+
+Teste de Shapiro-Wilk e gráfico Q-Q
+
+Homogeneidade das variâncias
+
+Teste de Levene, centrado na mediana
+
+Independência das observações
+
+Avaliação do delineamento experimental
+
+A verificação é particularmente importante neste TCC, considerando que os grupos possuem tamanhos diferentes (10 e 59 ações), elevada dispersão e um valor extremo superior a 1.000%.
+
+Recomendo adotar o seguinte procedimento:
+
+Verificar a independência das observações
+
+Shapiro-Wilk + gráfico Q-Q + Levene
+
+Normalidade e variâncias adequadas
+
+ANOVA
+
+Variâncias heterogêneas
+
+ANOVA de Welch
+
+Não normalidade acentuada
+
+Kruskal-Wallis
+
+O procedimento pressupõe observações independentes. O teste de Kruskal-Wallis compara distribuições por postos, e não diretamente médias.
+Correção textual em LaTeX
+Local: página 32, substituir integralmente o conteúdo da seção 3.1.6 — Análise retrospectiva da valorização das ações.
+
+A versão atual contém, inclusive, dois parágrafos redundantes descrevendo a aplicação da ANOVA.
+
+\subsection{Análise retrospectiva da valorização das ações}
+
+Os grupos obtidos foram comparados quanto à valorização histórica das ações no período de 2019 a 2024. Para cada grupo, foram calculados a média, a mediana e o desvio-padrão da valorização.
+
+Previamente à aplicação da análise de variância (ANOVA), foram avaliados os pressupostos de normalidade dos resíduos, homogeneidade das variâncias e independência das observações. A normalidade foi investigada por meio do teste de Shapiro-Wilk e da inspeção de gráficos quantil-quantil (Q-Q), enquanto a homogeneidade das variâncias foi avaliada pelo teste de Levene, centrado na mediana.
+
+Quando os pressupostos da ANOVA foram considerados adequados, utilizou-se a análise de variância de um fator. Nos casos de heterogeneidade das variâncias, considerou-se a aplicação da ANOVA de Welch. Quando foram identificados desvios acentuados de normalidade, considerou-se adicionalmente o teste não paramétrico de Kruskal-Wallis, que permite investigar diferenças entre as distribuições dos grupos.
+
+Para todos os testes estatísticos, adotou-se um nível de significância de 5\%.
+
+Essa análise possui caráter exclusivamente retrospectivo e exploratório, não constituindo uma avaliação da capacidade preditiva do modelo.
+Local dos resultados: páginas 39 e 40, seção 4.4 — Grupos e valorização real.
+
+Acrescentar uma tabela com os resultados dos testes estatísticos.
+
+Teste
+
+p-valor
+
+Shapiro-Wilk — Grupo 0
+
+A calcular
+
+Shapiro-Wilk — Grupo 1
+
+A calcular
+
+Levene
+
+A calcular
+
+ANOVA convencional
+
+0,6322
+
+ANOVA de Welch
+
+A calcular
+
+Kruskal-Wallis
+
+A calcular
+
+Também recomendo calcular o tamanho do efeito e o intervalo de confiança da diferença entre as médias, evitando restringir a interpretação ao p-valor.
+
+A independência merece atenção especial: ELET3 e ELET6 representam a mesma empresa, e ações negociadas no mesmo mercado podem apresentar retornos correlacionados. A remoção de classes duplicadas reduz parte do problema, mas não garante a independência estatística. Se essa dependência não for tratada, os resultados inferenciais devem ser apresentados com ressalvas.
+
+4. Impacto estimado na avaliação do TCC
+Critério
+
+Nota atual
+
+Nota potencial
+
+Originalidade e contribuição científica
+
+8,5
+
+9,5
+
+Metodologia científica
+
+8,5
+
+9,5
+
+Implementação computacional
+
+9,0
+
+9,5
+
+Rigor experimental e estatístico
+
+7,5
+
+9,5
+
+Análise e discussão dos resultados
+
+9,0
+
+9,5
+
+Coerência das conclusões
+
+9,0
+
+9,5
+
+Considero o experimento com indicadores exclusivamente relativos a correção mais importante. O trabalho identificou um problema metodológico relevante na seleção automática de atributos. A realização de um experimento complementar permitiria investigar uma possível solução para esse problema, ampliando consideravelmente a contribuição científica do TCC.
+
+Os textos em LaTeX foram redigidos para incorporação após a execução dos procedimentos. Nenhum resultado experimental novo foi calculado, e as notas potenciais estão condicionadas à qualidade da execução e da análise dos novos experimentos.
+
+
+relatorio_comparativo.md
+Documento
+
+relatorio_final.md
+Documento
+Sobre o item 1 da resposta anterior, Ausência de experimentos utilizando exclusivamente indicadores relativos. Realizar um segundo experimento utilizando exclusivamente indicadores financeiros relativos, eliminando a influência direta das variáveis absolutas associadas ao porte econômico. Segue, anexado nos dois arquivos, os resultados do teste. 
+
+Os resultados apresentados são cientificamente interessantes e justificam a inclusão do novo experimento no TCC. Eles reforçam a constatação de que os indicadores absolutos de porte econômico favorecem a formação de agrupamentos geometricamente mais separados.
+
+Entretanto, ainda é necessário investigar se os agrupamentos baseados exclusivamente em indicadores relativos possuem maior significado financeiro, mesmo apresentando métricas internas inferiores.
+
+1. Análise comparativa dos experimentos
+Critério
+
+Original
+
+Indicadores relativos
+
+Número de atributos selecionados
+
+2
+
+10
+
+Silhueta média
+
+0,6729
+
+0,4280
+
+Davies-Bouldin médio
+
+0,6510
+
+1,0397
+
+Variação da Silhueta
+
+—
+
+−36,39%
+
+Variação do Davies-Bouldin
+
+—
+
++59,71%
+
+Dados extraídos do relatório comparativo. 
+relatorio_comparativo.md
+
+Índice de Silhueta
+Quanto maior, melhor a separação dos grupos.
+Original
+
+0,6729
+
+Relativos
+
+0,4280
+
+Davies-Bouldin
+Quanto menor, melhor a qualidade geométrica dos grupos.
+Original
+
+0,6510
+
+Relativos
+
+1,0397
+
+2. Análise do comportamento da seleção de atributos
+Experimento original
+Indicadores relativos
+
+Original
+
+Relativos
+0
+0,2
+0,4
+0,6
+0,8
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+1: Original 0,7, Relativos 0,4
+2: Original 0,7, Relativos 0,4
+3: Original 0,7, Relativos 0,4
+4: Original 0,7, Relativos 0,4
+5: Original 0,7, Relativos 0,4
+6: Original 0,7, Relativos 0,4
+7: Original 0,7, Relativos 0,4
+8: Original 0,7, Relativos 0,4
+9: Original 0,7, Relativos 0,4
+10: Original 0,7, Relativos 0,4
+Índice de Silhueta médio em função da quantidade de atributos selecionados.
+Há três observações relevantes:
+
+O experimento original apresentou valores de Silhueta praticamente constantes, independentemente da quantidade de atributos.
+
+O experimento com indicadores relativos apresentou valores inferiores em todas as configurações avaliadas.
+
+A melhor configuração do experimento relativo utilizou dez atributos, enquanto a configuração selecionada no experimento original utilizou apenas dois: caixa total e dívida total. 
+relatorio_comparativo.md
+ 
+relatorio_final.md
+
+Esses resultados sugerem que os indicadores absolutos apresentam uma estrutura de agrupamento mais facilmente identificável pelo K-means, enquanto os indicadores relativos podem representar características financeiras mais heterogêneas e multidimensionais.
+
+3. Correção textual no TCC
+Alteração 1 — Metodologia
+Local: acrescentar a subseção 3.1.7, na página 32, imediatamente antes da seção 3.2 — Ferramentas.
+
+\subsection{Agrupamento utilizando indicadores relativos}
+
+Com o objetivo de investigar a influência dos indicadores absolutos de porte econômico na formação dos agrupamentos, foi realizado um experimento complementar utilizando exclusivamente indicadores financeiros relativos. A exclusão dos indicadores absolutos buscou reduzir a influência direta do porte das empresas, permitindo investigar agrupamentos fundamentados em características de rentabilidade, eficiência operacional, liquidez, endividamento e precificação.
+
+Para possibilitar a comparação entre os experimentos, manteve-se o procedimento de seleção de atributos por meio do RFE não supervisionado, considerando configurações de um a dez atributos e utilizando os índices de Silhueta e Davies-Bouldin como métricas de avaliação. Buscou-se investigar se a exclusão dos indicadores absolutos modifica a qualidade geométrica dos agrupamentos e favorece a identificação de grupos com características financeiras distintas.
+Alteração 2 — Resultados
+Local: acrescentar a seção 4.5, imediatamente antes da atual seção 4.5 — Discussão, na página 40.
+
+\section{Agrupamento utilizando indicadores relativos}
+
+O experimento utilizando exclusivamente indicadores financeiros relativos apresentou resultados inferiores aos do experimento original em relação às métricas internas de qualidade dos agrupamentos. Enquanto a configuração selecionada no experimento original, composta por dois atributos, apresentou Índice de Silhueta médio de 0,6729 e Índice de Davies-Bouldin médio de 0,6510, a melhor configuração do experimento com indicadores relativos, composta por dez atributos, apresentou valores de 0,4280 e 1,0397, respectivamente.
+
+A exclusão dos indicadores absolutos resultou em uma redução de aproximadamente 36,39\% no Índice de Silhueta e em um aumento de aproximadamente 59,71\% no Índice de Davies-Bouldin. Esses resultados indicam que os agrupamentos baseados exclusivamente em indicadores relativos apresentaram menor qualidade geométrica segundo as métricas consideradas.
+
+Observou-se também que o experimento original apresentou valores de Silhueta relativamente estáveis para diferentes quantidades de atributos, enquanto o experimento com indicadores relativos apresentou maior variação. A melhor configuração deste último utilizou dez atributos, sugerindo que a caracterização das empresas por indicadores relativos pode envolver uma estrutura multidimensional mais complexa.
+
+Entretanto, a redução da qualidade geométrica dos agrupamentos não implica necessariamente menor relevância financeira. Os indicadores relativos representam características econômicas que não estão diretamente associadas ao porte das empresas, de modo que a interpretação dos grupos deve considerar também a natureza dos atributos utilizados e os perfis financeiros das empresas agrupadas.
+Alteração 3 — Discussão
+Local: acrescentar ao final da seção Discussão, que passará a ser a seção 4.6.
+
+A comparação entre os dois experimentos reforça a constatação de que os indicadores absolutos associados ao porte econômico favorecem a formação de agrupamentos geometricamente mais separados. Entretanto, a superioridade desses agrupamentos em relação às métricas internas não constitui evidência de superioridade quanto à identificação de empresas com fundamentos financeiros sólidos.
+
+Esses resultados evidenciam uma limitação da utilização exclusiva de métricas internas de agrupamento como critério de seleção de atributos em problemas de análise fundamentalista. A maximização do Índice de Silhueta pode favorecer atributos que representam estruturas geometricamente bem definidas, mas que não necessariamente correspondem às dimensões financeiras relevantes para o objetivo da pesquisa.
+
+Dessa forma, a avaliação dos agrupamentos deve combinar métricas computacionais de qualidade geométrica com critérios fundamentados no domínio de aplicação, evitando que a seleção de atributos seja orientada exclusivamente pela separação espacial das observações.
+Alteração 4 — Conclusão
+Local: acrescentar antes da seção 5.1 — Limitações, na página 42.
+
+O experimento complementar utilizando exclusivamente indicadores financeiros relativos demonstrou que a exclusão das variáveis absolutas de porte econômico reduziu a qualidade geométrica dos agrupamentos segundo os índices de Silhueta e Davies-Bouldin. Esse resultado reforça a necessidade de distinguir a qualidade geométrica dos agrupamentos de sua relevância no domínio financeiro.
+
+Conclui-se que a utilização exclusiva de métricas internas de agrupamento como critério de seleção de atributos pode ser insuficiente para atender aos objetivos da análise fundamentalista, sendo necessária sua complementação por critérios que representem explicitamente a qualidade dos fundamentos financeiros das empresas.
+4. Pendências identificadas nos relatórios
+Existe uma divergência importante entre os resultados do PDF anteriormente avaliado e os resultados da nova execução do experimento original.
+
+Indicador
+
+PDF anterior
+
+Nova execução
+
+Atributos selecionados
+
+6
+
+2
+
+Silhueta média
+
+0,668
+
+0,6729
+
+Davies-Bouldin médio
+
+0,762
+
+0,6510
+
+Composição dos grupos
+
+10 e 59
+
+9 e 60
+
+p-valor da ANOVA
+
+0,6322
+
+0,9250
+
+Os novos resultados constam no relatório final anexado. 
+relatorio_final.md
+ 
+relatorio_final.md
+
+É necessário atualizar os resultados do experimento original em todo o TCC, caso a nova execução seja adotada como definitiva, e verificar a origem das diferenças.
+
+Além disso, os dois arquivos enviados não incluem o relatório detalhado do experimento exclusivamente com indicadores relativos. Para completar a análise científica, ainda são necessários:
+
+Os dez atributos selecionados pelo RFE.
+
+O número de grupos obtidos.
+
+A quantidade de empresas por grupo.
+
+As medianas dos indicadores financeiros de cada grupo.
+
+A valorização histórica das ações por grupo.
+
+Os resultados dos testes estatísticos.
+
+Os índices de Silhueta e Davies-Bouldin do ajuste final.
+
+O relatório comparativo referencia esse arquivo como experimento_relativo/relatorio_final.md, mas ele não está entre os dois anexos enviados.
+
+5. Impacto na avaliação científica
+Critério
+
+Nota anterior
+
+Nota estimada
+
+Originalidade e contribuição científica
+
+8,5
+
+9,0
+
+Metodologia científica
+
+8,5
+
+9,0
+
+Rigor experimental
+
+7,5
+
+8,5
+
+Análise e discussão dos resultados
+
+9,0
+
+9,0
+
+Coerência das conclusões
+
+9,0
+
+9,0
+
+Situação da deficiência: parcialmente resolvida.
+
+O experimento complementar foi realizado, mas ainda falta demonstrar se os novos agrupamentos são financeiramente mais relevantes. A aplicação do Índice de Solidez Financeira (ISF), proposto na resposta anterior, aos grupos de ambos os experimentos seria particularmente interessante para responder a essa questão.
+
+Com isso, o TCC poderia apresentar uma contribuição científica mais relevante: investigar experimentalmente a possível divergência entre a qualidade geométrica dos agrupamentos e sua qualidade sob a perspectiva financeira.
+
+Corrija o texto proposta e inclua uma tabela comparativa dos resultados
+Apresento a versão revisada dos textos em LaTeX, incorporando uma tabela comparativa com os resultados dos dois experimentos e uma interpretação cientificamente mais rigorosa.
+
+1. Metodologia
+Local: acrescentar a subseção 3.1.7, imediatamente antes da seção 3.2 — Ferramentas.
+
+\subsection{Agrupamento utilizando indicadores relativos}
+
+Com o objetivo de investigar a influência dos indicadores absolutos de porte econômico na formação dos agrupamentos, foi realizado um experimento complementar utilizando exclusivamente indicadores financeiros relativos. A exclusão dos indicadores absolutos buscou reduzir a influência direta do porte das empresas, privilegiando características relacionadas à rentabilidade, eficiência operacional, liquidez, endividamento e precificação.
+
+Para assegurar a comparabilidade dos resultados, foram mantidos os procedimentos de pré-processamento, seleção de atributos por meio do RFE não supervisionado e agrupamento pelo algoritmo K-means empregados no experimento original. Foram avaliadas configurações contendo de um a dez atributos, utilizando os índices de Silhueta e Davies-Bouldin como métricas internas de qualidade dos agrupamentos.
+
+O objetivo desse experimento complementar foi investigar em que medida a exclusão dos indicadores absolutos modifica a qualidade geométrica dos agrupamentos, bem como avaliar as potencialidades e limitações da seleção automática de atributos baseada exclusivamente em métricas internas de agrupamento no contexto da análise fundamentalista.
+2. Resultados
+Local: acrescentar uma nova seção 4.5, imediatamente antes da atual seção 4.5 — Discussão.
+
+\section{Agrupamento utilizando indicadores relativos}
+
+A Tabela~\ref{tab:comparacao_experimentos} apresenta os resultados dos experimentos realizados considerando o conjunto original de indicadores fundamentalistas e o conjunto restrito aos indicadores financeiros relativos. Para cada quantidade de atributos, são apresentados os valores médios dos índices de Silhueta e Davies-Bouldin obtidos durante as execuções experimentais.
+
+\begin{table}[htb]
+    \centering
+    \caption{Comparação dos resultados dos experimentos com indicadores fundamentalistas originais e exclusivamente relativos.}
+    \label{tab:comparacao_experimentos}
+    \begin{tabular}{c|cc|cc}
+        \hline
+        & \multicolumn{2}{c|}{Experimento original}
+        & \multicolumn{2}{c}{Indicadores relativos} \\
+        \cline{2-5}
+        Atributos & Silhueta & Davies-Bouldin
+                  & Silhueta & Davies-Bouldin \\
+        \hline
+        1  & 0,6697 & 0,6630 & 0,3958 & 1,1145 \\
+        2  & \textbf{0,6729} & \textbf{0,6510} & 0,3828 & 1,1907 \\
+        3  & 0,6723 & 0,6557 & 0,3956 & 1,1470 \\
+        4  & 0,6729 & 0,6510 & 0,4089 & 1,1538 \\
+        5  & 0,6723 & 0,6557 & 0,3806 & 1,1072 \\
+        6  & 0,6729 & 0,6510 & 0,3919 & 1,1633 \\
+        7  & 0,6729 & 0,6510 & 0,3956 & 1,1327 \\
+        8  & 0,6682 & 0,6806 & 0,3954 & 1,1489 \\
+        9  & 0,6729 & 0,6510 & 0,3961 & 1,1887 \\
+        10 & 0,6682 & 0,6621 & \textbf{0,4280} & \textbf{1,0397} \\
+        \hline
+    \end{tabular}
+
+    \smallskip
+    \small Fonte: Elaborado pelo autor.
+\end{table}
+
+Observa-se que o experimento original apresentou resultados superiores em ambas as métricas internas para todas as quantidades de atributos avaliadas. A configuração selecionada no experimento original utilizou dois atributos, correspondentes ao caixa total e à dívida total, apresentando Índice de Silhueta médio de 0,6729 e Índice de Davies-Bouldin médio de 0,6510. Outras configurações apresentaram resultados equivalentes na precisão decimal reportada.
+
+Por outro lado, a melhor configuração do experimento utilizando exclusivamente indicadores relativos foi obtida com dez atributos, apresentando Índice de Silhueta médio de 0,4280 e Índice de Davies-Bouldin médio de 1,0397. Em comparação com a configuração selecionada no experimento original, observou-se uma redução de aproximadamente 36,4\% no Índice de Silhueta e um aumento de aproximadamente 59,7\% no Índice de Davies-Bouldin.
+
+Os resultados indicam que, nas condições experimentais avaliadas, a utilização exclusiva de indicadores relativos produziu agrupamentos com menor qualidade geométrica segundo as métricas consideradas. Além disso, enquanto o experimento original apresentou valores relativamente estáveis para diferentes quantidades de atributos, o experimento com indicadores relativos apresentou maior variação.
+
+A seleção de dez atributos na melhor configuração do experimento complementar sugere que a representação das empresas por indicadores relativos pode envolver uma estrutura multidimensional mais complexa. Entretanto, essa interpretação deve ser considerada exploratória, uma vez que a quantidade de atributos selecionados não constitui, isoladamente, uma medida da complexidade da estrutura dos dados.
+
+Ressalta-se que a redução da qualidade geométrica dos agrupamentos não implica necessariamente menor relevância financeira. Embora os indicadores relativos reduzam a influência direta das variáveis monetárias absolutas, a determinação da qualidade financeira dos grupos exige uma análise complementar dos indicadores que caracterizam as empresas pertencentes a cada agrupamento.
+Visualização da tabela proposta
+Nº de atributos
+
+Silhueta original
+
+DB original
+
+Silhueta relativo
+
+DB relativo
+
+1
+
+0,6697
+
+0,6630
+
+0,3958
+
+1,1145
+
+2
+
+0,6729
+
+0,6510
+
+0,3828
+
+1,1907
+
+3
+
+0,6723
+
+0,6557
+
+0,3956
+
+1,1470
+
+4
+
+0,6729
+
+0,6510
+
+0,4089
+
+1,1538
+
+5
+
+0,6723
+
+0,6557
+
+0,3806
+
+1,1072
+
+6
+
+0,6729
+
+0,6510
+
+0,3919
+
+1,1633
+
+7
+
+0,6729
+
+0,6510
+
+0,3956
+
+1,1327
+
+8
+
+0,6682
+
+0,6806
+
+0,3954
+
+1,1489
+
+9
+
+0,6729
+
+0,6510
+
+0,3961
+
+1,1887
+
+10
+
+0,6682
+
+0,6621
+
+0,4280
+
+1,0397
+
+Fonte: relatório comparativo dos experimentos. 
+relatorio_comparativo.md
+3. Discussão
+Local: acrescentar ao final da seção Discussão, que passará a ser a seção 4.6.
+
+A comparação entre os experimentos evidencia que a inclusão de indicadores absolutos associados ao porte econômico favoreceu a obtenção de agrupamentos geometricamente mais bem definidos. A seleção de caixa total e dívida total no experimento original reforça a interpretação de que a maximização do Índice de Silhueta pode privilegiar atributos associados à escala econômica das empresas.
+
+Por outro lado, a utilização exclusiva de indicadores relativos resultou em agrupamentos menos compactos e separados segundo as métricas internas consideradas. Uma possível explicação para esse comportamento é que empresas com características semelhantes em determinadas dimensões financeiras podem apresentar diferenças substanciais em outras dimensões, dificultando a formação de grupos geometricamente homogêneos.
+
+Esses resultados evidenciam uma limitação da utilização exclusiva de métricas internas de agrupamento como critério de seleção de atributos em problemas de análise fundamentalista. A maximização dessas métricas não garante que os atributos selecionados sejam os mais relevantes para os objetivos financeiros da pesquisa.
+
+Portanto, a avaliação dos agrupamentos deve considerar tanto sua qualidade geométrica quanto sua relevância no domínio de aplicação. A determinação de qual abordagem produz agrupamentos financeiramente mais relevantes depende da adoção de critérios quantitativos complementares capazes de caracterizar a solidez financeira das empresas.
+4. Conclusão
+Local: acrescentar imediatamente antes da seção 5.1 — Limitações.
+
+O experimento complementar utilizando exclusivamente indicadores financeiros relativos permitiu investigar a influência das variáveis absolutas de porte econômico na formação dos agrupamentos. Os resultados demonstraram que a exclusão dessas variáveis reduziu a qualidade geométrica dos agrupamentos segundo os índices de Silhueta e Davies-Bouldin, nas condições experimentais consideradas.
+
+A comparação entre os experimentos reforça a necessidade de distinguir a qualidade geométrica dos agrupamentos de sua relevância financeira. Uma configuração que maximiza as métricas internas de agrupamento não necessariamente identifica as características mais relevantes para a análise fundamentalista.
+
+Assim, uma das principais contribuições deste trabalho consiste em evidenciar experimentalmente as limitações da seleção automática de atributos orientada exclusivamente por métricas internas de agrupamento no contexto da análise fundamentalista de empresas. Os resultados sugerem que a incorporação de critérios específicos do domínio financeiro pode contribuir para a construção de métodos de agrupamento mais alinhados aos objetivos da pesquisa.
+5. Trabalhos futuros
+Local: na seção 5.2 — Trabalhos futuros, substituir o item que propõe restringir o agrupamento aos indicadores relativos, pois esse experimento já foi realizado.
+
+\item Investigar métodos de seleção de atributos que combinem métricas internas de qualidade dos agrupamentos com critérios quantitativos de solidez financeira, avaliando a possibilidade de obter agrupamentos simultaneamente consistentes sob as perspectivas geométrica e fundamentalista;
+Observação importante: os textos utilizam os resultados da nova execução do experimento original, com dois atributos selecionados, conforme os relatórios anexados. Será necessário atualizar os resultados anteriores no TCC para garantir a consistência do documento. A tabela destaca a configuração escolhida pelo relatório, embora outras configurações tenham apresentado métricas idênticas na precisão reportada. Não foram atribuídas conclusões sobre a superioridade financeira dos novos agrupamentos, pois os dados disponíveis ainda não permitem essa afirmação.
+
+Proponha figuras para os testes
+Para complementar a tabela comparativa dos experimentos, proponho três figuras principais para a seção 4.5 — Agrupamento utilizando indicadores relativos. As duas primeiras podem ser produzidas imediatamente com os resultados disponíveis.
+
+Figura 1 — Comparação do Índice de Silhueta
+
+Experimento original
+
+Indicadores relativos
+0
+0,2
+0,4
+0,6
+0,8
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+1: Experimento original 0,7, Indicadores relativos 0,4
+2: Experimento original 0,7, Indicadores relativos 0,4
+3: Experimento original 0,7, Indicadores relativos 0,4
+4: Experimento original 0,7, Indicadores relativos 0,4
+5: Experimento original 0,7, Indicadores relativos 0,4
+6: Experimento original 0,7, Indicadores relativos 0,4
+7: Experimento original 0,7, Indicadores relativos 0,4
+8: Experimento original 0,7, Indicadores relativos 0,4
+9: Experimento original 0,7, Indicadores relativos 0,4
+10: Experimento original 0,7, Indicadores relativos 0,4
+Objetivo: evidenciar a superioridade geométrica do experimento original para todas as quantidades de atributos avaliadas.
+
+Legenda em LaTeX:
+
+\caption{Comparação do Índice de Silhueta médio entre os experimentos em função da quantidade de atributos selecionados.}
+Figura 2 — Comparação do Índice de Davies-Bouldin
+
+Experimento original
+
+Indicadores relativos
+0
+0,35
+0,7
+1,05
+1,4
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+1: Experimento original 0,7, Indicadores relativos 1,1
+2: Experimento original 0,7, Indicadores relativos 1,2
+3: Experimento original 0,7, Indicadores relativos 1,1
+4: Experimento original 0,7, Indicadores relativos 1,2
+5: Experimento original 0,7, Indicadores relativos 1,1
+6: Experimento original 0,7, Indicadores relativos 1,2
+7: Experimento original 0,7, Indicadores relativos 1,1
+8: Experimento original 0,7, Indicadores relativos 1,1
+9: Experimento original 0,7, Indicadores relativos 1,2
+10: Experimento original 0,7, Indicadores relativos 1
+Objetivo: demonstrar que os resultados do Índice de Davies-Bouldin corroboram os resultados observados pelo Índice de Silhueta.
+
+Legenda em LaTeX:
+
+\caption{Comparação do Índice de Davies-Bouldin médio entre os experimentos em função da quantidade de atributos selecionados.}
+As duas figuras utilizam os dados efetivamente apresentados no relatório comparativo. 
+relatorio_comparativo.md
+
+Figura 3 — Comparação das melhores configurações
+Índice de Silhueta
+Maior é melhor
+0
+0,2
+0,4
+0,6
+0,8
+Original
+Relativos
+Original: Silhueta 0,7
+Relativos: Silhueta 0,4
+−36,4%
+Davies-Bouldin
+Menor é melhor
+0
+0,3
+0,6
+0,9
+1,2
+Original
+Relativos
+Original: Davies-Bouldin 0,7
+Relativos: Davies-Bouldin 1
++59,7%
+Objetivo: sintetizar visualmente a diferença entre as melhores configurações dos dois experimentos.
+
+Legenda em LaTeX:
+
+\caption{Comparação das métricas internas de qualidade dos agrupamentos das configurações selecionadas nos dois experimentos.}
+Figuras complementares recomendadas
+Considerando o objetivo científico do TCC, também sugiro as seguintes figuras:
+
+Figura
+
+Tipo de gráfico
+
+Relevância
+
+4 — Distribuição espacial dos agrupamentos
+
+Dispersão com projeção PCA em duas dimensões
+
+Alta
+
+5 — Perfil fundamentalista dos grupos
+
+Mapa de calor dos indicadores normalizados
+
+Muito alta
+
+6 — Valorização histórica por grupo
+
+Boxplot
+
+Alta
+
+7 — Ranking dos atributos eliminados pelo RFE
+
+Barras horizontais
+
+Alta
+
+8 — Variabilidade das métricas nas dez execuções
+
+Gráfico de linhas com barras de erro
+
+Alta
+
+9 — Solidez financeira por grupo
+
+Boxplot do ISF
+
+Muito alta
+
+Essas figuras complementares dependem dos dados detalhados do experimento relativo, que não constam nos relatórios enviados.
+
+Recomendação para a versão final do TCC
+Para evitar redundância e excesso de figuras, utilizaria prioritariamente:
+
+Figura 1: comparação da Silhueta.
+
+Figura 2: comparação do Davies-Bouldin.
+
+Figura 4: distribuição espacial dos agrupamentos.
+
+Figura 5: mapa de calor dos perfis fundamentalistas.
+
+Figura 9: comparação da solidez financeira.
+
+A Figura 3 pode ser dispensada caso a tabela comparativa já seja apresentada.
+
+As figuras 5 e 9 seriam as mais importantes do ponto de vista da contribuição científica, pois permitiriam investigar se a redução da qualidade geométrica dos agrupamentos foi acompanhada por um aumento da relevância financeira. Essa é precisamente a questão que o experimento complementar ainda precisa responder.
+
+
+TCC2_latex-2.pdf
+PDF
+Atue como avaliador científico e analise este documento pdf, que é um trabalho de conclusão de curso de nível de graduação. Atribua notas em diferentes critérios e aponte pontos positivos e negativos. Apresente resposta sucinta.
+Parecer de avaliação científica
+Trabalho: Identificação de boas empresas na B3: aplicação de técnica de clustering em dados fundamentalistas.
+
+Autor: Luccas Castro de Souza.
+
+Nível: TCC de graduação em Ciência da Computação.
+
+A nova versão apresenta evolução científica em relação à anterior, principalmente pela inclusão do experimento utilizando exclusivamente indicadores financeiros relativos. O trabalho demonstra capacidade de implementação computacional, investigação experimental e interpretação crítica dos resultados.
+
+1. Avaliação por critérios
+Critério
+
+Nota
+
+Relevância do tema e justificativa
+
+9,5
+
+Clareza dos objetivos
+
+9,5
+
+Fundamentação teórica
+
+8,5
+
+Trabalhos relacionados
+
+8,0
+
+Originalidade e contribuição científica
+
+9,0
+
+Metodologia científica
+
+9,0
+
+Implementação computacional
+
+9,0
+
+Rigor experimental e estatístico
+
+8,0
+
+Análise e discussão dos resultados
+
+9,0
+
+Coerência das conclusões
+
+8,5
+
+Reprodutibilidade
+
+8,0
+
+Redação e organização textual
+
+8,5
+
+Nota geral — média aritmética
+8,71 / 10
+Classificação: Muito bom
+
+2. Pontos positivos
+Questão de pesquisa clara e objetivos bem definidos.
+
+Adaptação do RFE ao aprendizado não supervisionado.
+
+Metodologia computacional estruturada e fundamentada.
+
+Inclusão do experimento complementar com indicadores exclusivamente relativos.
+
+Utilização de duas métricas internas de avaliação dos agrupamentos.
+
+Discussão crítica sobre a diferença entre qualidade geométrica e relevância financeira.
+
+Reconhecimento das limitações temporais da análise.
+
+Disponibilização dos principais trechos de código-fonte.
+
+3. Pontos negativos
+Deficiência
+
+Gravidade
+
+Inconsistência entre os resultados das seções 4.2, 4.3 e 4.5
+
+Alta
+
+Ausência de critério quantitativo de solidez financeira
+
+Alta
+
+Ausência de verificação dos pressupostos da ANOVA
+
+Alta
+
+Ausência de caracterização financeira dos grupos do experimento relativo
+
+Alta
+
+Resumo e abstract desatualizados
+
+Moderada
+
+Ausência de comparação com outros algoritmos de agrupamento
+
+Moderada
+
+Ausência de análise da estabilidade dos agrupamentos
+
+Moderada
+
+Trabalhos relacionados pouco atualizados
+
+Moderada
+
+Pequenos erros gramaticais e conceituais
+
+Baixa
+
+4. Principal problema identificado nesta versão
+Existe uma inconsistência nos resultados apresentados para o experimento original.
+
+Resultado
+
+Seções 4.2 e 4.3
+
+Seção 4.5
+
+Atributos selecionados
+
+6
+
+2
+
+Silhueta
+
+0,668
+
+0,6729
+
+Davies-Bouldin
+
+0,762
+
+0,6510
+
+O trabalho precisa esclarecer se esses valores correspondem a execuções distintas e qual delas constitui o experimento original definitivo.
+
+Além disso, o resumo e o abstract ainda apresentam a utilização exclusiva de indicadores relativos como trabalho futuro, embora esse experimento já tenha sido realizado.
+
+5. Correções prioritárias
+Para alcançar uma nota próxima de 9,5, recomendo:
+
+Uniformizar os resultados experimentais em todo o documento.
+
+Implementar o Índice de Solidez Financeira (ISF).
+
+Caracterizar e comparar financeiramente os grupos dos dois experimentos.
+
+Verificar os pressupostos da ANOVA.
+
+Atualizar o resumo, o abstract e as conclusões.
+
+6. Parecer final
+Favorável à aprovação, mediante correções.
+
+O trabalho apresenta qualidade científica superior à normalmente exigida de um TCC de graduação. Seu principal mérito consiste em evidenciar experimentalmente que a maximização das métricas internas de agrupamento não garante a seleção dos atributos mais relevantes para o domínio de aplicação.
+
+A inclusão do segundo experimento fortaleceu a contribuição científica. Entretanto, as inconsistências entre os resultados e a ausência de uma avaliação quantitativa da solidez financeira ainda impedem uma classificação de excelência.
+
+Avaliação realizada considerando pesos iguais entre os critérios, sem execução independente dos códigos-fonte ou reprodução dos experimentos.
+
+Sobre os itens abaixo, proponha correção:
+
+
+
+Uniformizar os resultados experimentais em todo o documento.
+Implementar o Índice de Solidez Financeira (ISF).
+Caracterizar e comparar financeiramente os grupos dos dois experimentos.
+Verificar os pressupostos da ANOVA.
+Atualizar o resumo, o abstract e as conclusões.
+As cinco correções podem ser organizadas em duas categorias: correções textuais e de consistência, que podem ser realizadas imediatamente, e correções metodológicas e experimentais, que exigem novos cálculos.
+
+A seguir, apresento as alterações propostas, indicando os locais no TCC e os textos em LaTeX para incorporação ao documento.
+
+1. Uniformizar os resultados experimentais
+Recomendo adotar a execução mais recente do experimento original como definitiva, desde que seja verificada a origem das diferenças entre as duas execuções e confirmada a utilização da mesma base de dados e metodologia nos experimentos comparados.
+
+Resultados que precisam ser atualizados
+Indicador
+
+Versão anterior
+
+Nova execução
+
+Atributos selecionados
+
+6
+
+2
+
+Número de grupos
+
+2
+
+2
+
+Silhueta média
+
+0,668
+
+0,6729
+
+Davies-Bouldin médio
+
+0,762
+
+0,6510
+
+Silhueta do ajuste final
+
+—
+
+0,7487
+
+Davies-Bouldin do ajuste final
+
+—
+
+0,4804
+
+Quantidade de ações nos grupos
+
+10 e 59
+
+9 e 60
+
+Maior valorização média
+
+84,89%
+
+64,96%
+
+Menor valorização média
+
+54,96%
+
+58,29%
+
+p-valor da ANOVA
+
+0,6322
+
+0,9250
+
+É fundamental distinguir as métricas médias das dez execuções das métricas obtidas no ajuste final do modelo.
+
+1.1. Locais que precisam ser corrigidos
+Local
+
+Página
+
+Correção
+
+Resumo
+
+6
+
+Substituir integralmente
+
+Abstract
+
+7
+
+Substituir integralmente
+
+Seção 4.2
+
+34–36
+
+Atualizar Tabela 2, Figuras 2 e 3 e interpretação
+
+Seção 4.3
+
+37–39
+
+Atualizar composição dos grupos, Figura 4 e Tabelas 3 e 4
+
+Seção 4.4
+
+39–40
+
+Atualizar Tabela 5, Figura 5 e análise estatística
+
+Seção 4.5
+
+40–41
+
+Manter os resultados comparativos, após confirmar a consistência experimental
+
+Seção 4.6
+
+41–42
+
+Atualizar a discussão
+
+Capítulo 5
+
+43–44
+
+Reformular a conclusão
+
+1.2. Seção 4.2 — Seleção de atributos e número de grupos
+Substituir a Tabela 2 pela seguinte tabela:
+
+\begin{table}[htb]
+    \centering
+    \caption{Médias dos índices de Silhueta e Davies-Bouldin por quantidade de atributos, considerando dez repetições por configuração.}
+    \label{tab:metricas_original}
+    \begin{tabular}{ccc}
+        \hline
+        Nº de atributos & Silhueta & Davies-Bouldin \\
+        \hline
+        1  & 0,6697 & 0,6630 \\
+        2  & \textbf{0,6729} & \textbf{0,6510} \\
+        3  & 0,6723 & 0,6557 \\
+        4  & 0,6729 & 0,6510 \\
+        5  & 0,6723 & 0,6557 \\
+        6  & 0,6729 & 0,6510 \\
+        7  & 0,6729 & 0,6510 \\
+        8  & 0,6682 & 0,6806 \\
+        9  & 0,6729 & 0,6510 \\
+        10 & 0,6682 & 0,6621 \\
+        \hline
+    \end{tabular}
+
+    \smallskip
+    \small Fonte: Elaborado pelo autor.
+\end{table}
+Substituir os parágrafos de interpretação dos resultados pelo seguinte texto:
+
+Os valores das métricas internas apresentaram pequena variação entre as configurações avaliadas. O Índice de Silhueta médio variou entre 0,6682 e 0,6729, enquanto o Índice de Davies-Bouldin médio variou entre 0,6510 e 0,6806.
+
+A configuração selecionada para o modelo final utilizou dois atributos, correspondentes ao caixa total e à dívida total, apresentando Índice de Silhueta médio de 0,6729 e Índice de Davies-Bouldin médio de 0,6510. Outras configurações apresentaram resultados equivalentes na precisão decimal reportada.
+
+A seleção de apenas dois atributos monetários absolutos evidencia que, nas condições experimentais avaliadas, o procedimento de seleção de atributos privilegiou variáveis relacionadas à escala econômica das empresas.
+Recomendo estabelecer explicitamente, na metodologia, um critério de desempate que privilegie a menor quantidade de atributos quando as métricas forem equivalentes, definindo previamente a tolerância numérica utilizada.
+
+1.3. Seção 4.3 — Modelo final e composição dos grupos
+Substituir os primeiros parágrafos pelo seguinte texto:
+
+O modelo final, ajustado com os dois atributos selecionados e semente aleatória fixa, formou dois grupos, apresentando Índice de Silhueta de 0,7487 e Índice de Davies-Bouldin de 0,4804. Esses valores correspondem ao ajuste final do modelo e não devem ser confundidos com as médias obtidas durante a avaliação das configurações experimentais.
+
+O Grupo 0 foi composto por 60 ações, enquanto o Grupo 1 reuniu nove ações. A seleção de caixa total e dívida total como atributos do modelo final indica que a formação dos agrupamentos foi diretamente influenciada por variáveis monetárias absolutas associadas à escala econômica das empresas.
+
+A caracterização financeira dos grupos exige, entretanto, a análise complementar de indicadores de rentabilidade, eficiência operacional, liquidez e endividamento relativo, uma vez que a magnitude dos valores absolutos não constitui, isoladamente, evidência de solidez financeira.
+As Tabelas 3 e 4 devem ser reconstruídas com a composição atual dos grupos. Não é possível simplesmente reaproveitar os valores da execução anterior.
+
+1.4. Seção 4.4 — Grupos e valorização real
+Substituir a Tabela 5:
+
+\begin{table}[htb]
+    \centering
+    \caption{Estatísticas da valorização histórica das ações por grupo entre 2019 e 2024.}
+    \label{tab:valorizacao_grupos}
+    \begin{tabular}{ccccc}
+        \hline
+        Grupo & Nº de ações & Média (\%) & Mediana (\%) & DP (\%) \\
+        \hline
+        0 & 60 & 58,29 & 24,24 & 169,73 \\
+        1 & 9  & 64,96 & 57,79 & 83,78 \\
+        \hline
+        Geral & 69 & 58,95 & -- & -- \\
+        \hline
+    \end{tabular}
+
+    \smallskip
+    \small Fonte: Elaborado pelo autor.
+\end{table}
+Substituir a interpretação:
+
+O Grupo 1 apresentou valorização média de 64,96\% e mediana de 57,79\%, superiores aos valores observados no Grupo 0, cuja média foi de 58,29\% e mediana de 24,24\%.
+
+A análise de variância convencional apresentou p-valor de 0,9250. Considerando o nível de significância de 5\%, não foi possível rejeitar a hipótese nula de igualdade das médias de valorização histórica dos grupos.
+
+Entretanto, a elevada dispersão dos retornos, a diferença entre os tamanhos dos grupos e a necessidade de verificar os pressupostos do teste estatístico exigem cautela na interpretação desse resultado. A ausência de significância estatística não constitui evidência de equivalência entre os grupos.
+Esses valores correspondem à nova execução apresentada no relatório final. 
+relatorio_final.md
+ 
+relatorio_final.md
+
+2. Implementar o Índice de Solidez Financeira (ISF)
+Proponho utilizar um índice multidimensional que permita avaliar quantitativamente os fundamentos financeiros, independentemente da qualidade geométrica dos agrupamentos.
+
+2.1. Definição matemática
+Dimensão
+
+Indicadores
+
+Peso
+
+Rentabilidade (R)
+
+ROE e ROA
+
+25%
+
+Eficiência operacional (E)
+
+Margem líquida e operacional
+
+25%
+
+Liquidez (L)
+
+Liquidez corrente e seca
+
+25%
+
+Endividamento (D)
+
+Dívida sobre patrimônio
+
+25%
+
+Considerando os indicadores normalizados:
+
+R
+=
+R
+O
+E
+′
++
+R
+O
+A
+′
+2
+R= 
+2
+ROE 
+′
+ +ROA 
+′
+ 
+​
+ 
+E
+=
+M
+L
+′
++
+M
+O
+′
+2
+E= 
+2
+ML 
+′
+ +MO 
+′
+ 
+​
+ 
+L
+=
+L
+C
+′
++
+L
+S
+′
+2
+L= 
+2
+LC 
+′
+ +LS 
+′
+ 
+​
+ 
+D
+=
+1
+−
+D
+P
+′
+D=1−DP 
+′
+ 
+Define-se:
+
+I
+S
+F
+=
+R
++
+E
++
+L
++
+D
+4
+ISF= 
+4
+R+E+L+D
+​
+ 
+​
+ 
+Quanto maior o ISF, maior a solidez financeira relativa, segundo o critério proposto.
+
+2.2. Correção textual
+Local: acrescentar a subseção 3.1.8 — Índice de Solidez Financeira, na página 33, antes da seção Ferramentas.
+
+\subsection{Índice de Solidez Financeira}
+
+Com o objetivo de estabelecer um critério quantitativo complementar para a avaliação dos agrupamentos, propõe-se um Índice de Solidez Financeira (ISF), fundamentado nas quatro dimensões financeiras apresentadas na Seção 2.2: rentabilidade, eficiência operacional, liquidez e endividamento.
+
+Após a normalização dos indicadores para o intervalo $[0,1]$, as quatro dimensões são definidas pelas seguintes equações:
+
+\begin{equation}
+R = \frac{ROE' + ROA'}{2}
+\end{equation}
+
+\begin{equation}
+E = \frac{ML' + MO'}{2}
+\end{equation}
+
+\begin{equation}
+L = \frac{LC' + LS'}{2}
+\end{equation}
+
+\begin{equation}
+D = 1 - DP'
+\end{equation}
+
+Em que $ML$ representa a margem líquida, $MO$ a margem operacional, $LC$ a liquidez corrente, $LS$ a liquidez seca e $DP$ a relação entre dívida e patrimônio líquido. O símbolo $'$ representa o valor normalizado do indicador.
+
+O Índice de Solidez Financeira é definido pela média aritmética das quatro dimensões:
+
+\begin{equation}
+ISF = \frac{R + E + L + D}{4}
+\end{equation}
+
+A atribuição de pesos iguais constitui uma escolha metodológica exploratória, evitando privilegiar previamente uma dimensão financeira específica.
+
+O índice assume valores entre zero e um, sendo que valores mais elevados representam maior solidez financeira relativa segundo os critérios estabelecidos. O ISF não é utilizado como atributo de entrada do algoritmo de agrupamento, mas como instrumento complementar de caracterização financeira dos grupos obtidos nos dois experimentos.
+
+Ressalta-se que o ISF constitui uma medida exploratória proposta neste trabalho, não representando um índice financeiro previamente validado na literatura.
+2.3. Implementação em Python
+Considerando um DataFrame com os indicadores previamente normalizados:
+
+def calcular_isf(df_normalizado):
+
+    df = df_normalizado.copy()
+
+    df["Rentabilidade"] = (
+        df["returnOnEquity"] +
+        df["returnOnAssets"]
+    ) / 2
+
+    df["Eficiencia"] = (
+        df["profitMargins"] +
+        df["operatingMargins"]
+    ) / 2
+
+    df["Liquidez"] = (
+        df["currentRatio"] +
+        df["quickRatio"]
+    ) / 2
+
+    df["Endividamento"] = (
+        1 - df["debtToEquity"]
+    )
+
+    dimensoes = [
+        "Rentabilidade",
+        "Eficiencia",
+        "Liquidez",
+        "Endividamento"
+    ]
+
+    df["ISF"] = df[dimensoes].mean(
+        axis=1,
+        skipna=False
+    )
+
+    return df
+
+Cuidados metodológicos: utilizar a mesma normalização para avaliar os dois experimentos, preferencialmente dentro de setores comparáveis. Indicadores inaplicáveis a instituições financeiras e relações dívida/patrimônio com patrimônio negativo precisam de tratamento específico antes do cálculo.
+
+O índice não deve ser apresentado como uma medida universal de qualidade empresarial. Recomendo também testar a sensibilidade dos resultados a diferentes ponderações.
+
+3. Caracterizar e comparar financeiramente os grupos
+Local: acrescentar a seção 4.6 — Avaliação da solidez financeira dos agrupamentos, antes da atual seção Discussão, que passará a ser a seção 4.7.
+
+3.1. Tabela de caracterização financeira
+A seguinte tabela deverá ser preenchida após a execução dos cálculos.
+
+Indicador
+
+Original G0
+
+Original G1
+
+Relativo G0
+
+Relativo G1
+
+Número de ações
+
+60
+
+9
+
+—
+
+—
+
+ROE mediano (%)
+
+—
+
+—
+
+—
+
+—
+
+ROA mediano (%)
+
+—
+
+—
+
+—
+
+—
+
+Margem líquida (%)
+
+—
+
+—
+
+—
+
+—
+
+Margem operacional (%)
+
+—
+
+—
+
+—
+
+—
+
+Liquidez corrente
+
+—
+
+—
+
+—
+
+—
+
+Liquidez seca
+
+—
+
+—
+
+—
+
+—
+
+Dívida/patrimônio (%)
+
+—
+
+—
+
+—
+
+—
+
+ISF médio
+
+—
+
+—
+
+—
+
+—
+
+ISF mediano
+
+—
+
+—
+
+—
+
+—
+
+Desvio-padrão do ISF
+
+—
+
+—
+
+—
+
+—
+
+A tabela pressupõe dois grupos no experimento relativo apenas para ilustrar sua estrutura. O número efetivo de colunas deverá corresponder à quantidade de grupos encontrados.
+
+3.2. Comparação quantitativa entre os experimentos
+Além das médias do ISF, proponho calcular o percentual da variabilidade do ISF explicado pela formação dos grupos, utilizando o coeficiente eta-quadrado:
+
+η
+I
+S
+F
+2
+=
+∑
+j
+=
+1
+k
+n
+j
+(
+I
+S
+F
+‾
+j
+−
+I
+S
+F
+‾
+)
+2
+∑
+i
+=
+1
+n
+(
+I
+S
+F
+i
+−
+I
+S
+F
+‾
+)
+2
+η 
+ISF
+2
+​
+ = 
+i=1
+∑
+n
+​
+ (ISF 
+i
+​
+ − 
+ISF
+ ) 
+2
+ 
+j=1
+∑
+k
+​
+ n 
+j
+​
+ ( 
+ISF
+  
+j
+​
+ − 
+ISF
+ ) 
+2
+ 
+​
+ 
+Esse coeficiente varia entre zero e um. Valores maiores indicam que a divisão em grupos explica uma parcela maior da variabilidade da solidez financeira medida pelo índice.
+
+A comparação final poderia ser apresentada da seguinte forma:
+
+Métrica
+
+Original
+
+Relativos
+
+Silhueta média
+
+0,6729
+
+0,4280
+
+Davies-Bouldin médio
+
+0,6510
+
+1,0397
+
+Número de atributos
+
+2
+
+10
+
+Número de grupos
+
+2
+
+A calcular
+
+Maior ISF médio entre grupos
+
+A calcular
+
+A calcular
+
+Menor ISF médio entre grupos
+
+A calcular
+
+A calcular
+
+Eta-quadrado do ISF
+
+A calcular
+
+A calcular
+
+O eta-quadrado deve ser interpretado descritivamente, considerando que números diferentes de grupos podem favorecer valores maiores. Idealmente, deve-se realizar também uma comparação com o mesmo número de grupos.
+
+3.3. Figuras propostas
+Figura — Distribuição do ISF por grupo
+
+Exemplo ilustrativo de boxplot. Os valores não correspondem aos resultados reais do TCC.
+Figura — Mapa de calor das dimensões financeiras
+
+Exemplo ilustrativo de comparação dos perfis financeiros. O = original; R = relativos.
+3.4. Texto para introduzir os resultados
+\section{Avaliação da solidez financeira dos agrupamentos}
+
+Com o objetivo de complementar a avaliação geométrica dos agrupamentos, os grupos obtidos nos dois experimentos foram caracterizados segundo as dimensões de rentabilidade, eficiência operacional, liquidez e endividamento.
+
+Para cada grupo, foram calculadas as estatísticas descritivas dos indicadores financeiros e do Índice de Solidez Financeira. Adicionalmente, foi utilizado o coeficiente eta-quadrado para avaliar a proporção da variabilidade do ISF associada à divisão das empresas em grupos.
+
+Essa análise busca investigar se a utilização exclusiva de indicadores relativos favorece a identificação de grupos com diferentes níveis de solidez financeira, mesmo quando as métricas internas de agrupamento apresentam resultados inferiores.
+
+Como o ISF é construído a partir de indicadores presentes na base fundamentalista, essa avaliação constitui uma caracterização financeira complementar, e não uma validação externa independente dos agrupamentos.
+4. Verificar os pressupostos da ANOVA
+4.1. Correção metodológica
+Realizar os seguintes procedimentos para os dois experimentos:
+
+Pressuposto
+
+Procedimento
+
+Normalidade
+
+Shapiro-Wilk e gráficos Q-Q
+
+Homogeneidade das variâncias
+
+Teste de Levene centrado na mediana
+
+Independência
+
+Análise da composição da amostra e da dependência entre retornos
+
+A independência não pode ser comprovada pelos testes de Shapiro-Wilk ou Levene. A presença de diferentes classes de ações da mesma empresa e a exposição a fatores comuns de mercado devem ser consideradas.
+
+4.2. Implementação em Python
+from scipy import stats
+
+def avaliar_grupos(df, coluna_grupo, coluna_retorno):
+
+    grupos = [
+        grupo[coluna_retorno].dropna().to_numpy()
+        for _, grupo in df.groupby(coluna_grupo)
+    ]
+
+    if len(grupos) < 2:
+        raise ValueError("São necessários pelo menos dois grupos.")
+
+    if any(len(g) < 3 for g in grupos):
+        raise ValueError("Cada grupo deve ter ao menos três observações.")
+
+    # Normalidade por grupo
+    for i, grupo in enumerate(grupos):
+
+        _, p = stats.shapiro(grupo)
+
+        print(f"Shapiro-Wilk G{i}: p = {p:.4f}")
+
+    # Homogeneidade das variâncias
+    _, p_levene = stats.levene(
+        *grupos,
+        center="median"
+    )
+
+    print(f"Levene: p = {p_levene:.4f}")
+
+    # ANOVA convencional
+    _, p_anova = stats.f_oneway(*grupos)
+
+    print(f"ANOVA: p = {p_anova:.4f}")
+
+    # ANOVA de Welch (SciPy >= 1.16)
+    _, p_welch = stats.f_oneway(
+        *grupos,
+        equal_var=False
+    )
+
+    print(f"Welch: p = {p_welch:.4f}")
+
+    # Teste não paramétrico
+    _, p_kruskal = stats.kruskal(*grupos)
+
+    print(f"Kruskal-Wallis: p = {p_kruskal:.4f}")
+
+4.3. Correção textual
+Local: substituir integralmente a seção 3.1.6, página 32.
+
+\subsection{Análise retrospectiva da valorização das ações}
+
+Os grupos obtidos nos dois experimentos foram comparados quanto à valorização histórica das ações no período de 2019 a 2024. Para cada grupo, foram calculados a média, a mediana e o desvio-padrão da valorização.
+
+Os pressupostos da análise de variância foram investigados por meio do teste de Shapiro-Wilk, da inspeção de gráficos quantil-quantil (Q-Q), do teste de Levene centrado na mediana e da avaliação da independência das observações.
+
+Além da ANOVA convencional, foram consideradas a ANOVA de Welch, mais adequada em situações de heterogeneidade das variâncias, e o teste não paramétrico de Kruskal-Wallis, utilizado como análise complementar diante de possíveis desvios de normalidade.
+
+Ressalta-se que o teste de Kruskal-Wallis avalia diferenças entre as distribuições por meio dos postos das observações, não constituindo um teste direto de igualdade das médias.
+
+Para todos os testes estatísticos, adotou-se um nível de significância de 5\%. Os resultados foram interpretados considerando as características da amostra e as limitações dos pressupostos estatísticos.
+
+A análise possui caráter exclusivamente retrospectivo e exploratório, não constituindo uma avaliação da capacidade preditiva dos modelos.
+4.4. Tabela de resultados estatísticos
+Acrescentar na seção 4.4 ou em uma subseção específica para a comparação estatística dos dois experimentos.
+
+Teste
+
+Original
+
+Relativos
+
+Shapiro-Wilk — Grupo 0
+
+A calcular
+
+A calcular
+
+Shapiro-Wilk — Grupo 1
+
+A calcular
+
+A calcular
+
+Levene
+
+A calcular
+
+A calcular
+
+ANOVA convencional
+
+0,9250
+
+A calcular
+
+ANOVA de Welch
+
+A calcular
+
+A calcular
+
+Kruskal-Wallis
+
+A calcular
+
+A calcular
+
+Recomendo ainda apresentar intervalos de confiança e medidas de tamanho de efeito. A utilização de testes alternativos não elimina automaticamente problemas de dependência entre as observações.
+
+5. Atualizar o resumo, o abstract e as conclusões
+Os textos abaixo foram elaborados exclusivamente com os resultados já disponíveis. Após a execução do ISF e dos testes estatísticos complementares, deverão ser acrescentados os respectivos resultados.
+
+5.1. Resumo
+Local: página 6, substituir integralmente.
+
+Este trabalho investiga a aplicação de técnicas de aprendizado de máquina não supervisionado na identificação de grupos de empresas listadas na B3 com características fundamentalistas semelhantes, avaliando a influência da seleção de atributos sobre a qualidade geométrica e a relevância financeira dos agrupamentos. Foram coletados 24 indicadores fundamentalistas de 69 ações por meio da biblioteca yfinance. Após o pré-processamento dos dados, foi aplicado um método de eliminação recursiva de atributos (RFE) adaptado ao aprendizado não supervisionado, combinado ao algoritmo K-means. Foram realizados dois experimentos: o primeiro considerando o conjunto original de indicadores e o segundo utilizando exclusivamente indicadores financeiros relativos. A configuração selecionada no primeiro experimento utilizou caixa total e dívida total, apresentando Índice de Silhueta médio de 0,6729 e Índice de Davies-Bouldin médio de 0,6510. No segundo experimento, a melhor configuração utilizou dez atributos, apresentando valores de 0,4280 e 1,0397, respectivamente. Os resultados indicam que, nas condições experimentais avaliadas, os indicadores absolutos favoreceram a formação de agrupamentos geometricamente mais separados. Entretanto, a qualidade geométrica não constitui evidência suficiente de solidez financeira. A análise retrospectiva da valorização histórica das ações do primeiro experimento não identificou diferenças estatisticamente significativas pela ANOVA convencional ($p=0,9250$). Conclui-se que a seleção automática de atributos orientada exclusivamente por métricas internas de agrupamento apresenta limitações quando aplicada à análise fundamentalista, evidenciando a necessidade de incorporar critérios específicos do domínio financeiro.
+5.2. Abstract
+Local: página 7, substituir integralmente.
+
+This study investigates the application of unsupervised machine learning techniques to identify groups of companies listed on B3 with similar fundamental characteristics, evaluating the influence of feature selection on the geometric quality and financial relevance of the resulting clusters. Twenty-four fundamental indicators from 69 stocks were collected using the yfinance library. After data preprocessing, a recursive feature elimination (RFE) method adapted to unsupervised learning was combined with the K-means algorithm. Two experiments were conducted: the first considering the original set of indicators and the second using exclusively relative financial indicators. The selected configuration in the first experiment used total cash and total debt, achieving an average Silhouette index of 0.6729 and an average Davies-Bouldin index of 0.6510. In the second experiment, the best configuration used ten features, achieving values of 0.4280 and 1.0397, respectively. The results indicate that, under the evaluated experimental conditions, absolute indicators favored the formation of geometrically better-separated clusters. However, geometric clustering quality does not constitute sufficient evidence of financial soundness. The retrospective analysis of historical stock returns in the first experiment did not identify statistically significant differences using conventional ANOVA ($p=0.9250$). It is concluded that automatic feature selection guided exclusively by internal clustering metrics presents limitations when applied to fundamental analysis, highlighting the need to incorporate financial domain-specific criteria.
+5.3. Conclusão
+Local: páginas 43 e 44, substituir integralmente o texto do capítulo 5 anterior à seção 5.1.
+
+Este trabalho investigou a aplicação de técnicas de aprendizado de máquina não supervisionado na identificação de grupos de empresas listadas na B3 com características fundamentalistas semelhantes, buscando compreender a relação entre a qualidade geométrica dos agrupamentos e sua relevância financeira.
+
+Para alcançar esse objetivo, foi desenvolvido um procedimento computacional que contempla a coleta e o pré-processamento de indicadores fundamentalistas, a seleção de atributos por meio de uma adaptação do RFE ao aprendizado não supervisionado e a aplicação do algoritmo K-means. A avaliação experimental considerou os índices de Silhueta e Davies-Bouldin como métricas internas de qualidade dos agrupamentos.
+
+Foram realizados dois experimentos. O primeiro considerou o conjunto original de 24 indicadores fundamentalistas, enquanto o segundo utilizou exclusivamente indicadores financeiros relativos, buscando reduzir a influência direta das variáveis associadas ao porte econômico das empresas.
+
+No primeiro experimento, a configuração selecionada utilizou apenas dois atributos, correspondentes ao caixa total e à dívida total, apresentando Índice de Silhueta médio de 0,6729 e Índice de Davies-Bouldin médio de 0,6510. O ajuste final dessa configuração formou dois grupos, compostos por 60 e nove ações, respectivamente.
+
+No segundo experimento, a melhor configuração utilizou dez atributos, apresentando Índice de Silhueta médio de 0,4280 e Índice de Davies-Bouldin médio de 1,0397. A comparação entre os experimentos demonstrou que, nas condições avaliadas, a exclusão dos indicadores absolutos reduziu a qualidade geométrica dos agrupamentos segundo as métricas internas consideradas.
+
+A análise retrospectiva da valorização histórica das ações do primeiro experimento não permitiu rejeitar a hipótese nula de igualdade das médias dos grupos por meio da ANOVA convencional. Esse resultado deve ser interpretado considerando as limitações amostrais, temporais e estatísticas do estudo, não constituindo evidência sobre a capacidade preditiva do método.
+
+A principal contribuição científica deste trabalho consiste em evidenciar experimentalmente que a maximização de métricas internas de agrupamento não garante a seleção de atributos alinhados aos objetivos da análise fundamentalista. A qualidade geométrica dos agrupamentos e sua relevância financeira constituem dimensões distintas de avaliação.
+
+Conclui-se que a utilização de técnicas de aprendizado não supervisionado na análise fundamentalista deve considerar não apenas métricas computacionais de qualidade dos agrupamentos, mas também critérios quantitativos fundamentados no domínio financeiro.
+5.4. Limitações
+Após implementar o ISF, substituir o último parágrafo da seção 5.1, que atualmente menciona a ausência de um critério quantitativo multidimensional, pelo seguinte:
+
+Embora tenha sido proposto um Índice de Solidez Financeira para complementar a caracterização dos agrupamentos, sua formulação apresenta caráter exploratório. A atribuição de pesos iguais às dimensões financeiras constitui uma escolha metodológica que pode influenciar os resultados. Além disso, a utilização de indicadores presentes na própria base de agrupamento não configura uma validação externa independente. Investigações futuras poderão avaliar diferentes mecanismos de ponderação, critérios setoriais e medidas externas de qualidade financeira.
+6. Impacto esperado na avaliação científica
+Critério
+
+Nota atual
+
+Nota potencial
+
+Clareza dos objetivos
+
+9,5
+
+9,5
+
+Relevância do tema
+
+9,5
+
+9,5
+
+Fundamentação teórica
+
+8,5
+
+9,0
+
+Trabalhos relacionados
+
+8,0
+
+8,0
+
+Originalidade e contribuição científica
+
+9,0
+
+9,5
+
+Metodologia científica
+
+9,0
+
+9,5
+
+Implementação computacional
+
+9,0
+
+9,5
+
+Rigor experimental e estatístico
+
+8,0
+
+9,5
+
+Análise e discussão dos resultados
+
+9,0
+
+9,5
+
+Coerência das conclusões
+
+8,5
+
+9,5
+
+Reprodutibilidade
+
+8,0
+
+9,0
+
+Redação e organização textual
+
+8,5
+
+9,5
+
+Média geral
+
+8,71
+
+9,25
+
+A correção de maior impacto científico é a comparação da solidez financeira dos agrupamentos dos dois experimentos. Ela permitirá investigar a questão central da pesquisa: se agrupamentos geometricamente superiores são também financeiramente mais relevantes.
+
+As notas potenciais são estimativas condicionadas à execução adequada dos experimentos. Os cálculos do ISF, os testes estatísticos complementares e a caracterização financeira dos novos grupos ainda não foram realizados nesta resposta. Os textos metodológicos que descrevem esses procedimentos devem ser incorporados à versão definitiva somente após sua execução.
