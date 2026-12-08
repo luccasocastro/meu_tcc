@@ -27,3 +27,20 @@ TICKERS = [
 # Remove tickers repetidos mantendo a ordem original (a lista acima tinha duplicatas,
 # o que gerava linhas repetidas na base e inflava a contagem dos clusters).
 TICKERS = list(dict.fromkeys(TICKERS))
+
+
+RELATIVE_INDICATORS = {
+    "returnOnEquity": ("ROE", "Rentabilidade"),
+    "returnOnAssets": ("ROA", "Rentabilidade"),
+    "profitMargins": ("Margem líquida", "Rentabilidade"),
+    "grossMargins": ("Margem bruta", "Eficiência operacional"),
+    "operatingMargins": ("Margem operacional", "Eficiência operacional"),
+    "debtToEquity": ("Dívida sobre patrimônio", "Endividamento"),
+    "currentRatio": ("Liquidez corrente", "Liquidez"),
+    "quickRatio": ("Liquidez seca", "Liquidez"),
+    "trailingPE": ("P/L", "Precificação"),
+    "forwardPE": ("P/L projetado", "Precificação"),
+    "priceToBook": ("P/VP", "Precificação"),
+    "enterpriseToEbitda": ("EV/EBITDA", "Precificação"),
+    "enterpriseToRevenue": ("EV/Receita", "Precificação"),
+}

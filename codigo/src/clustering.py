@@ -6,9 +6,10 @@ from .cleaning import ajustar_outliers, normalize_data
 from .features import unsupervised_rfe
 
 
-def execution(df, numeric_columns, step):
+def execution(df, numeric_columns, step, return_details=False):
     index_silhouette = []
     index_bouldin = []
+    detailed_results = []
 
     for i in range(1, 11):
         if df.empty:
@@ -36,7 +37,8 @@ def execution(df, numeric_columns, step):
             melhor_davies_bouldin = 0.0
 
             for k in range(2, 10):
-                kmeans = KMeans(n_clusters=k)
+                seed = 42 + step * 10 + i
+                kmeans = KMeans(n_clusters=k, random_state=seed)
                 labels = kmeans.fit_predict(selected_features)
                 silhouette_avg = silhouette_score(selected_features, labels)
 
@@ -46,16 +48,23 @@ def execution(df, numeric_columns, step):
                     melhor_davies_bouldin = db_index
 
             # Aplicar KMeans com o número ótimo de clusters
-            kmeans = KMeans(n_clusters=melhor_k)
+            kmeans = KMeans(n_clusters=melhor_k, random_state=42 + step * 10 + i)
             df['Cluster'] = kmeans.fit_predict(selected_features)
             print(f"Melhor Davis Bouldin: {melhor_davies_bouldin}")
             print(f"Melhor Silhouette: {melhor_silhouette}")
             index_silhouette.append(melhor_silhouette)
             index_bouldin.append(melhor_davies_bouldin)
+            detailed_results.append({
+                "n_features": i,
+                "silhouette": melhor_silhouette,
+                "bouldin": melhor_davies_bouldin,
+            })
 
     media_silhouette = sum(index_silhouette) / len(index_silhouette)
     media_bouldin = sum(index_bouldin) / len(index_bouldin)
 
+    if return_details:
+        return media_silhouette, media_bouldin, detailed_results
     return media_silhouette, media_bouldin
 
 
