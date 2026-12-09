@@ -47,6 +47,7 @@
 \usepackage[linesnumbered,ruled,Algoritmo]{algorithm}
 \usepackage{tcolorbox}
 \usepackage{algpseudocode}
+\usepackage{amsmath}
 
 \usepackage[alf,abnt-emphasize=bf]{abntex2cite}
 \renewcommand{\backrefpagesname}{}
@@ -58,33 +59,35 @@
 % ---- Início do documento
 \begin{document}
   % ---- Descrição do título do trabalho 
-  \title{Identificação de Boas Empresas na B3: Aplicação de Técnica de \textit{Clustering} em Dados Fundamentalistas}
+  \title{Análise de agrupamentos por aprendizado não supervisionado: uma avaliação experimental com dados fundamentalistas de empresas da B3}
   % ---- Nome do autor ou autores do trabalho
   \author{Luccas}{Castro de Souza}
   % ---- Nome do orientador do trabalho. O último campo representa o título do professor
   \advisor{Prof.}{Alexandre}{Tadeu Rossini da Silva}{\\Dr.}
 
   \examiner{Prof.}{Dr.}{Alexandre Tadeu Rossini da Silva}
-  % \examiner{Prof.}{Dr.}{Tanilson Dias dos Santos}
-  % \examiner{Prof.}{Me.}{Marco Antonio Firmino de Sousa}
+  \examiner{Prof.}{Dr.}{Tanilson Dias dos Santos}
+  \examiner{Prof.}{Me.}{Marco Antonio Firmino de Sousa}
   % ---- Departamento representa o curso ao qual o trabalho está sendo apresentado. Descrito por meio de duas iniciais do curso
   \department{CC}
   % ---- Data da apresentação do trabalho
-  \date{10}{12}{2026}
+  \date{11}{12}{2026}
+  
   % ---- Palavras-chaves em português do trabalho
-  \keyword{Aprendizado de Máquina}
+  \keyword{Aprendizado não supervisionado}
   \keyword{Inteligência artificial em finanças}
-  \keyword{Modelos de agrupamento}
-  %\keyword{Clustering}
+  \keyword{Seleção de atributos}
+  \keyword{Análise de agrupamento}
   \keyword{Análise fundamentalista}
   \keyword{Mercado de ações}
+  
   % ---- Palavras-chaves em inglês do trabalho
-  \foreignkeyword{Machine Learning}
-  \foreignkeyword{Artificial intelligence in finance}
-  \foreignkeyword{Clustering models}
-  %\foreignkeyword{Clustering}
-  \foreignkeyword{Fundamental analysis}
-  \foreignkeyword{Stock market}
+    \foreignkeyword{Unsupervised learning}
+    \foreignkeyword{Artificial intelligence in finance}
+    \foreignkeyword{Feature selection}
+    \foreignkeyword{Cluster analysis}
+    \foreignkeyword{Fundamental analysis}
+    \foreignkeyword{Stock market}
   
   % ---- Comando responsável por criar a capa do trabalho, logo em seguida está o comando que insere a folha de rosto conforme a configuração exigida
  \maketitle
@@ -111,11 +114,13 @@
   \end{acknowledgement}
 
   \begin{abstract}
-Este trabalho investiga a aplicação de técnicas de aprendizado de máquina não supervisionado na identificação de grupos de empresas listadas na B3 com características fundamentalistas semelhantes, avaliando a influência da seleção de atributos sobre a qualidade geométrica e a relevância financeira dos agrupamentos. Foram coletados, por meio da biblioteca \textit{yfinance}, 25 indicadores fundamentalistas de 53 ações da carteira teórica do Ibovespa vigente de maio a agosto de 2019. Após o pré-processamento dos dados, com imputação pela mediana, winsorização iterativa e normalização Min-Max, foi aplicado um método de eliminação recursiva de atributos (RFE) adaptado ao cenário não supervisionado, combinado ao algoritmo \textit{K-means}. Foram realizados dois experimentos: o primeiro com o conjunto original de 25 indicadores e o segundo exclusivamente com 13 indicadores financeiros relativos. Em ambos os experimentos, a Silhueta média tendeu a decrescer com o aumento do número de atributos, e a configuração selecionada utilizou um único atributo: no primeiro, a dívida total, variável absoluta de porte, selecionada em todas as dez repetições, com Silhueta média de 0,9140 e Davies-Bouldin médio de 0,0885; no segundo, a margem operacional, selecionada em nove de dez repetições, com Silhueta média de 0,6480 e Davies-Bouldin médio de 0,5426. Para avaliar a relevância financeira dos grupos, propôs-se um Índice de Solidez Financeira (ISF) multidimensional: as partições explicaram 0,53\% ($\eta^2_{\text{ISF}} = 0,0053$) e 24,39\% ($\eta^2_{\text{ISF}} = 0,2439$) da sua variabilidade, respectivamente, sendo a segunda associação em parte mecânica, pois a margem operacional compõe o índice. A análise de sensibilidade mostrou que a seleção alternativa do experimento relativo, o P/L, gerou a partição de maior Silhueta e praticamente nenhuma associação com o ISF. A análise retrospectiva da valorização histórica das ações (2019--2024) não identificou diferenças estatisticamente significativas nos modelos finais (ANOVA convencional $p = 0,4615$ e $p = 0,4930$; Kruskal-Wallis $p = 0,9031$ e $p = 0,6530$). Conclui-se que a seleção automática de atributos guiada exclusivamente por métricas internas favorece configurações com poucos atributos e, quando disponíveis, variáveis de porte de distribuição assimétrica, e que a qualidade geométrica dos agrupamentos não implica relevância financeira.
+  Este trabalho investiga a influência da seleção de atributos sobre a qualidade geométrica e a relevância financeira de agrupamentos obtidos por técnicas de aprendizado de máquina não supervisionado, utilizando dados fundamentalistas de empresas negociadas na B3. Foram coletados, por meio da biblioteca \textit{yfinance}, 25 indicadores fundamentalistas de 53 ações da carteira teórica do Ibovespa vigente de maio a agosto de 2019. Após o pré-processamento dos dados, foi aplicado um método de eliminação recursiva de atributos (RFE) adaptado ao aprendizado não supervisionado, combinado ao algoritmo \textit{K-means}. Foram realizados dois experimentos: o primeiro com os 25 indicadores originais e o segundo exclusivamente com 13 indicadores relativos. Em ambos, a Silhueta média tendeu a decrescer com o aumento do número de atributos, favorecendo configurações com um único atributo: a dívida total, selecionada nas dez repetições do primeiro experimento, e a margem operacional, selecionada em nove das dez repetições do segundo. Os respectivos valores médios dos índices de Silhueta e Davies-Bouldin foram 0,9140 e 0,0885 no primeiro experimento, e 0,6480 e 0,5426 no segundo. Para avaliar a relevância financeira dos agrupamentos, propôs-se um Índice de Solidez Financeira (ISF), cuja variabilidade explicada pelas partições foi de 0,53\% e 24,39\%, respectivamente, sendo a segunda associação em parte mecânica, pois a margem operacional integra o próprio índice. A análise de sensibilidade evidenciou maior associação ao ISF nas partições baseadas em atributos que integram o próprio índice: a seleção alternativa do segundo experimento, o P/L, gerou a partição de maior Silhueta e praticamente nenhuma associação ao ISF. A análise retrospectiva da valorização das ações (2019--2024) não identificou diferenças estatisticamente significativas entre os grupos dos modelos finais. Os resultados indicam que, no contexto experimental investigado, a seleção de atributos orientada exclusivamente por métricas internas de validação pode favorecer agrupamentos geometricamente bem definidos, mas com limitada relevância financeira, e que a qualidade geométrica não é um indicador confiável dessa relevância, mesmo quando utilizados exclusivamente indicadores relativos.
+% Este trabalho investiga a aplicação de técnicas de aprendizado de máquina não supervisionado na identificação de grupos de empresas listadas na B3 com características fundamentalistas semelhantes, avaliando a influência da seleção de atributos sobre a qualidade geométrica e a relevância financeira dos agrupamentos. Foram coletados, por meio da biblioteca \textit{yfinance}, 24 indicadores fundamentalistas de 69 ações, majoritariamente integrantes do Ibovespa. Após o pré-processamento dos dados, com imputação pela mediana, winsorização iterativa e normalização Min-Max, foi aplicado um método de eliminação recursiva de atributos (RFE) adaptado ao cenário não supervisionado, combinado ao algoritmo \textit{K-means}. Foram realizados dois experimentos: o primeiro com o conjunto original de 24 indicadores e o segundo exclusivamente com 13 indicadores financeiros relativos. Em ambos os experimentos, a Silhueta média decresceu com o aumento do número de atributos, e a configuração selecionada utilizou um único atributo: no primeiro, o caixa total, variável absoluta de porte, selecionado em todas as dez repetições, com Silhueta média de 0,7697 e Davies-Bouldin médio de 0,4442; no segundo, o P/L, selecionado em oito de dez repetições, com Silhueta média de 0,7489 e Davies-Bouldin médio de 0,4317. Para avaliar a relevância financeira dos grupos, propôs-se um Índice de Solidez Financeira (ISF) multidimensional: as partições explicaram apenas 0,54\% ($\eta^2_{\text{ISF}} = 0,0054$) e 0,85\% ($\eta^2_{\text{ISF}} = 0,0085$) da sua variabilidade, respectivamente. A análise de sensibilidade mostrou que partições mais associadas ao ISF surgem apenas quando o atributo retido é componente do próprio índice. A análise retrospectiva da valorização histórica das ações (2019--2024) não identificou diferenças estatisticamente significativas em nenhum dos experimentos (ANOVA convencional $p = 0,9413$ e $p = 0,5899$; Kruskal-Wallis $p = 0,5653$ e $p = 0,1780$). Conclui-se que a seleção automática de atributos guiada exclusivamente por métricas internas favorece configurações com poucos atributos e variáveis de distribuição assimétrica, de porte ou de precificação, e que a qualidade geométrica dos agrupamentos não implica relevância financeira, mesmo quando a entrada é restrita a indicadores relativos.
   \end{abstract}
 
   \begin{foreignabstract}
-This study investigates the application of unsupervised machine learning techniques to identify groups of companies listed on B3 with similar fundamental characteristics, evaluating the influence of feature selection on the geometric quality and financial relevance of the resulting clusters. Twenty-five fundamental indicators were collected with the \textit{yfinance} library for 53 stocks from the Ibovespa theoretical portfolio in force from May to August 2019. After preprocessing with median imputation, iterative winsorization, and Min-Max normalization, a recursive feature elimination (RFE) method adapted to unsupervised learning was combined with the \textit{K-means} algorithm. Two experiments were conducted: the first considering the original set of 25 indicators and the second using exclusively 13 relative financial indicators. In both experiments, the average Silhouette index tended to decrease as the number of features increased, and the selected configuration used a single feature: in the first, total debt, an absolute scale variable, selected in all ten repetitions, with an average Silhouette index of 0.9140 and an average Davies-Bouldin index of 0.0885; in the second, operating margin, selected in nine of ten repetitions, with an average Silhouette index of 0.6480 and an average Davies-Bouldin index of 0.5426. To evaluate the financial relevance of the clusters, a multidimensional Financial Soundness Index (ISF) was proposed: the partitions explained 0.53\% ($\eta^2_{\text{ISF}} = 0.0053$) and 24.39\% ($\eta^2_{\text{ISF}} = 0.2439$) of its variance, respectively, the latter association being partly mechanical, since operating margin is a component of the index. A sensitivity analysis showed that the alternative selection in the relative experiment, the price-to-earnings ratio, produced the partition with the highest Silhouette and virtually no association with the ISF. Retrospective analysis of historical stock returns (2019--2024) found no statistically significant differences between the clusters of the final models (conventional ANOVA $p = 0.4615$ and $p = 0.4930$; Kruskal-Wallis $p = 0.9031$ and $p = 0.6530$). It is concluded that automatic feature selection guided solely by internal clustering metrics favors low-dimensional configurations and, when available, highly skewed scale variables, and that geometric clustering quality does not imply financial relevance.
+  This study investigates the influence of feature selection on the geometric quality and financial relevance of clusters obtained through unsupervised machine learning techniques using fundamental data from companies listed on B3, the Brazilian stock exchange. A total of 25 fundamental indicators for 53 stocks from the Ibovespa theoretical portfolio in force from May to August 2019 were collected using the \textit{yfinance} library. Following data preprocessing, a Recursive Feature Elimination (RFE) method adapted to unsupervised learning was applied in conjunction with the \textit{K-means} algorithm. Two experiments were conducted: the first using the original set of 25 indicators and the second using exclusively 13 relative financial indicators. In both experiments, the average Silhouette score tended to decrease as the number of features increased, favoring single-feature configurations: total debt, selected in all ten runs of the first experiment, and operating margin, selected in nine of the ten runs of the second experiment. The average Silhouette and Davies-Bouldin index values were 0.9140 and 0.0885 in the first experiment, and 0.6480 and 0.5426 in the second, respectively. To assess the financial relevance of the clusters, a Financial Soundness Index (FSI) was proposed, with the resulting partitions accounting for 0.53\% and 24.39\% of its variance, respectively, the latter association being partly mechanical, since operating margin is a component of the index. Sensitivity analysis revealed stronger associations with the FSI in partitions based on features that were themselves components of the index: the alternative selection in the second experiment, the price-to-earnings (P/E) ratio, produced the partition with the highest Silhouette and virtually no association with the FSI. A retrospective analysis of stock price appreciation (2019--2024) revealed no statistically significant differences between the clusters of the final models. The results indicate that, within the experimental setting investigated, feature selection guided exclusively by internal cluster validation metrics may favor geometrically well-defined clusters with limited financial relevance, and that geometric quality is not a reliable indicator of such relevance, even when only relative financial indicators are used.
+%This study investigates the application of unsupervised machine learning techniques to identify groups of companies listed on B3 with similar fundamental characteristics, evaluating the influence of feature selection on the geometric quality and financial relevance of the resulting clusters. Twenty-four fundamental indicators from 69 stocks, mostly from the Ibovespa index, were collected using the \textit{yfinance} library. After preprocessing with median imputation, iterative winsorization, and Min-Max normalization, a recursive feature elimination (RFE) method adapted to unsupervised learning was combined with the \textit{K-means} algorithm. Two experiments were conducted: the first considering the original set of 24 indicators and the second using exclusively 13 relative financial indicators. In both experiments, the average Silhouette index decreased as the number of features increased, and the selected configuration used a single feature: in the first, total cash, an absolute scale variable, selected in all ten repetitions, with an average Silhouette index of 0.7697 and an average Davies-Bouldin index of 0.4442; in the second, the price-to-earnings ratio, selected in eight of ten repetitions, with an average Silhouette index of 0.7489 and an average Davies-Bouldin index of 0.4317. To evaluate the financial relevance of the clusters, a multidimensional Financial Soundness Index (ISF) was proposed: the partitions explained only 0.54\% ($\eta^2_{\text{ISF}} = 0.0054$) and 0.85\% ($\eta^2_{\text{ISF}} = 0.0085$) of its variance, respectively. A sensitivity analysis showed that partitions more associated with the ISF arise only when the retained feature is a component of the index itself. Retrospective analysis of historical stock returns (2019--2024) found no statistically significant differences in either experiment (conventional ANOVA $p = 0.9413$ and $p = 0.5899$; Kruskal-Wallis $p = 0.5653$ and $p = 0.1780$). It is concluded that automatic feature selection guided solely by internal clustering metrics favors low-dimensional configurations and highly skewed variables, whether of scale or pricing, and that geometric clustering quality does not imply financial relevance, even when the input is restricted to relative indicators.
   \end{foreignabstract}
   \printlosymbols  
   \printloabbreviations
@@ -137,10 +142,13 @@ This study investigates the application of unsupervised machine learning techniq
 
 %Nessa parte é interessante dar aquele contexto sobre o problema da pesquisa, de maneira mais geral e abrangente
 
-No cenário atual de investimentos, identificar empresas com fundamentos sólidos tem sido um grande problema para os investidores que buscam maximizar o retorno e minimizar os riscos. A análise fundamentalista é um método bastante utilizado por investidores para avaliar o valor intrínseco de ações a partir de indicadores financeiros como preço, lucro, endividamento e crescimento, sendo uma abordagem amplamente conhecida e eficaz para selecionar ativos de qualidade. No entanto, devido ao grande volume de dados e a complexidade do mercado financeiro, métodos tradicionais de análise podem ser insuficientes. Assim, o uso de técnicas de aprendizado de máquina para agrupar empresas com base em seus fundamentos financeiros se destaca como uma alternativa promissora para otimizar o processo de seleção de ações.
+No cenário atual de investimentos, identificar empresas com fundamentos sólidos tem sido um grande problema para os investidores que buscam maximizar o retorno e minimizar os riscos. A análise fundamentalista é uma abordagem amplamente utilizada por investidores para avaliar o valor intrínseco das ações e a situação econômico-financeira das empresas, com base em indicadores de precificação, rentabilidade, endividamento, liquidez e crescimento, auxiliando na identificação e na seleção de ativos para investimento. 
+
+Entretanto, a diversidade de indicadores fundamentalistas, a natureza multidimensional dos dados e a complexidade das relações entre esses indicadores tornam desafiadora a identificação de padrões e similaridades entre empresas. Nesse contexto, técnicas de aprendizado de máquina, particularmente de aprendizado não supervisionado, apresentam-se como uma alternativa para a análise desses dados, possibilitando a identificação de padrões e a formação de agrupamentos de empresas com características fundamentalistas semelhantes.
 
 %Aqui já é mostrado o campo central do estudo, focando em descrever o que é Clusterização e seu funcionamento
-O \textit{clustering}, uma técnica de mineração de dados, tem sido cada vez mais utilizada no campo de investimentos em ações, auxiliando na análise de grandes volumes de informações e na segmentação de ativos semelhantes com base em vários critérios, como fatores específicos da indústria, lucratividade, e indicadores fundamentais \cite{Zhuo2002Application}, ajudando na identificação de padrões e tomada de decisões. Ao revelar a similaridade entre ações e categorizá-las de acordo com seus fundamentos financeiros, o \textit{clustering} facilita a seleção de ativos para compor portfólios mais diversificados e com risco reduzido, possibilitando uma gestão de investimentos mais estratégica e orientada por dados \cite{Zhuo2002Application}.
+
+O \textit{clustering} (análise de agrupamentos) constitui uma das principais tarefas do aprendizado de máquina não supervisionado, cujo objetivo é identificar grupos de objetos com características semelhantes em conjuntos de dados não rotulados. No contexto do mercado financeiro, técnicas de agrupamento têm sido utilizadas na identificação de padrões e na segmentação de ativos com base em diferentes critérios, como características setoriais, rentabilidade e indicadores fundamentalistas \cite{Zhuo2002Application}. Ao identificar similaridades entre empresas com base em seus indicadores financeiros, essas técnicas podem contribuir para a compreensão da estrutura dos dados, a caracterização de diferentes perfis empresariais e o fornecimento de informações complementares ao processo de tomada de decisão dos investidores.
 
 %Após a seção acima seria legal introduzir outros temas importantes da pesquisa como k-means
 Diante desse contexto, estabelece-se a seguinte questão de pesquisa: técnicas de aprendizado de máquina não supervisionado, combinadas com métodos de seleção de atributos, são capazes de identificar grupos de empresas com fundamentos financeiros sólidos ou tendem a agrupá-las segundo outras características, como o porte econômico?
@@ -156,41 +164,130 @@ Investigar a capacidade de técnicas de aprendizado de máquina não supervision
 
 \section{Objetivos específicos}
 
+Os objetivos específicos foram estabelecidos de forma complementar e articulada, de modo que o cumprimento integral desses objetivos permita alcançar o objetivo geral da pesquisa, assegurando a coerência entre os propósitos da investigação e os procedimentos metodológicos adotados. A seguir, são apresentados os objetivos específicos deste trabalho.
+
 \begin{itemize}
-    \item Selecionar um conjunto de ações negociadas na B3 e coletar seus respectivos indicadores fundamentalistas.
+    \item Construir uma base de dados fundamentalistas de empresas 
+    negociadas na B3, aplicando procedimentos de coleta e 
+    pré-processamento dos dados.
 
-    \item Aplicar técnicas de pré-processamento dos dados, contemplando o tratamento de valores ausentes, valores atípicos e a normalização dos atributos.
+    \item Adaptar o método de eliminação recursiva de atributos 
+    (RFE) ao contexto do aprendizado não supervisionado, utilizando 
+    métricas internas de avaliação de agrupamentos como critério 
+    de seleção.
 
-    \item Adaptar o método de eliminação recursiva de atributos (RFE) ao contexto de aprendizado não supervisionado, visando identificar subconjuntos de atributos relevantes para a formação dos agrupamentos.
+    \item Avaliar experimentalmente a influência da seleção de 
+    atributos e da utilização de indicadores absolutos e relativos 
+    sobre a qualidade geométrica dos agrupamentos obtidos pelo 
+    algoritmo \textit{K-means}.
 
-    \item Aplicar o algoritmo \textit{K-means}, considerando diferentes quantidades de atributos e de grupos, tanto sobre o conjunto completo de indicadores quanto sobre um conjunto restrito a indicadores financeiros relativos.
+    \item Avaliar a relevância financeira dos agrupamentos obtidos 
+    por meio da caracterização dos grupos e da proposição de um 
+    Índice de Solidez Financeira (ISF).
 
-    \item Avaliar a qualidade geométrica dos agrupamentos obtidos por meio dos índices de Silhueta e Davies-Bouldin.
-
-    \item Caracterizar os grupos identificados com base em seus indicadores fundamentalistas e em um Índice de Solidez Financeira (ISF), investigando se a segmentação reflete diferenças na qualidade financeira ou no porte das empresas.
-
-    \item Investigar, por meio de análise estatística retrospectiva com verificação de pressupostos, a existência de diferenças significativas na valorização histórica das ações pertencentes aos diferentes grupos.
-
-    \item Identificar as potencialidades e limitações da abordagem proposta para a análise fundamentalista de empresas.
+    \item Investigar, por meio de análise estatística retrospectiva, 
+    a existência de diferenças significativas na valorização 
+    histórica das ações pertencentes aos diferentes grupos.
 \end{itemize}
+
 
 \section{Delimitação do problema}
 
-A delimitação do problema desta pesquisa está focada na aplicação de técnicas de aprendizado de máquina, especificamente métodos de \textit{clustering}, para investigar o agrupamento de empresas listadas na B3 a partir de seus dados fundamentalistas. O estudo é restrito às empresas que fazem parte da bolsa de valores brasileira, considerando um conjunto representativo e relevante dentro deste universo. A análise é baseada em indicadores financeiros amplamente utilizados na análise fundamentalista, como preço, lucro, endividamento, liquidez e rentabilidade, sendo esses os critérios principais para segmentar as empresas.
+Esta pesquisa delimita-se à avaliação experimental de técnicas de aprendizado de máquina não supervisionado, com ênfase na seleção de atributos e na análise de agrupamentos, utilizando dados fundamentalistas de empresas negociadas na B3 como domínio de aplicação.
 
-Ademais, o trabalho se concentra no uso de aprendizado não supervisionado, com a implementação do algoritmo \textit{K-means}, para realizar a segmentação das empresas de acordo com a similaridade em seus fundamentos financeiros. A pesquisa não aborda o uso de técnicas de aprendizado supervisionado, como redes neurais ou modelos de regressão, nem o impacto de variáveis externas como a situação econômica global, políticas fiscais ou mudanças regulatórias, embora esses fatores possam influenciar os resultados de maneira indireta. Portanto, a delimitação do problema visa criar um modelo computacional que identifique e agrupe as empresas com base em características financeiras observáveis, deixando de fora aspectos qualitativos ou que envolvam grandes volumes de dados não estruturados.
+Quanto aos dados, a investigação restringe-se a um conjunto de ações negociadas no mercado acionário brasileiro, integrantes da carteira teórica do Ibovespa vigente de maio a agosto de 2019, e a indicadores financeiros relacionados à precificação, à rentabilidade, à eficiência operacional, à liquidez, ao endividamento e ao porte econômico das empresas. Não são incorporados explicitamente à análise indicadores macroeconômicos, fatores políticos e regulatórios ou aspectos qualitativos das empresas, como governança corporativa, qualidade da gestão, vantagens competitivas e posicionamento estratégico. Além disso, a pesquisa não contempla a utilização de dados não estruturados, como notícias, relatórios gerenciais e informações provenientes de redes sociais.
 
-No contexto deste trabalho, a solidez dos fundamentos financeiros de uma empresa está associada a dimensões como rentabilidade, eficiência operacional, liquidez e nível de endividamento. Ressalta-se que o porte econômico de uma empresa, isoladamente, não constitui evidência de solidez financeira. Da mesma forma, a valorização histórica das ações não representa, necessariamente, uma medida direta da qualidade dos fundamentos empresariais. Assim, a análise da valorização histórica será utilizada como elemento complementar e retrospectivo de avaliação dos agrupamentos, sem estabelecer relações de causalidade ou capacidade preditiva.
+No âmbito computacional, a pesquisa restringe-se à utilização do algoritmo \textit{K-means}, associado a uma adaptação do método de eliminação recursiva de atributos (RFE) ao contexto do aprendizado não supervisionado. Portanto, não contempla a comparação experimental com outros algoritmos de agrupamento ou métodos de seleção de atributos, tampouco a aplicação de técnicas de aprendizado supervisionado.
+
+A investigação limita-se a dois cenários experimentais: o primeiro considera o conjunto original de indicadores fundamentalistas, composto por indicadores absolutos e relativos, enquanto o segundo considera exclusivamente indicadores relativos. A avaliação da qualidade geométrica dos agrupamentos restringe-se aos índices de Silhueta e Davies-Bouldin, enquanto a avaliação da relevância financeira considera a caracterização dos grupos e a utilização de um Índice de Solidez Financeira (ISF), proposto neste trabalho, de caráter exploratório e sem validação externa independente.
+
+Quanto à dimensão temporal, a pesquisa contempla uma análise estatística retrospectiva da valorização das ações no período de 2019 a 2024. Não são realizadas análises prospectivas, avaliações da estabilidade temporal dos agrupamentos ou experimentos com diferentes períodos de referência dos indicadores fundamentalistas.
+
+A pesquisa possui caráter exploratório e experimental, não contemplando a previsão de preços ou retornos de ações, a otimização de carteiras de investimentos, a recomendação de ativos ou o estabelecimento de relações de causalidade entre os indicadores fundamentalistas e o desempenho das ações.
+
+Por fim, os resultados obtidos estão condicionados à amostra, aos atributos, aos métodos computacionais e aos critérios de avaliação adotados, não sendo necessariamente generalizáveis para outros mercados financeiros, conjuntos de dados ou configurações experimentais.
+
 
 \section{Justificativa}
 
-A análise e a identificação de empresas com fundamentos sólidos é um problema de interesse no campo das finanças, pois impacta diretamente a tomada de decisões de investidores. Embora a análise fundamentalista seja uma abordagem consolidada, a complexidade e a inter-relação entre múltiplos indicadores financeiros tornam esse processo desafiador, exigindo novas metodologias para aprimorar os resultados. Nesse contexto, o uso de técnicas de aprendizado de máquina, como o \textit{clustering}, oferece uma abordagem inovadora e promissora, alinhada com as tendências científicas atuais que buscam automatizar e otimizar a análise de grandes volumes de dados financeiros.
+A identificação de padrões e estruturas em conjuntos de dados não 
+rotulados constitui um importante problema de pesquisa na área de 
+aprendizado de máquina não supervisionado. Nesse contexto, as técnicas 
+de agrupamento buscam identificar estruturas de similaridade entre 
+objetos, permitindo a descoberta de padrões sem a necessidade de 
+conhecimento prévio sobre as classes existentes.
 
-Do ponto de vista técnico, o problema é viável de ser tratado computacionalmente, uma vez que existem diversas técnicas de aprendizado de máquina que podem ser aplicadas para resolver problemas de agrupamento de dados, como o \textit{clustering}. Tais técnicas são bem estabelecidas e amplamente utilizadas em outras áreas de pesquisa e no mercado financeiro, como demonstrado em trabalhos publicados que aplicam aprendizado não supervisionado para análise de dados financeiros e agrupamento de ativos. Além disso, ferramentas computacionais modernas, como bibliotecas de Python e R, oferecem implementações eficientes dessas técnicas, tornando o tratamento do problema tanto prático quanto viável.
+Entretanto, a qualidade dos agrupamentos obtidos depende de diferentes 
+fatores, entre os quais se destacam a representação dos dados, a 
+seleção dos atributos, as medidas de similaridade e os critérios 
+empregados na avaliação dos agrupamentos.
 
-Em termos financeiros, a utilização de dados públicos e gratuitos sobre as empresas listadas na B3 oferece uma grande oportunidade para realizar análises aprofundadas e eficientes sem a necessidade de investimentos elevados em dados pagos. Essas informações são amplamente acessíveis e podem ser usadas para gerar insights valiosos sobre o comportamento financeiro das empresas, contribuindo para a otimização da seleção de ativos e para a gestão de portfólios. A acessibilidade desses dados torna a proposta do trabalho financeiramente viável e relevante para um público amplo, desde investidores individuais até profissionais do mercado financeiro.
+Segundo \citeonline{dy2004feature}, a seleção de atributos em 
+aprendizado não supervisionado apresenta desafios particulares em 
+razão da ausência de rótulos que orientem a identificação dos 
+atributos relevantes. Além disso, determinados critérios de avaliação 
+podem apresentar vieses associados à dimensionalidade dos dados, 
+favorecendo subconjuntos de atributos que não necessariamente 
+representam as características de interesse do problema investigado.
 
-Dessa forma, a combinação dessas justificativas torna o problema não apenas relevante, mas também passível de ser resolvido com a aplicação de técnicas computacionais modernas, utilizando dados financeiros amplamente disponíveis, tornando a pesquisa relevante e acessível.
+Outro desafio relevante consiste na avaliação da qualidade dos 
+agrupamentos. Métricas internas de validação, como o coeficiente de 
+Silhueta \cite{rousseeuw1987silhouettes} e o índice Davies-Bouldin 
+\cite{davies1979cluster}, permitem avaliar propriedades geométricas 
+dos agrupamentos, considerando aspectos como a coesão intragrupo e 
+a separação intergrupos. Entretanto, resultados satisfatórios nessas 
+métricas não garantem, necessariamente, que os agrupamentos 
+identificados sejam semanticamente relevantes para o domínio de 
+aplicação.
+
+\citeonline{handl2005computational} destacam que a validação interna 
+pode ser insuficiente para determinar a relevância dos agrupamentos 
+em problemas reais, sendo importante complementar essa avaliação 
+com critérios fundamentados no conhecimento do domínio.
+
+\citeonline{gagolewski2021cluster} demonstram experimentalmente que 
+a otimização de métricas internas de validação pode favorecer 
+agrupamentos com baixa correspondência às estruturas reconhecidas 
+por especialistas. Esses resultados reforçam a necessidade de 
+investigar a relação entre a qualidade geométrica dos agrupamentos 
+e sua relevância no contexto do problema investigado.
+
+Diante desse contexto, justifica-se a realização de investigações 
+experimentais que analisem a relação entre a qualidade geométrica 
+dos agrupamentos, os atributos selecionados e a relevância 
+semântica dos padrões identificados.
+
+Neste trabalho, os dados fundamentalistas de empresas negociadas 
+na B3 são utilizados como domínio de aplicação para investigar 
+esse problema computacional. A diversidade de indicadores 
+financeiros, incluindo atributos absolutos e relativos, permite 
+analisar experimentalmente como diferentes representações dos 
+dados influenciam a formação e a interpretação dos agrupamentos.
+
+A viabilidade técnica desta pesquisa é sustentada por estudos 
+anteriores que aplicaram técnicas de agrupamento à análise de 
+dados do mercado financeiro 
+\cite{da2005stock,nanda2010clustering,bini2016clustering,
+tekin2017classification,korzeniewski2018efficient,
+wu2020application}. Esses trabalhos demonstram a aplicabilidade 
+de métodos de aprendizado não supervisionado na identificação 
+de padrões em dados financeiros, fornecendo suporte metodológico 
+para a investigação experimental proposta.
+
+A relevância científica deste estudo consiste, portanto, em 
+investigar em que medida a seleção de atributos orientada por 
+métricas internas de validação favorece a identificação de 
+agrupamentos relevantes para o domínio de aplicação ou privilegia 
+estruturas geometricamente bem definidas, mas com limitada 
+capacidade de representar as características de interesse.
+
+Dessa forma, pretende-se contribuir para a compreensão das 
+potencialidades e limitações das técnicas de agrupamento 
+associadas à seleção de atributos em aprendizado não 
+supervisionado, fornecendo evidências experimentais que possam 
+subsidiar futuras investigações sobre a avaliação e a 
+interpretação de agrupamentos em dados multidimensionais.
+
 
 \section{Organização do trabalho}
 
@@ -496,26 +593,42 @@ O capítulo de Procedimento Metodológico descreve as etapas e métodos adotados
 
 \chapter{Procedimento metodológico}
 
-Esta pesquisa se caracteriza como aplicada, pois visa resolver problemas práticos no campo dos investimentos financeiros, utilizando técnicas de aprendizado de máquina para identificar empresas com fundamentos sólidos. Além disso, é classificada como uma pesquisa exploratória, pois busca compreender melhor a aplicação de métodos de clustering em dados financeiros, um tema que ainda necessita de aprofundamento.
 
-Em relação à abordagem, a pesquisa é quantitativa, uma vez que lida com dados numéricos e indicadores financeiros, com foco na análise estatística e computacional desses dados. O procedimento metodológico segue uma abordagem de estudo de caso, concentrando-se em um conjunto específico de empresas listadas na B3, e utiliza dados públicos e históricos para análise, com o objetivo de categorizar essas empresas com base em seus fundamentos financeiros, utilizando técnicas de agrupamento para revelar padrões entre elas. Além disso, a pesquisa adota uma metodologia quantitativa-computacional, pois envolve a coleta, organização e análise de grandes volumes de dados por meio de algoritmos de aprendizado de máquina, especificamente a técnica de \textit{clustering}.
+Esta pesquisa caracteriza-se como exploratória e experimental, de abordagem quantitativa, inserida no contexto do aprendizado de máquina não supervisionado. A investigação busca compreender a relação entre a seleção de atributos, a qualidade geométrica dos agrupamentos e sua relevância no domínio de aplicação, utilizando dados fundamentalistas de empresas negociadas na B3.
+
+O procedimento metodológico fundamenta-se na realização de experimentos computacionais comparativos, envolvendo técnicas de pré-processamento de dados, seleção de atributos, agrupamento e avaliação dos resultados. A investigação contempla dois cenários experimentais, diferenciados pelo conjunto de atributos disponibilizados ao processo de seleção, permitindo analisar a influência da representação dos dados sobre os agrupamentos obtidos.
+
+A avaliação experimental considera tanto métricas internas de validação de agrupamentos quanto critérios específicos do domínio de aplicação, complementados por análises estatísticas. Dessa forma, busca-se investigar as potencialidades e limitações da abordagem computacional empregada, sem pretensão de estabelecer relações de causalidade ou desenvolver modelos preditivos.
+
+% Esta pesquisa se caracteriza como aplicada, pois visa resolver problemas práticos no campo dos investimentos financeiros, utilizando técnicas de aprendizado de máquina para identificar empresas com fundamentos sólidos. Além disso, é classificada como uma pesquisa exploratória, pois busca compreender melhor a aplicação de métodos de clustering em dados financeiros, um tema que ainda necessita de aprofundamento.
+
+% Em relação à abordagem, a pesquisa é quantitativa, uma vez que lida com dados numéricos e indicadores financeiros, com foco na análise estatística e computacional desses dados. O procedimento metodológico segue uma abordagem de estudo de caso, concentrando-se em um conjunto específico de empresas listadas na B3, e utiliza dados públicos e históricos para análise, com o objetivo de categorizar essas empresas com base em seus fundamentos financeiros, utilizando técnicas de agrupamento para revelar padrões entre elas. Além disso, a pesquisa adota uma metodologia quantitativa-computacional, pois envolve a coleta, organização e análise de grandes volumes de dados por meio de algoritmos de aprendizado de máquina, especificamente a técnica de \textit{clustering}.
 
 Para a implementação dos modelos e a análise dos dados, foi utilizada a linguagem de programação Python, devido à sua robustez e às suas bibliotecas para manipulação de dados e aprendizado de máquina, como pandas, numpy, scikit-learn e matplotlib. Essas ferramentas permitiram a realização de pré-processamento de dados, implementação dos algoritmos de clustering e visualização dos resultados.
 
 \section{Fluxo da pesquisa}
 
-O fluxo da pesquisa, apresentado na Figura \ref{fig:fluxoPesquisa}, foi conduzido em etapas sequenciais: seleção da amostra, coleta dos dados, pré-processamento, seleção de atributos, agrupamento e avaliação dos grupos, análise retrospectiva da valorização das ações com verificação dos pressupostos estatísticos, execução de um experimento complementar utilizando exclusivamente indicadores financeiros relativos e avaliação da solidez financeira por meio do Índice de Solidez Financeira (ISF). Cada etapa é descrita nas subseções a seguir. Todo o processo foi implementado como um \textit{pipeline} em Python, de modo que a execução completa, da leitura dos dados à geração dos gráficos e tabelas, pode ser reproduzida com um único comando.
+O procedimento metodológico desta pesquisa foi organizado em oito etapas, conforme apresentado na Figura~\ref{fig:fluxoPesquisa}: seleção da amostra, coleta dos dados, pré-processamento dos dados, definição dos cenários experimentais, seleção de atributos com RFE não supervisionado, agrupamento e avaliação da qualidade geométrica, avaliação da solidez financeira dos agrupamentos e análise retrospectiva da valorização das ações.
 
-\begin{figure}[htbp]
+Foram definidos dois cenários experimentais, diferenciados pela composição do conjunto de indicadores fundamentalistas. Em ambos, foram aplicados os mesmos procedimentos computacionais de seleção de atributos, agrupamento e avaliação, permitindo investigar a influência da representação dos dados sobre a qualidade geométrica e a relevância financeira dos agrupamentos.
+
+\begin{figure}[H]
     \centering
     \caption{Fluxo da pesquisa}
     \label{fig:fluxoPesquisa}
-    \includegraphics[width=0.9\textwidth]{imagens/fluxoPesquisa.png}
+    \includegraphics[
+        width=0.7\textwidth,
+        height=0.7\textheight,
+        keepaspectratio
+    ]{imagens/fluxo_novo.jpeg}
+    \caption*{\textnormal{Fonte: Autoria própria}}
 \end{figure}
 
-\subsection{Seleção da amostra}
+Os procedimentos computacionais foram implementados na linguagem Python, visando à reprodutibilidade dos experimentos. Cada etapa do fluxo da pesquisa é detalhada nas subseções seguintes.
 
-A amostra foi definida a partir da carteira teórica do Ibovespa vigente entre 6 de maio e 30 de agosto de 2019, composta por 66 ativos de 63 empresas \cite{b3_carteira_ibovespa_2019}. Essa carteira foi escolhida por estar em vigor no início da janela de valorização analisada (junho de 2019, Seção \ref{sec:coleta}), de modo que a amostra reúne as ações mais negociadas da B3 naquele momento, segundo os critérios de liquidez do próprio índice. A partir dos 66 ativos da carteira, foram aplicados três ajustes:
+\subsection{Seleção da amostra}\label{sec:amostra}
+
+A primeira etapa da pesquisa consistiu na seleção da amostra, definida a partir da carteira teórica do Ibovespa vigente entre 6 de maio e 30 de agosto de 2019, composta por 66 ativos de 63 empresas \cite{b3_carteira_ibovespa_2019}. Essa carteira foi escolhida por estar em vigor no início da janela de valorização analisada (junho de 2019, Seção \ref{sec:coleta}), de modo que a amostra reúne as ações mais negociadas da B3 naquele momento, segundo os critérios de liquidez do próprio índice. A partir dos 66 ativos da carteira, foram aplicados três ajustes:
 
 \begin{itemize}
     \item \textbf{Mudanças de código de negociação:} treze ativos continuam sendo negociados, mas com outro código, por mudança de razão social, conversão de classe de ações ou reorganização societária. Seus dados foram coletados pelo código atual: BTOW3 (atual AMER3), CCRO3 (MOTV3), ELET3 (AXIA3), EMBR3 (EMBJ3), ESTC3 (YDUQ3), IGTA3 (IGTI3), KROT3 (COGN3), MRFG3 (MBRF3), PCAR4 (PCAR3), BRDT3 (VBBR3), VIVT4 (VIVT3), TIMP3 (TIMS3) e VVAR3 (BHIA3).
@@ -527,188 +640,523 @@ Ao final, a amostra ficou composta por 53 ações, todas com indicadores fundame
 
 \subsection{Coleta dos dados}\label{sec:coleta}
 
-Os dados fundamentalistas foram obtidos com a biblioteca \textit{yfinance} \cite{yahoo_finance}, que acessa as informações publicadas pelo Yahoo Finance. Para cada ação, foram consultados 26 campos; um deles (\texttt{earningsPerShare}) veio vazio para todas as empresas e foi removido, restando os 25 indicadores listados na Tabela \ref{tb:indicadores}. O índice PEG (\texttt{pegRatio}) foi informado pela fonte para 36 das 53 ações; nas demais, o valor ausente foi tratado como descrito na Seção \ref{sec:preproc}. Para evitar o bloqueio da fonte por excesso de requisições, as consultas foram feitas uma a uma, com intervalo de um segundo, e os dados coletados foram armazenados em um arquivo CSV, reutilizado nas execuções seguintes. O código de coleta é apresentado no Apêndice \ref{ap:codigos}.
+A segunda etapa da pesquisa consistiu na coleta dos indicadores fundamentalistas e do histórico de preços dos ativos selecionados. Para isso, foi utilizada a biblioteca \textit{yfinance} \cite{yahoo_finance}, disponível para a linguagem Python, que permite acessar informações financeiras disponibilizadas pela plataforma Yahoo Finance.
+
+Inicialmente, foram consultados 26 campos relacionados a diferentes dimensões financeiras das empresas, incluindo porte econômico, rentabilidade, lucratividade, liquidez, endividamento e precificação de mercado. Entretanto, um desses campos (\texttt{earningsPerShare}) não apresentou valores disponíveis para nenhum dos ativos e, consequentemente, foi excluído da base de dados. Dessa forma, foram mantidos os 25 indicadores fundamentalistas apresentados na Tabela~\ref{tb:indicadores}. O índice PEG (\texttt{pegRatio}) foi informado pela fonte para 36 das 53 ações; nas demais, o valor ausente foi tratado como descrito na Seção~\ref{sec:preproc}.
 
 \begin{table}[htbp]
-  \centering
-  \small
-  \caption{Indicadores fundamentalistas coletados por meio da biblioteca \textit{yfinance}}
-  \label{tb:indicadores}
-  \begin{tabular}{ll}
-    \hline
-    \textbf{Campo no \textit{yfinance}} & \textbf{Indicador} \\
-    \hline
-    \texttt{marketCap} & Valor de mercado \\
-    \texttt{enterpriseValue} & Valor da firma (EV) \\
-    \texttt{totalRevenue} & Receita total \\
-    \texttt{ebitda} & EBITDA \\
-    \texttt{totalCash} & Caixa total \\
-    \texttt{totalDebt} & Dívida total \\
-    \texttt{freeCashflow} & Fluxo de caixa livre \\
-    \texttt{trailingPE} & Preço sobre lucro (P/L) dos últimos 12 meses \\
-    \texttt{forwardPE} & P/L projetado \\
-    \texttt{pegRatio} & Índice PEG (P/L sobre crescimento do lucro) \\
-    \texttt{priceToBook} & Preço sobre valor patrimonial (P/VP) \\
-    \texttt{bookValue} & Valor patrimonial por ação (VPA) \\
-    \texttt{trailingEps} & Lucro por ação (LPA) dos últimos 12 meses \\
-    \texttt{forwardEps} & LPA projetado \\
-    \texttt{revenuePerShare} & Receita por ação \\
-    \texttt{enterpriseToRevenue} & EV sobre receita \\
-    \texttt{enterpriseToEbitda} & EV sobre EBITDA \\
-    \texttt{profitMargins} & Margem líquida \\
-    \texttt{grossMargins} & Margem bruta \\
-    \texttt{operatingMargins} & Margem operacional \\
-    \texttt{returnOnAssets} & Retorno sobre o ativo (ROA) \\
-    \texttt{returnOnEquity} & Retorno sobre o patrimônio líquido (ROE) \\
-    \texttt{debtToEquity} & Dívida sobre patrimônio (em \%) \\
-    \texttt{currentRatio} & Liquidez corrente \\
-    \texttt{quickRatio} & Liquidez seca \\
-    \hline
-  \end{tabular}
+    \centering
+    \small
+    \caption{Indicadores fundamentalistas coletados por meio da biblioteca \textit{yfinance}}
+    \label{tb:indicadores}
+    \begin{tabular}{ll}
+        \hline
+        \textbf{Campo no \textit{yfinance}} & \textbf{Indicador} \\
+        \hline
+        \texttt{marketCap} & Valor de mercado \\
+        \texttt{enterpriseValue} & Valor da firma (EV) \\
+        \texttt{totalRevenue} & Receita total \\
+        \texttt{ebitda} & EBITDA \\
+        \texttt{totalCash} & Caixa total \\
+        \texttt{totalDebt} & Dívida total \\
+        \texttt{freeCashflow} & Fluxo de caixa livre \\
+        \texttt{trailingPE} & Preço sobre lucro (P/L) dos últimos 12 meses \\
+        \texttt{forwardPE} & P/L projetado \\
+        \texttt{pegRatio} & Índice PEG (P/L sobre crescimento do lucro) \\
+        \texttt{priceToBook} & Preço sobre valor patrimonial (P/VP) \\
+        \texttt{bookValue} & Valor patrimonial por ação (VPA) \\
+        \texttt{trailingEps} & Lucro por ação (LPA) dos últimos 12 meses \\
+        \texttt{forwardEps} & LPA projetado \\
+        \texttt{revenuePerShare} & Receita por ação \\
+        \texttt{enterpriseToRevenue} & EV sobre receita \\
+        \texttt{enterpriseToEbitda} & EV sobre EBITDA \\
+        \texttt{profitMargins} & Margem líquida \\
+        \texttt{grossMargins} & Margem bruta \\
+        \texttt{operatingMargins} & Margem operacional \\
+        \texttt{returnOnAssets} & Retorno sobre o ativo (ROA) \\
+        \texttt{returnOnEquity} & Retorno sobre o patrimônio líquido (ROE) \\
+        \texttt{debtToEquity} & Dívida sobre patrimônio líquido (em \%) \\
+        \texttt{currentRatio} & Liquidez corrente \\
+        \texttt{quickRatio} & Liquidez seca \\
+        \hline
+    \end{tabular}
+    \caption*{\textnormal{Autoria própria}}
 \end{table}
 
-Além dos indicadores, foi obtido o histórico de preços de fechamento ajustados de cada ação entre 6 de junho de 2019 e 6 de junho de 2024. A partir dele, calculou-se a valorização percentual $V$ de cada ação no período, conforme a Equação \ref{eq:valorizacao}, em que $P_i$ é o primeiro e $P_f$ o último preço disponível na janela. Essa informação não foi usada no agrupamento; ela serviu apenas para avaliar, depois, se os grupos formados tiveram desempenhos de mercado diferentes.
+Para reduzir a possibilidade de restrições de acesso à fonte de dados decorrentes do excesso de requisições, as consultas foram realizadas individualmente, com intervalo de um segundo entre requisições consecutivas. Os dados coletados foram armazenados em um arquivo no formato CSV, posteriormente reutilizado nas execuções experimentais. Esse procedimento permitiu manter a consistência da base de dados entre os cenários investigados, evitando que eventuais atualizações das informações financeiras interferissem na comparação dos resultados.
+
+Complementarmente, foram coletados os preços históricos de fechamento ajustados dos ativos, compreendendo o período de 6 de junho de 2019 a 6 de junho de 2024. A partir dessas informações, calculou-se a variação percentual acumulada dos preços ajustados de cada ativo, conforme a Equação~\ref{eq:valorizacao}.
 
 \begin{equation}
     \label{eq:valorizacao}
     V = \frac{P_f - P_i}{P_i} \times 100
 \end{equation}
 
-Cabe ressaltar que os indicadores fundamentalistas correspondem às informações disponibilizadas pela fonte no momento da coleta, e não necessariamente àquelas disponíveis no início da janela histórica de valorização das ações. Dessa forma, a comparação entre os agrupamentos e o desempenho histórico possui caráter exclusivamente retrospectivo e exploratório, não constituindo uma avaliação da capacidade preditiva do modelo.
+\noindent
+em que $V$ representa a variação percentual acumulada do preço ajustado do ativo no período analisado, $P_i$ corresponde ao primeiro preço de fechamento ajustado disponível no período e $P_f$ corresponde ao último preço de fechamento ajustado disponível.
 
-\subsection{Pré-processamento}\label{sec:preproc}
+Os dados históricos de preços não foram utilizados como atributos nos procedimentos de seleção de atributos e agrupamento. Essas informações foram empregadas exclusivamente na avaliação retrospectiva do desempenho dos ativos, com o objetivo de investigar a existência de diferenças estatisticamente significativas entre os agrupamentos obtidos.
 
-O pré-processamento foi realizado em quatro passos. Primeiro, os valores ausentes de cada indicador foram substituídos pela mediana da respectiva coluna, para não descartar empresas com poucas lacunas. Segundo, foram removidos os registros com valores infinitos, que podem surgir de divisões por zero. Terceiro, os valores extremos (\textit{outliers}) foram ajustados por winsorização iterativa: em até dez rodadas, cada valor $x$ de um indicador fora do intervalo $[\mu - 3\sigma,\ \mu + 3\sigma]$, em que $\mu$ e $\sigma$ são a média e o desvio-padrão do indicador, foi substituído pelo limite mais próximo. Por fim, todos os indicadores foram normalizados para o intervalo $[0, 1]$ pelo método Min-Max (Equação \ref{eq:minmax}), já que o \textit{K-means} é sensível à escala das variáveis.
+Cabe destacar que os indicadores fundamentalistas correspondem às informações disponibilizadas pela fonte de dados no momento da coleta, e não necessariamente àquelas disponíveis no início do período histórico analisado. Dessa forma, a comparação entre os agrupamentos e o desempenho histórico dos ativos possui caráter exclusivamente retrospectivo e exploratório, não constituindo uma avaliação da capacidade preditiva dos modelos de agrupamento.
 
-\begin{equation}
-    \label{eq:minmax}
-    x' = \frac{x - \min(x)}{\max(x) - \min(x)}
-\end{equation}
+Os códigos-fonte utilizados nos procedimentos de coleta dos indicadores fundamentalistas e dos preços históricos são apresentados no Apêndice~\ref{ap:codigos}.
+
+\subsection{Pré-processamento dos dados}
+\label{sec:preproc}
+
+A terceira etapa da pesquisa consistiu no pré-processamento dos dados fundamentalistas, com o objetivo de tratar inconsistências, reduzir a influência de valores extremos e uniformizar as escalas dos atributos. Esses procedimentos são particularmente relevantes para algoritmos de agrupamento baseados em medidas de distância, como o \textit{K-means}.
+
+O pré-processamento dos dados foi realizado em quatro etapas:
+
+\begin{enumerate}
+
+    \item \textbf{Tratamento de valores ausentes:} os valores ausentes de cada indicador fundamentalista foram substituídos pela mediana dos valores disponíveis do respectivo atributo. A utilização da mediana como medida de tendência central justifica-se por sua menor sensibilidade a valores extremos em comparação com a média aritmética. Esse procedimento permitiu preservar registros que apresentavam informações parcialmente disponíveis.
+
+    \item \textbf{Tratamento de valores infinitos:} os registros que apresentavam valores infinitos foram removidos da base de dados. Esses valores podem decorrer de operações matemáticas indefinidas, como divisões por zero, comprometendo a execução dos procedimentos computacionais subsequentes.
+
+    \item \textbf{Tratamento de valores extremos:} para reduzir a influência de valores extremos (\textit{outliers}), foi aplicado um procedimento de winsorização iterativa baseado na média e no desvio-padrão de cada atributo. Em cada iteração, os valores situados fora do intervalo $[\mu - 3\sigma,\ \mu + 3\sigma]$ foram substituídos pelo limite mais próximo, conforme a Equação~\ref{eq:winsorizacao}.
+
+    \begin{equation}
+        \label{eq:winsorizacao}
+        x^{*} =
+        \begin{cases}
+            \mu - 3\sigma, & \text{se } x < \mu - 3\sigma, \\
+            x, & \text{se } \mu - 3\sigma \leq x \leq \mu + 3\sigma, \\
+            \mu + 3\sigma, & \text{se } x > \mu + 3\sigma,
+        \end{cases}
+    \end{equation}
+
+    \noindent
+    em que $x$ representa o valor original do atributo, $x^{*}$ corresponde ao valor ajustado, $\mu$ representa a média e $\sigma$ o desvio-padrão do respectivo atributo. O procedimento foi aplicado iterativamente, com recálculo da média e do desvio-padrão, limitado a dez iterações. Diferentemente da exclusão de valores extremos, essa abordagem permite preservar os registros da amostra, reduzindo a influência de observações extremas sobre as medidas de distância.
+
+    \item \textbf{Normalização dos atributos:} os valores dos indicadores fundamentalistas foram normalizados para o intervalo $[0,1]$ por meio do método Min-Max, conforme a Equação~\ref{eq:minmax}.
+
+    \begin{equation}
+        \label{eq:minmax}
+        x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}}
+    \end{equation}
+
+    \noindent
+    em que $x$ representa o valor do atributo antes da normalização, $x'$ corresponde ao valor normalizado, e $x_{\min}$ e $x_{\max}$ representam, respectivamente, os valores mínimo e máximo do atributo após o tratamento dos valores extremos.
+
+    A normalização é particularmente importante neste trabalho, uma vez que os indicadores fundamentalistas apresentam diferentes unidades de medida e ordens de grandeza. Sem esse procedimento, atributos com maiores amplitudes numéricas poderiam exercer influência desproporcional sobre o cálculo das distâncias utilizadas pelo algoritmo \textit{K-means}.
+
+\end{enumerate}
+
+Ao final dessa etapa, obteve-se uma base de dados fundamentalistas tratada e normalizada, utilizada na definição dos cenários experimentais e nos procedimentos subsequentes de seleção de atributos e agrupamento.
+
+Cabe destacar que as técnicas de pré-processamento adotadas podem influenciar a distribuição dos atributos e, consequentemente, a estrutura geométrica dos agrupamentos. Dessa forma, os resultados experimentais devem ser interpretados considerando as transformações aplicadas à representação original dos dados.
+
+\subsection{Definição dos cenários experimentais}
+\label{sec:cenarios}
+
+A quarta etapa da pesquisa consistiu na definição dos cenários experimentais, com o objetivo de investigar a influência da composição do conjunto de atributos sobre a qualidade geométrica e a relevância financeira dos agrupamentos obtidos por técnicas de aprendizado de máquina não supervisionado.
+
+Indicadores fundamentalistas absolutos, como valor de mercado, receita total, caixa total e dívida total, estão diretamente associados ao porte econômico das empresas. Por outro lado, indicadores relativos, como índices de rentabilidade, liquidez, endividamento e precificação, permitem comparar características financeiras de empresas com diferentes portes econômicos, embora também possam ser influenciados por particularidades setoriais e contábeis.
+
+Nesse contexto, foram estabelecidos dois cenários experimentais:
+
+\begin{itemize}
+
+    \item \textbf{Cenário experimental 1 -- Conjunto completo de indicadores:} utilização dos 25 indicadores fundamentalistas apresentados na Tabela~\ref{tb:indicadores}, contemplando indicadores absolutos, indicadores expressos por ação e indicadores relativos. Esse cenário permite investigar o comportamento do método de seleção de atributos diante de uma representação mais abrangente das características financeiras das empresas.
+
+    \item \textbf{Cenário experimental 2 -- Indicadores financeiros relativos:} utilização exclusivamente de 13 indicadores financeiros relativos, apresentados na Tabela~\ref{tb:indicadores_relativos}. A exclusão dos indicadores absolutos e daqueles expressos em valores monetários por ação teve como objetivo reduzir a influência direta da escala econômica das empresas, privilegiando características relacionadas à rentabilidade, eficiência operacional, liquidez, endividamento e precificação.
+
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Indicadores financeiros relativos utilizados no segundo cenário experimental}
+    \label{tb:indicadores_relativos}
+    \begin{tabular}{lll}
+        \hline
+        \textbf{Indicador} & \textbf{Campo no \textit{yfinance}} & \textbf{Categoria} \\
+        \hline
+        ROE & \texttt{returnOnEquity} & Rentabilidade \\
+        ROA & \texttt{returnOnAssets} & Rentabilidade \\
+        Margem líquida & \texttt{profitMargins} & Rentabilidade \\
+        Margem bruta & \texttt{grossMargins} & Eficiência operacional \\
+        Margem operacional & \texttt{operatingMargins} & Eficiência operacional \\
+        Dívida sobre patrimônio & \texttt{debtToEquity} & Endividamento \\
+        Liquidez corrente & \texttt{currentRatio} & Liquidez \\
+        Liquidez seca & \texttt{quickRatio} & Liquidez \\
+        P/L & \texttt{trailingPE} & Precificação \\
+        P/L projetado & \texttt{forwardPE} & Precificação \\
+        P/VP & \texttt{priceToBook} & Precificação \\
+        EV/EBITDA & \texttt{enterpriseToEbitda} & Precificação \\
+        EV/Receita & \texttt{enterpriseToRevenue} & Precificação \\
+        \hline
+    \end{tabular}
+    \caption*{\textnormal{Autoria própria}}
+\end{table}
+
+Para assegurar a comparabilidade dos resultados, foram mantidas as mesmas condições metodológicas e computacionais nos dois cenários experimentais, incluindo:
+
+\begin{itemize}
+    \item amostra de 53 ativos;
+    \item fonte e base de dados fundamentalistas;
+    \item procedimentos de pré-processamento dos dados;
+    \item método de seleção de atributos;
+    \item algoritmo de agrupamento;
+    \item intervalo de valores investigados para o número de grupos;
+    \item intervalo de quantidades de atributos investigadas;
+    \item número de repetições experimentais;
+    \item métricas de avaliação da qualidade geométrica;
+    \item critérios de avaliação da relevância financeira;
+    \item período histórico e procedimentos de análise estatística da valorização dos ativos.
+\end{itemize}
+
+A principal diferença entre os cenários experimentais corresponde, portanto, à composição e à dimensionalidade do conjunto inicial de atributos disponibilizados ao método de seleção.
+
+A comparação dos resultados foi conduzida considerando quatro dimensões de avaliação:
+
+\begin{enumerate}
+
+    \item \textbf{Seleção de atributos:} identificação da quantidade e dos atributos selecionados, bem como análise da frequência de seleção ao longo das repetições experimentais.
+
+    \item \textbf{Qualidade geométrica dos agrupamentos:} avaliação da coesão e da separação dos grupos por meio dos índices de Silhueta e Davies-Bouldin.
+
+    \item \textbf{Relevância financeira dos agrupamentos:} avaliação da capacidade dos agrupamentos de distinguir ativos segundo características de solidez financeira, utilizando o Índice de Solidez Financeira (ISF) proposto neste trabalho.
+
+    \item \textbf{Desempenho histórico dos ativos:} investigação da existência de diferenças estatisticamente significativas na valorização histórica dos ativos pertencentes aos diferentes grupos.
+
+\end{enumerate}
+
+A definição desses cenários permite investigar se a restrição do conjunto inicial de atributos a indicadores financeiros relativos favorece a obtenção de agrupamentos com maior relevância financeira, bem como analisar a relação entre a qualidade geométrica e a relevância dos agrupamentos no domínio de aplicação.
+
+Cabe destacar que os dois cenários diferem tanto na natureza quanto na quantidade dos atributos inicialmente disponibilizados. Dessa forma, eventuais diferenças nos resultados não podem ser atribuídas exclusivamente à exclusão dos indicadores absolutos, devendo ser interpretadas considerando as características da representação dos dados em cada cenário experimental.
+
+Nas etapas subsequentes, os procedimentos de seleção de atributos, agrupamento e avaliação foram aplicados separadamente a cada cenário experimental.
 
 \subsection{Seleção de atributos com RFE não supervisionado}
+\label{sec:rfe}
 
-Como as técnicas de \textit{clustering} tratam todas as variáveis com o mesmo peso \cite{cornish2007statistics}, foi necessário escolher quais indicadores usar. Para isso, adaptou-se a eliminação recursiva de atributos (RFE, do inglês \textit{Recursive Feature Elimination}) \cite{guyon2002gene}. Na versão original, o RFE depende de uma variável-alvo, inexistente no aprendizado não supervisionado. Na adaptação proposta, o critério passou a ser o Índice de Silhueta: a cada iteração, remove-se o atributo cuja ausência resulta no maior valor de Silhueta, até restar a quantidade de atributos desejada. O procedimento é descrito no Algoritmo \ref{alg:rfe}. A ordem em que os atributos são eliminados forma um \textit{ranking} de relevância: os últimos a serem removidos são os que mais contribuem para a separação dos grupos.
+A quinta etapa da pesquisa consistiu na seleção de atributos, com o objetivo de identificar subconjuntos de indicadores fundamentalistas que favorecessem a formação de agrupamentos geometricamente bem definidos. Esse procedimento foi aplicado separadamente aos dois cenários experimentais definidos na etapa anterior.
+
+Em sua formulação convencional, o algoritmo \textit{K-means} não atribui explicitamente diferentes graus de relevância aos atributos utilizados no cálculo das distâncias \cite{cornish2007statistics}. Entretanto, a presença de atributos irrelevantes ou redundantes pode comprometer a qualidade dos agrupamentos. Nesse contexto, adotou-se uma estratégia de seleção de atributos baseada na adaptação do método de eliminação recursiva de atributos (RFE, do inglês \textit{Recursive Feature Elimination}) \cite{guyon2002gene} ao contexto do aprendizado não supervisionado.
+
+Em sua formulação original, o RFE utiliza informações provenientes de um modelo supervisionado para determinar a relevância dos atributos. Diante da ausência de uma variável-alvo no aprendizado não supervisionado, a adaptação proposta utiliza o Índice de Silhueta como critério de avaliação dos subconjuntos de atributos, considerando a coesão interna e a separação entre os agrupamentos.
+
+O procedimento inicia-se com o conjunto completo de atributos disponíveis no respectivo cenário experimental. A cada iteração, determina-se o número de grupos $k^{*}$ que maximiza o Índice de Silhueta para o conjunto corrente de atributos, considerando valores de $k$ entre 2 e 9. Em seguida, mantendo-se fixo o valor de $k^{*}$, avalia-se individualmente a remoção de cada atributo, mediante a aplicação do algoritmo \textit{K-means} e o cálculo do respectivo Índice de Silhueta.
+
+O atributo cuja remoção resulta no maior valor do Índice de Silhueta é eliminado do conjunto corrente. Esse procedimento é repetido até que seja atingida a quantidade desejada de atributos. A descrição formal do método é apresentada no Algoritmo~\ref{alg:rfe}.
 
 \begin{algorithm}[H]
-\caption{RFE não supervisionado baseado no Índice de Silhueta}
-\label{alg:rfe}
-\begin{algorithmic}[1]
-\State \textbf{Entrada:} dados normalizados $X$ com conjunto de atributos $F$; quantidade desejada de atributos $n$
-\State \textbf{Saída:} atributos selecionados $F$ e ordem de eliminação $R$
-\State $R \gets \emptyset$
-\While{$|F| > n$}
-    \State $k^{*} \gets \arg\max_{k \in \{2,\dots,9\}} \text{Silhueta}(\text{K-means}_k(X_F))$
-    \For{cada atributo $f \in F$}
-        \State $s_f \gets \text{Silhueta}(\text{K-means}_{k^{*}}(X_{F \setminus \{f\}}))$
-    \EndFor
-    \State $f^{*} \gets \arg\max_{f} s_f$
-    \State $F \gets F \setminus \{f^{*}\}$; acrescentar $f^{*}$ ao final de $R$
-\EndWhile
-\State \Return $F$, $R$
-\end{algorithmic}
+    \caption{RFE não supervisionado baseado no Índice de Silhueta}
+    \label{alg:rfe}
+    \begin{algorithmic}[1]
+        \State \textbf{Entrada:} dados normalizados $X$; conjunto inicial de atributos $F$; quantidade desejada de atributos $n$
+        \State \textbf{Saída:} subconjunto de atributos selecionados $F$; sequência de eliminação $R$
+        \State $R \gets \langle \rangle$
+        \While{$|F| > n$}
+            \State $k^{*} \gets \arg\max_{k \in \{2,\ldots,9\}} \text{Silhueta}(\text{K-means}_k(X_F))$
+            \For{cada atributo $f \in F$}
+                \State $s_f \gets \text{Silhueta}(\text{K-means}_{k^{*}}(X_{F \setminus \{f\}}))$
+            \EndFor
+            \State $f^{*} \gets \arg\max_{f \in F} s_f$
+            \State $F \gets F \setminus \{f^{*}\}$
+            \State $R \gets R \mathbin{\Vert} \langle f^{*} \rangle$
+        \EndWhile
+        \State \Return $F, R$
+    \end{algorithmic}
 \end{algorithm}
 
-\subsection{Agrupamento e avaliação dos grupos}
+No Algoritmo~\ref{alg:rfe}, $X_F$ representa a matriz de dados restrita ao conjunto de atributos $F$, enquanto $R$ representa a sequência ordenada dos atributos eliminados. O operador $\Vert$ denota a concatenação de sequências.
 
-O agrupamento foi feito com o algoritmo \textit{K-means}. Para cada quantidade de atributos $n$ entre 1 e 10, o RFE selecionou os $n$ atributos e o \textit{K-means} foi executado com $K$ variando de 2 a 9, escolhendo-se o $K$ de maior Índice de Silhueta. Como o \textit{K-means} depende da inicialização aleatória dos centróides, esse ciclo foi repetido dez vezes para cada valor de $n$, cada repetição com uma semente distinta aplicada tanto ao RFE quanto ao \textit{K-means}, e cada configuração foi avaliada pelas médias dos índices de Silhueta e de Davies-Bouldin obtidas com aquela quantidade de atributos nas dez repetições. O pré-processamento foi aplicado uma única vez sobre a base, de modo que as repetições diferem apenas pela semente. Para reduzir a dependência de ótimos locais, cada ajuste do \textit{K-means} utilizou dez inicializações (\texttt{n\_init = 10}), mantendo-se a solução de menor inércia.
+A ordem de eliminação permite estabelecer uma classificação relativa dos atributos segundo o critério de seleção adotado. Os atributos eliminados nas primeiras iterações apresentam menor prioridade segundo a trajetória de busca, enquanto aqueles preservados nas últimas iterações são considerados mais relevantes para a qualidade geométrica dos agrupamentos, dadas as condições experimentais estabelecidas.
 
-O Índice de Silhueta \cite{rousseeuw1987silhouettes} de um ponto $i$ é dado pela Equação \ref{eq:silhueta}, em que $a(i)$ é a distância média de $i$ aos demais pontos do seu grupo e $b(i)$ é a menor distância média de $i$ aos pontos de outro grupo. O índice geral é a média de $s(i)$ entre todos os pontos e varia de $-1$ a $1$; quanto maior, melhor a separação. O Índice de Davies-Bouldin \cite{davies1979cluster}, na Equação \ref{eq:db}, compara a dispersão interna $\sigma_i$ de cada grupo com a distância $d(c_i, c_j)$ entre os centróides; quanto menor, mais compactos e separados são os grupos.
+Sob a perspectiva computacional, o método caracteriza-se como uma abordagem de seleção de atributos do tipo \textit{wrapper}, uma vez que a avaliação dos subconjuntos de atributos depende da execução do algoritmo de agrupamento. Diferentemente de métodos que avaliam os atributos independentemente do algoritmo empregado, essa estratégia considera diretamente a qualidade geométrica das partições produzidas pelo \textit{K-means}.
+
+Entretanto, por utilizar exclusivamente uma métrica interna de validação como critério de seleção, o método privilegia atributos que favorecem a coesão e a separação dos agrupamentos. Consequentemente, os atributos selecionados não são necessariamente aqueles de maior relevância semântica ou financeira no domínio de aplicação. Essa distinção constitui um dos aspectos centrais investigados experimentalmente neste trabalho.
+
+Cabe destacar que o procedimento caracteriza-se como uma estratégia de busca gulosa, na qual as decisões de eliminação são tomadas localmente a cada iteração, sem reconsideração dos atributos anteriormente removidos. Além disso, o número de grupos permanece fixo durante a avaliação das remoções candidatas em cada iteração. Dessa forma, o método não garante a identificação do subconjunto globalmente ótimo de atributos nem da combinação globalmente ótima entre atributos e número de grupos.
+
+Nos dois cenários experimentais, foram investigadas configurações contendo de um a dez atributos selecionados. Os subconjuntos resultantes foram utilizados na etapa subsequente de agrupamento e avaliação da qualidade geométrica, permitindo analisar a influência da quantidade e da composição dos atributos sobre os resultados obtidos.
+
+
+\subsection{Agrupamento e avaliação geométrica}
+\label{sec:agrupamento}
+
+A sexta etapa da pesquisa consistiu na formação dos agrupamentos e na avaliação de sua qualidade geométrica, considerando os subconjuntos de atributos obtidos pelo método de seleção descrito na etapa anterior. Esse procedimento foi realizado separadamente para cada cenário experimental.
+
+O agrupamento dos ativos foi realizado por meio do algoritmo \textit{K-means}. A escolha desse algoritmo fundamenta-se em sua ampla utilização em problemas de agrupamento, simplicidade de implementação, eficiência computacional e facilidade de interpretação dos resultados. Além disso, sua utilização permite investigar a influência da seleção de atributos sobre a formação de agrupamentos baseados em distâncias euclidianas.
+
+Para cada quantidade de atributos $n \in \{1,\ldots,10\}$, o método RFE não supervisionado foi utilizado para selecionar um subconjunto de $n$ atributos. Em seguida, o algoritmo \textit{K-means} foi executado considerando diferentes quantidades de grupos $k \in \{2,\ldots,9\}$, selecionando-se o valor de $k$ que proporcionou o maior Índice de Silhueta para o subconjunto de atributos selecionado.
+
+Considerando a sensibilidade do algoritmo \textit{K-means} à inicialização dos centroides, esse procedimento foi repetido dez vezes para cada valor de $n$, utilizando diferentes sementes pseudoaleatórias. Em cada repetição, a respectiva semente foi aplicada tanto ao procedimento de seleção de atributos quanto ao algoritmo de agrupamento. O pré-processamento dos dados foi realizado uma única vez, de modo que as repetições experimentais diferiram apenas pelas sementes utilizadas.
+
+Para reduzir a sensibilidade à inicialização dos centroides e a possibilidade de convergência para soluções localmente subótimas, cada ajuste do algoritmo \textit{K-means} foi realizado com dez inicializações (\texttt{n\_init = 10}), selecionando-se a solução que apresentou a menor inércia, definida como a soma dos quadrados das distâncias entre as observações e os centroides dos respectivos grupos.
+
+As repetições experimentais tiveram como objetivo avaliar a estabilidade dos procedimentos de seleção de atributos e agrupamento em relação à aleatoriedade algorítmica. Entretanto, como todas as repetições utilizaram a mesma base de dados, elas não constituem uma avaliação da capacidade de generalização da abordagem para novas amostras. Dessa forma, a estabilidade investigada refere-se às diferentes inicializações do algoritmo, e não a possíveis alterações na composição da amostra.
+
+\subsubsection{Métricas de avaliação geométrica}
+
+A qualidade geométrica dos agrupamentos foi avaliada por meio de duas métricas internas de validação: o Índice de Silhueta e o Índice de Davies-Bouldin. Essas métricas permitem avaliar aspectos relacionados à coesão interna e à separação entre os grupos, sem a necessidade de rótulos previamente conhecidos.
+
+O Índice de Silhueta \cite{rousseeuw1987silhouettes} de uma observação $i$ é definido pela Equação~\ref{eq:silhueta}.
 
 \begin{equation}
     \label{eq:silhueta}
     s(i) = \frac{b(i) - a(i)}{\max\{a(i),\, b(i)\}}
 \end{equation}
 
+\noindent
+em que $a(i)$ representa a distância média entre a observação $i$ e as demais observações pertencentes ao seu grupo, enquanto $b(i)$ corresponde à menor distância média entre a observação $i$ e as observações pertencentes a qualquer outro grupo.
+
+O Índice de Silhueta de uma partição corresponde à média dos valores individuais de Silhueta das observações e varia no intervalo $[-1,1]$. Valores próximos de 1 indicam observações bem associadas aos respectivos grupos e adequadamente separadas dos demais; valores próximos de zero indicam possíveis sobreposições entre grupos; e valores negativos sugerem que determinadas observações podem estar mais próximas de outros grupos do que daqueles aos quais foram atribuídas.
+
+O Índice de Davies-Bouldin \cite{davies1979cluster}, por sua vez, avalia a relação entre a dispersão interna dos grupos e a distância entre seus centroides, conforme a Equação~\ref{eq:db}.
+
 \begin{equation}
     \label{eq:db}
-    DB = \frac{1}{K} \sum_{i=1}^{K} \max_{j \neq i} \frac{\sigma_i + \sigma_j}{d(c_i, c_j)}
+    DB = \frac{1}{k}
+    \sum_{i=1}^{k}
+    \max_{j \neq i}
+    \left\{
+        \frac{\sigma_i + \sigma_j}{d(c_i,c_j)}
+    \right\}
 \end{equation}
 
-A configuração com a maior Silhueta média foi escolhida como modelo final. Em caso de empate na Silhueta média (considerando quatro casas decimais) entre diferentes quantidades de atributos, adotou-se o critério de parcimônia, selecionando a configuração com menor número de atributos. Como o RFE pode selecionar atributos diferentes em repetições distintas, o modelo final adotou a seleção de atributos mais frequente entre as dez repetições da configuração escolhida, reproduzida com a semente determinística da sua primeira ocorrência; o ajuste final do \textit{K-means} utilizou cinquenta inicializações, gerando a associação definitiva entre cada ação e o seu grupo. As seleções menos frequentes foram ajustadas da mesma forma e examinadas como análise de sensibilidade. Todas as sementes são determinísticas, o que garante a reprodutibilidade integral dos experimentos.
+\noindent
+em que $k$ representa o número de grupos, $\sigma_i$ e $\sigma_j$ correspondem às distâncias médias das observações aos centroides dos respectivos grupos, e $d(c_i,c_j)$ representa a distância entre os centroides dos grupos $i$ e $j$.
 
-\subsection{Análise retrospectiva da valorização das ações}
+Diferentemente do Índice de Silhueta, valores menores do Índice de Davies-Bouldin indicam agrupamentos geometricamente mais favoráveis, caracterizados por maior compactação interna e separação entre os grupos.
 
-Os grupos obtidos nos dois experimentos foram comparados quanto à valorização histórica das ações no período de 2019 a 2024 (Equação \ref{eq:valorizacao}). Para cada grupo, foram calculados a média, a mediana e o desvio-padrão da valorização.
+Para cada quantidade de atributos investigada, foram calculadas as médias dos índices de Silhueta e Davies-Bouldin obtidos nas dez repetições experimentais. O Índice de Silhueta foi utilizado como critério de seleção dos atributos, do número de grupos e da configuração final, enquanto o Índice de Davies-Bouldin foi empregado como métrica complementar de avaliação geométrica.
 
-Previamente à aplicação da análise de variância (ANOVA), foram investigados seus pressupostos: a normalidade das observações em cada grupo foi avaliada pelo teste de Shapiro-Wilk e pela inspeção de gráficos quantil-quantil (Q-Q); a homogeneidade das variâncias foi avaliada pelo teste de Levene centrado na mediana; e a independência das observações foi analisada considerando a exposição comum dos ativos a fatores de mercado (a duplicação de empresas com mais de uma classe de ações foi evitada na seleção da amostra).
+\subsubsection{Seleção da configuração final}
 
-Além da ANOVA convencional de um fator, foram aplicados a ANOVA de Welch, adequada a situações com variâncias ou tamanhos amostrais heterogêneos, e o teste não paramétrico de Kruskal-Wallis, utilizado como análise complementar diante de desvios acentuados de normalidade. Ressalta-se que o teste de Kruskal-Wallis avalia diferenças entre as distribuições por meio dos postos das observações, não constituindo um teste direto de igualdade das médias. Adotou-se nível de significância de 5\% e reportaram-se ainda o intervalo de confiança de 95\% para a diferença de médias (Welch) e medidas de tamanho de efeito ($g$ de Hedges e $\eta^2$). Essa análise possui caráter exclusivamente retrospectivo e exploratório, não constituindo uma avaliação da capacidade preditiva dos modelos.
+A seleção da configuração final de agrupamento foi realizada separadamente para cada cenário experimental, considerando os resultados obtidos nas dez repetições de cada quantidade de atributos investigada.
 
-\subsection{Agrupamento utilizando indicadores relativos}
+O procedimento de seleção foi organizado nas seguintes etapas:
 
-Com o objetivo de investigar a influência dos indicadores absolutos de porte econômico na formação dos agrupamentos, foi realizado um experimento complementar utilizando exclusivamente os 13 indicadores financeiros relativos listados na Tabela \ref{tb:indicadores_relativos}. A exclusão dos indicadores absolutos buscou reduzir a influência direta da escala das empresas, privilegiando características relacionadas à rentabilidade, eficiência operacional, liquidez, endividamento e precificação.
+\begin{enumerate}
 
-\begin{table}[htbp]
-  \centering
-  \small
-  \caption{Indicadores financeiros relativos utilizados no experimento complementar}
-  \label{tb:indicadores_relativos}
-  \begin{tabular}{lll}
-    \hline
-    \textbf{Indicador} & \textbf{Campo no \textit{yfinance}} & \textbf{Categoria} \\
-    \hline
-    ROE & \texttt{returnOnEquity} & Rentabilidade \\
-    ROA & \texttt{returnOnAssets} & Rentabilidade \\
-    Margem líquida & \texttt{profitMargins} & Rentabilidade \\
-    Margem bruta & \texttt{grossMargins} & Eficiência operacional \\
-    Margem operacional & \texttt{operatingMargins} & Eficiência operacional \\
-    Dívida sobre patrimônio & \texttt{debtToEquity} & Endividamento \\
-    Liquidez corrente & \texttt{currentRatio} & Liquidez \\
-    Liquidez seca & \texttt{quickRatio} & Liquidez \\
-    P/L & \texttt{trailingPE} & Precificação \\
-    P/L projetado & \texttt{forwardPE} & Precificação \\
-    P/VP & \texttt{priceToBook} & Precificação \\
-    EV/EBITDA & \texttt{enterpriseToEbitda} & Precificação \\
-    EV/Receita & \texttt{enterpriseToRevenue} & Precificação \\
-    \hline
-  \end{tabular}
-\end{table}
+    \item \textbf{Determinação da quantidade de atributos:} selecionou-se a quantidade de atributos $n^{*}$ que apresentou o maior valor médio do Índice de Silhueta nas dez repetições experimentais.
 
-Para assegurar a comparabilidade entre os experimentos, mantiveram-se os mesmos procedimentos de pré-processamento, seleção de atributos por meio do RFE não supervisionado e agrupamento pelo algoritmo \textit{K-means} empregados no experimento original, avaliando configurações de um a dez atributos pelos índices de Silhueta e de Davies-Bouldin.
+    \item \textbf{Critério de parcimônia:} em caso de empate entre configurações com diferentes quantidades de atributos, considerando os valores médios do Índice de Silhueta arredondados para quatro casas decimais, selecionou-se a configuração com menor número de atributos.
 
-\subsection{Índice de Solidez Financeira}
+    \item \textbf{Determinação do subconjunto de atributos:} considerando que o método RFE não supervisionado pode selecionar diferentes subconjuntos de atributos em repetições distintas, adotou-se o subconjunto mais frequentemente selecionado nas dez repetições correspondentes à quantidade de atributos escolhida.
 
-Com o objetivo de estabelecer um critério quantitativo complementar para avaliar a relevância financeira dos agrupamentos, propõe-se um Índice de Solidez Financeira (ISF), fundamentado nas quatro dimensões financeiras apresentadas na Seção \ref{cap:dados_fundamentalistas}: rentabilidade, eficiência operacional, liquidez e endividamento.
+    \item \textbf{Determinação da semente:} utilizou-se a semente pseudoaleatória correspondente à primeira ocorrência do subconjunto de atributos selecionado.
 
-Após o ajuste de \textit{outliers} e a normalização Min-Max para o intervalo $[0, 1]$ aplicados uma única vez sobre toda a amostra — garantindo a mesma escala de referência para os dois experimentos —, as quatro dimensões são definidas pelas Equações \ref{eq:isf_r} a \ref{eq:isf_d}:
+    \item \textbf{Ajuste final do agrupamento:} o algoritmo \textit{K-means} foi ajustado utilizando o subconjunto de atributos selecionado, o número de grupos correspondente à configuração adotada e cinquenta inicializações (\texttt{n\_init = 50}), produzindo a partição final dos ativos.
 
-\begin{equation}
-    \label{eq:isf_r}
-    R = \frac{ROE' + ROA'}{2}
-\end{equation}
+\end{enumerate}
 
-\begin{equation}
-    \label{eq:isf_e}
-    E = \frac{ML' + MO'}{2}
-\end{equation}
+Os subconjuntos de atributos menos frequentemente selecionados nas repetições da configuração escolhida também foram considerados em uma análise de sensibilidade. Para isso, foram ajustados agrupamentos seguindo o mesmo procedimento, permitindo investigar a influência de diferentes seleções de atributos sobre a qualidade geométrica e a relevância financeira das partições resultantes.
 
-\begin{equation}
-    \label{eq:isf_l}
-    L = \frac{LC' + LS'}{2}
-\end{equation}
+A utilização de sementes pseudoaleatórias determinísticas permite reproduzir as configurações experimentais, desde que sejam preservadas a base de dados, as implementações e as condições do ambiente computacional.
 
-\begin{equation}
-    \label{eq:isf_d}
-    D = 1 - DP'
-\end{equation}
+Cabe destacar que a seleção da configuração final foi orientada exclusivamente por critérios internos de qualidade geométrica, frequência de seleção e parcimônia, sem utilizar informações referentes à solidez financeira ou ao desempenho histórico dos ativos como critérios de otimização. Dessa forma, a relevância financeira dos agrupamentos foi investigada posteriormente, conforme os procedimentos descritos nas subseções seguintes.
 
-Em que $ML$ representa a margem líquida, $MO$ a margem operacional, $LC$ a liquidez corrente, $LS$ a liquidez seca e $DP$ a relação entre dívida e patrimônio líquido, e o apóstrofo ($'$) indica o valor normalizado do respectivo indicador. O Índice de Solidez Financeira é dado pela média aritmética das quatro dimensões (Equação \ref{eq:isf}):
+Ao final dessa etapa, foram obtidas as partições finais dos dois cenários experimentais, que serviram de base para a avaliação da solidez financeira dos agrupamentos e para a análise retrospectiva da valorização dos ativos.
+
+\subsection{Avaliação da solidez financeira}
+\label{sec:solidez_financeira}
+
+A sétima etapa da pesquisa consistiu na avaliação da relevância financeira dos agrupamentos obtidos nos dois cenários experimentais. Para isso, propõe-se um Índice de Solidez Financeira (ISF), com o objetivo de estabelecer uma medida quantitativa complementar às métricas internas de avaliação geométrica.
+
+O ISF foi fundamentado em quatro dimensões financeiras apresentadas na Seção~\ref{cap:dados_fundamentalistas}: rentabilidade, eficiência operacional, liquidez e endividamento. A utilização dessas dimensões busca estabelecer uma representação multidimensional das condições financeiras das empresas, evitando restringir a avaliação a um único indicador fundamentalista.
+
+Para a construção do índice, foram utilizados os indicadores fundamentalistas previamente submetidos aos procedimentos de pré-processamento descritos na Seção~\ref{sec:preproc}. O tratamento dos valores extremos e a normalização Min-Max foram realizados uma única vez sobre toda a amostra, estabelecendo uma escala de referência comum para a avaliação dos agrupamentos obtidos nos dois cenários experimentais.
+
+\subsubsection{Construção do Índice de Solidez Financeira}
+
+As quatro dimensões que compõem o ISF são definidas a seguir:
+
+\begin{enumerate}
+
+    \item \textbf{Rentabilidade ($R$):} representa a capacidade da empresa de gerar resultados em relação aos recursos investidos, considerando o retorno sobre o patrimônio líquido (ROE) e o retorno sobre os ativos (ROA).
+
+    \begin{equation}
+        \label{eq:isf_r}
+        R = \frac{ROE' + ROA'}{2}
+    \end{equation}
+
+    \item \textbf{Eficiência operacional ($E$):} representa a capacidade da empresa de converter suas receitas em resultados financeiros, considerando a margem líquida ($ML$) e a margem operacional ($MO$).
+
+    \begin{equation}
+        \label{eq:isf_e}
+        E = \frac{ML' + MO'}{2}
+    \end{equation}
+
+    \item \textbf{Liquidez ($L$):} representa a capacidade da empresa de cumprir suas obrigações financeiras de curto prazo, considerando os indicadores de liquidez corrente ($LC$) e liquidez seca ($LS$).
+
+    \begin{equation}
+        \label{eq:isf_l}
+        L = \frac{LC' + LS'}{2}
+    \end{equation}
+
+    \item \textbf{Endividamento ($D$):} representa uma medida inversa do nível relativo de endividamento da empresa, considerando a relação entre dívida e patrimônio líquido ($DP$).
+
+    \begin{equation}
+        \label{eq:isf_d}
+        D = 1 - DP'
+    \end{equation}
+
+\end{enumerate}
+
+Nas Equações~\ref{eq:isf_r} a \ref{eq:isf_d}, o apóstrofo ($'$) indica o valor normalizado do respectivo indicador fundamentalista. A inversão aplicada à dimensão de endividamento tem como finalidade uniformizar o sentido de interpretação das quatro dimensões, de modo que valores maiores correspondam a condições consideradas mais favoráveis segundo os critérios adotados.
+
+O Índice de Solidez Financeira é definido pela média aritmética das quatro dimensões, conforme a Equação~\ref{eq:isf}.
 
 \begin{equation}
     \label{eq:isf}
     ISF = \frac{R + E + L + D}{4}
 \end{equation}
 
-A atribuição de pesos iguais constitui uma escolha metodológica exploratória, evitando privilegiar previamente uma dimensão financeira específica. O índice assume valores em $[0, 1]$, sendo que valores maiores indicam maior solidez financeira relativa segundo os critérios estabelecidos. O ISF não é utilizado como entrada do algoritmo de agrupamento, atuando como instrumento complementar de caracterização dos grupos obtidos nos dois experimentos. Ressalta-se que o ISF constitui uma medida exploratória proposta neste trabalho, não representando um índice financeiro consolidado na literatura.
+A atribuição de pesos iguais às quatro dimensões constitui uma escolha metodológica exploratória, evitando estabelecer previamente uma hierarquia de importância entre elas. Entretanto, reconhece-se que diferentes ponderações, indicadores ou critérios de agregação poderiam produzir resultados distintos.
 
-Adicionalmente, para quantificar a proporção da variabilidade do ISF explicada pela divisão em grupos em cada experimento, calcula-se o coeficiente eta-quadrado ($\eta^2_{\text{ISF}}$), dado pela Equação \ref{eq:eta2_isf}, em que $n_j$ é o tamanho do grupo $j$, $\overline{ISF}_j$ é a média do ISF no grupo $j$ e $\overline{ISF}$ é a média geral na amostra:
+O ISF assume valores no intervalo $[0,1]$, sendo que valores maiores indicam maior solidez financeira relativa segundo os critérios estabelecidos neste trabalho. Por utilizar indicadores normalizados com base na amostra investigada, o índice deve ser interpretado como uma medida relativa, e não como uma medida absoluta de solidez financeira.
+
+\subsubsection{Avaliação da relevância financeira dos agrupamentos}
+
+Após o cálculo do ISF para cada ativo, os agrupamentos obtidos nos dois cenários experimentais foram caracterizados considerando os valores do índice das observações pertencentes a cada grupo.
+
+Com o objetivo de quantificar a proporção da variabilidade do ISF associada à partição dos ativos em grupos, foi utilizado o coeficiente eta-quadrado ($\eta^2_{\text{ISF}}$), definido pela razão entre a variabilidade entre os grupos e a variabilidade total do índice, conforme a Equação~\ref{eq:eta2_isf}.
 
 \begin{equation}
     \label{eq:eta2_isf}
-    \eta^2_{\text{ISF}} = \frac{\sum_{j=1}^{k} n_j \left(\overline{ISF}_j - \overline{ISF}\right)^2}{\sum_{i=1}^{n} \left(ISF_i - \overline{ISF}\right)^2}
+    \eta^2_{\text{ISF}} =
+    \frac{
+        \displaystyle\sum_{j=1}^{k}
+        n_j \left(\overline{ISF}_j - \overline{ISF}\right)^2
+    }{
+        \displaystyle\sum_{i=1}^{n}
+        \left(ISF_i - \overline{ISF}\right)^2
+    }
 \end{equation}
 
-\section{Ferramentas}
+\noindent
+em que:
+
+\begin{itemize}
+    \item $k$ representa o número de grupos;
+    \item $n$ representa o número total de observações;
+    \item $n_j$ representa o número de observações pertencentes ao grupo $j$;
+    \item $ISF_i$ representa o Índice de Solidez Financeira da observação $i$;
+    \item $\overline{ISF}_j$ representa a média do ISF das observações pertencentes ao grupo $j$;
+    \item $\overline{ISF}$ representa a média geral do ISF na amostra.
+\end{itemize}
+
+O coeficiente $\eta^2_{\text{ISF}}$ assume valores entre 0 e 1, desde que exista variabilidade no ISF. Valores próximos de zero indicam que a partição apresenta baixa capacidade de distinguir os ativos segundo o índice, enquanto valores mais elevados indicam maior diferenciação entre os grupos em relação à solidez financeira definida pelos critérios adotados.
+
+A utilização conjunta do ISF e do coeficiente eta-quadrado permite investigar se agrupamentos geometricamente bem definidos também apresentam diferenciação financeira relevante. Dessa forma, torna-se possível analisar a relação entre a qualidade geométrica dos agrupamentos e sua relevância semântica no domínio de aplicação.
+
+Complementarmente, foram avaliadas as partições obtidas a partir dos subconjuntos de atributos menos frequentemente selecionados nas repetições experimentais, conforme o procedimento de análise de sensibilidade descrito na Seção~\ref{sec:agrupamento}. Essa análise buscou investigar em que medida diferentes seleções de atributos influenciam a associação entre os agrupamentos e o ISF.
+
+\subsubsection{Limitações do Índice de Solidez Financeira}
+
+O ISF não foi utilizado como atributo de entrada nem como critério de otimização dos procedimentos de seleção de atributos e agrupamento. Sua utilização restringiu-se à caracterização e à avaliação complementar das partições obtidas nos dois cenários experimentais.
+
+Entretanto, os indicadores utilizados na construção do ISF também integram os conjuntos de atributos inicialmente disponibilizados ao algoritmo de agrupamento. Consequentemente, a avaliação realizada não constitui uma validação completamente independente dos agrupamentos.
+
+Em particular, quando um atributo selecionado pelo RFE integra diretamente a composição do ISF, uma associação mais elevada entre a partição e o índice pode decorrer, ao menos parcialmente, do compartilhamento de informações entre ambos. Essa característica deve ser considerada na interpretação dos resultados da análise de sensibilidade.
+
+Ressalta-se, ainda, que o ISF constitui uma medida exploratória proposta neste trabalho, não representando um índice financeiro consolidado na literatura ou submetido a validação externa. Sua formulação também não contempla explicitamente particularidades setoriais, diferenças nas estruturas de capital ou relações não lineares entre os indicadores financeiros.
+
+Portanto, os resultados obtidos por meio do ISF devem ser interpretados como evidências complementares acerca da relevância financeira dos agrupamentos, condicionadas à definição operacional de solidez financeira adotada nesta pesquisa.
+
+\subsection{Análise retrospectiva da valorização das ações}
+\label{sec:analise_retrospectiva}
+
+A oitava e última etapa da pesquisa consistiu na análise retrospectiva da valorização das ações pertencentes aos agrupamentos obtidos nos dois cenários experimentais. O objetivo dessa etapa foi investigar a existência de diferenças estatisticamente significativas no desempenho histórico dos ativos pertencentes aos diferentes grupos.
+
+Para isso, foram utilizadas as variações percentuais acumuladas dos preços de fechamento ajustados das ações, calculadas conforme a Equação~\ref{eq:valorizacao}, considerando o período compreendido entre 6 de junho de 2019 e 6 de junho de 2024.
+
+A análise foi realizada separadamente para os agrupamentos obtidos em cada cenário experimental, considerando apenas os ativos para os quais estavam disponíveis as informações históricas necessárias ao cálculo da valorização.
+
+\subsubsection{Análise estatística descritiva}
+
+Inicialmente, os agrupamentos foram caracterizados quanto ao desempenho histórico de seus ativos por meio de medidas de tendência central e dispersão.
+
+Para cada grupo, foram calculadas a média aritmética, a mediana e o desvio-padrão das valorizações individuais das ações. Essas medidas permitiram caracterizar o comportamento histórico dos ativos pertencentes aos diferentes agrupamentos e identificar possíveis diferenças entre suas distribuições.
+
+A utilização conjunta da média e da mediana permite considerar a possível influência de valores extremos e assimetrias nas distribuições das valorizações, enquanto o desvio-padrão fornece uma medida da dispersão dos desempenhos individuais dentro de cada grupo.
+
+\subsubsection{Investigação dos pressupostos estatísticos}
+
+Previamente à aplicação da análise de variância (ANOVA), foram investigados os pressupostos associados à utilização de testes paramétricos, considerando:
+
+\begin{enumerate}
+
+    \item \textbf{Normalidade:} a distribuição das valorizações das ações em cada grupo foi avaliada por meio do teste de Shapiro-Wilk e da inspeção visual de gráficos quantil-quantil (Q-Q).
+
+    \item \textbf{Homogeneidade das variâncias:} a igualdade das variâncias entre os grupos foi investigada por meio do teste de Levene centrado na mediana, cuja formulação apresenta maior robustez diante de desvios de normalidade.
+
+    \item \textbf{Independência das observações:} a plausibilidade desse pressuposto foi analisada considerando a composição da amostra, na qual foi mantida apenas uma classe de ações por empresa (Seção~\ref{sec:amostra}), bem como a exposição comum dos ativos a fatores econômicos e de mercado.
+
+\end{enumerate}
+
+A investigação desses pressupostos teve como finalidade identificar possíveis limitações à aplicação e à interpretação dos testes estatísticos utilizados. Ressalta-se que a independência das observações não pode ser assegurada exclusivamente pela aplicação de testes de normalidade e homogeneidade das variâncias.
+
+\subsubsection{Testes de hipóteses}
+
+Para investigar a existência de diferenças estatisticamente significativas entre os agrupamentos, foram utilizados três procedimentos estatísticos complementares:
+
+\begin{enumerate}
+
+    \item \textbf{ANOVA convencional de um fator:} utilizada para investigar a existência de diferenças entre as médias das valorizações históricas dos ativos pertencentes aos diferentes grupos.
+
+    \item \textbf{ANOVA de Welch:} utilizada como alternativa à ANOVA convencional, por apresentar maior robustez diante da heterogeneidade das variâncias, especialmente quando os grupos possuem tamanhos amostrais distintos.
+
+    \item \textbf{Teste de Kruskal-Wallis:} utilizado como procedimento não paramétrico complementar, particularmente diante de possíveis desvios de normalidade. Esse teste compara as distribuições das observações por meio de seus postos, não constituindo um teste direto de igualdade das médias.
+
+\end{enumerate}
+
+Para a ANOVA convencional e a ANOVA de Welch, foram estabelecidas as seguintes hipóteses estatísticas:
+
+\begin{equation}
+    H_0: \mu_1 = \mu_2 = \cdots = \mu_k
+\end{equation}
+
+\begin{equation}
+    H_1: \exists\, i,j \in \{1,\ldots,k\},
+    \quad i \neq j \quad \text{e} \quad \mu_i \neq \mu_j
+\end{equation}
+
+\noindent
+em que $k$ representa o número de grupos e $\mu_j$ representa a média populacional da valorização dos ativos pertencentes ao grupo $j$.
+
+Para o teste de Kruskal-Wallis, a hipótese nula corresponde à igualdade das distribuições das valorizações entre os grupos, enquanto a hipótese alternativa estabelece que pelo menos uma dessas distribuições difere das demais.
+
+Em todos os testes, foi adotado um nível de significância de 5\% ($\alpha = 0{,}05$). A obtenção de um valor-$p$ inferior ao nível de significância estabelecido constitui evidência estatística para a rejeição da respectiva hipótese nula.
+
+Por outro lado, a não rejeição da hipótese nula não implica a comprovação da igualdade entre os grupos, indicando apenas que não foram obtidas evidências estatísticas suficientes para identificar diferenças nas condições experimentais investigadas.
+
+\subsubsection{Medidas de tamanho de efeito}
+
+Complementarmente aos testes de hipóteses, foram utilizadas medidas de tamanho de efeito, com o objetivo de quantificar a magnitude das diferenças observadas entre os agrupamentos, independentemente da decisão baseada exclusivamente no valor-$p$.
+
+Foram consideradas as seguintes medidas:
+
+\begin{itemize}
+
+    \item \textbf{Eta-quadrado ($\eta^2$):} representa a proporção da variabilidade total das valorizações históricas associada à divisão dos ativos em grupos.
+
+    \item \textbf{$g$ de Hedges:} representa uma medida padronizada da diferença entre as médias de dois grupos, incorporando uma correção para o viés associado a amostras de tamanho reduzido.
+
+\end{itemize}
+
+Adicionalmente, foram calculados intervalos de confiança de 95\% para a diferença entre as médias dos grupos, utilizando o procedimento de Welch.
+
+A utilização conjunta dos valores-$p$, das medidas de tamanho de efeito e dos intervalos de confiança permite uma interpretação mais abrangente dos resultados, distinguindo a significância estatística da magnitude das diferenças observadas.
+
+\subsubsection{Limitações e interpretação da análise retrospectiva}
+
+A análise retrospectiva foi realizada exclusivamente após a definição dos agrupamentos. As informações referentes à valorização histórica das ações não foram utilizadas como atributos de entrada nem como critérios de otimização dos procedimentos de seleção de atributos e agrupamento.
+
+Entretanto, os indicadores fundamentalistas empregados na formação dos grupos correspondem às informações disponibilizadas pela fonte de dados no momento da coleta, e não necessariamente àquelas disponíveis no início do período histórico analisado.
+
+Dessa forma, o delineamento experimental adotado não permite avaliar a capacidade preditiva dos agrupamentos, estabelecer relações de causalidade entre os indicadores fundamentalistas e o desempenho das ações ou simular uma estratégia de investimento executável no início do período analisado.
+
+Adicionalmente, a possível dependência entre as observações, a heterogeneidade dos tamanhos dos grupos e o número limitado de ativos podem comprometer os pressupostos dos testes estatísticos e reduzir o poder estatístico das análises. A utilização de procedimentos estatísticos complementares permite investigar a sensibilidade dos resultados a determinados pressupostos, mas não elimina essas limitações.
+
+Portanto, os resultados desta etapa devem ser interpretados como evidências exploratórias acerca da associação entre os agrupamentos obtidos e o desempenho histórico dos ativos, condicionadas à amostra, ao período analisado e aos procedimentos metodológicos adotados.
+
+\section{Ferramentas utilizadas}
 
 O estudo foi implementado na linguagem Python, escolhida pela sua ampla aplicação em ciência de dados, pelo suporte a bibliotecas especializadas e pela facilidade de uso. Foram utilizadas as seguintes bibliotecas:
 \begin{itemize}
@@ -728,7 +1176,7 @@ O estudo foi implementado na linguagem Python, escolhida pela sua ampla aplicaç
 Após a descrição do procedimento metodológico, o próximo capítulo apresenta os resultados obtidos com a sua aplicação.
 
 
-\chapter{Resultados}
+\chapter{Testes e resultados}
 
 Este capítulo apresenta os resultados obtidos com a aplicação dos procedimentos descritos no Capítulo 3. Inicialmente, descreve-se a base de dados utilizada. Em seguida, apresentam-se os resultados do experimento original (seleção de atributos, composição dos grupos e análise retrospectiva da valorização com verificação dos pressupostos estatísticos), os resultados do experimento complementar utilizando exclusivamente indicadores relativos, a avaliação comparativa da solidez financeira por meio do ISF e, por fim, a discussão integrada dos achados.
 
@@ -1077,37 +1525,74 @@ A partição pelo P/L foi também a única a apresentar diferença estatisticame
 
 \section{Discussão}
 
-Os resultados dos dois experimentos permitem responder diretamente à questão de pesquisa proposta. Em ambos, a seleção automática de atributos guiada pela Silhueta reduziu o agrupamento a um único atributo, mas os resultados financeiros foram distintos. No experimento original, a partição foi geometricamente muito bem separada (Silhueta de 0,9140), mas sem relevância financeira: explicou apenas 0,53\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}0053$). No experimento relativo, a partição do modelo final teve qualidade geométrica menor (Silhueta de 0,6324), mas explicou 24,39\% da variabilidade do ISF, associação em parte mecânica, por envolver um componente do próprio índice. Três fatores explicam esse comportamento.
+Os resultados dos dois experimentos permitem responder diretamente à questão de pesquisa proposta. Em ambos, a seleção automática de atributos orientada pelo Índice de Silhueta reduziu o agrupamento a um único atributo, mas com resultados financeiros distintos. No experimento original, a partição foi geometricamente muito bem definida (Silhueta de 0,9140 e Davies-Bouldin de 0,0885), mas explicou apenas 0,53\% da variabilidade do ISF ($\eta^2_{ISF} = 0{,}0053$), evidenciando uma baixa associação com a solidez financeira das empresas segundo o critério adotado. No experimento com indicadores relativos, a partição do modelo final apresentou qualidade geométrica inferior (Silhueta de 0,6324), mas explicou 24,39\% da variabilidade do ISF ($\eta^2_{ISF} = 0{,}2439$), associação em parte mecânica, por envolver um componente do próprio índice.
+
+A dissociação observada entre a qualidade geométrica e a relevância financeira dos agrupamentos está em consonância com as discussões apresentadas por \citeonline{handl2005computational} e \citeonline{gagolewski2021cluster}, que destacam as limitações das métricas internas de validação na identificação de agrupamentos relevantes para determinados domínios de aplicação.
+
+Esses resultados fornecem evidências experimentais de que a qualidade geométrica dos agrupamentos, isoladamente, não é suficiente para assegurar sua relevância semântica no domínio investigado. Dessa forma, destaca-se a importância da utilização de critérios complementares de avaliação fundamentados nas características e nos objetivos do problema de aplicação. Três fatores contribuem para a compreensão desse comportamento.
+
 
 O primeiro é a distribuição fortemente assimétrica dos indicadores de porte. No experimento original, poucas instituições financeiras e a Petrobras acumulam dívida total muito superior à das demais empresas. Mesmo após a winsorização iterativa e a normalização Min-Max, esses casos permanecem distantes do restante da amostra, formando um grupo isolado que a Silhueta avalia como muito bem separado.
 
-O segundo é o critério utilizado na seleção automática de atributos. O RFE proposto mantém os atributos que maximizam a Silhueta, e a Silhueta privilegia grupos geometricamente bem separados, independentemente do significado financeiro dessa separação. Nos dois experimentos, a Silhueta média tendeu a decrescer a cada atributo acrescentado, de modo que o critério conduziu a modelos com um único atributo: a seleção guiada exclusivamente pela métrica interna reduz a análise multidimensional, própria da análise fundamentalista, a uma variável isolada --- uma variável de porte (dívida total) no experimento original e um indicador de eficiência (margem operacional) no relativo. Isso confirma o alerta de \citeonline{cornish2007statistics} de que a escolha das variáveis precisa ter embasamento no domínio, pois o agrupamento pode ser dominado por variáveis pouco informativas para o objetivo do estudo.
 
-O terceiro fator é que a qualidade geométrica e a relevância financeira variaram em sentidos opostos. A remoção das variáveis de porte reduziu a separação geométrica (Silhueta média de 0,9140 para 0,6480 com um atributo) e, na maior parte das repetições, levou à retenção de um indicador ligado à solidez financeira, com associação moderada ao ISF. Na análise de sensibilidade, a única seleção alternativa, o P/L, produziu a partição de maior Silhueta do experimento relativo (0,7978) e praticamente nenhuma associação com o ISF. A restrição a indicadores relativos, portanto, aproximou os grupos da solidez financeira, mas não porque a Silhueta favoreça esse tipo de separação: o critério geométrico, por si só, não distingue uma partição financeiramente relevante de uma que não é. Quanto à valorização histórica (2019--2024), nenhum dos modelos finais apresentou diferença estatisticamente significativa, o que se explica pelo tamanho reduzido e desbalanceado da amostra, pela alta dispersão dos retornos e pelo caráter retrospectivo do delineamento; a única diferença significativa, na partição pelo P/L, é compatível com o viés temporal da comparação.
+O segundo fator está relacionado ao critério utilizado na seleção automática de atributos. Os resultados obtidos estão em consonância com os desafios da seleção de atributos em aprendizado não supervisionado discutidos por \citeonline{dy2004feature}, particularmente quanto à influência dos critérios de avaliação sobre os subconjuntos de atributos selecionados.
 
-Esses achados dialogam com a literatura revisada. Trabalhos como o de \citeonline{tekin2017classification} partiram deliberadamente de indicadores relativos selecionados pelo domínio (P/L, P/VP, \textit{dividend yield}, ROA e ROE) para obter grupos com perfis financeiros distintos, enquanto \citeonline{wu2020application} e \citeonline{nanda2010clustering} combinaram agrupamento com seleção de ativos baseada em retornos históricos e risco. O presente estudo complementa essa literatura ao evidenciar experimentalmente o descompasso entre a otimização puramente geométrica (via Silhueta) e a relevância fundamentalista (via ISF), e ao mostrar que a restrição a indicadores relativos pode aproximar os grupos da solidez financeira, sem que a qualidade geométrica seja um indicador confiável dessa aproximação.
+Nos dois experimentos realizados, o Índice de Silhueta médio tendeu a decrescer com o aumento da quantidade de atributos, favorecendo configurações com apenas um atributo: a dívida total, associada ao porte econômico das empresas, no experimento original, e a margem operacional, associada à eficiência operacional, no experimento com indicadores relativos. Embora essa redução da dimensionalidade tenha produzido agrupamentos geometricamente bem definidos, ela não favoreceu a representação multidimensional da solidez financeira das empresas.
+
+Esses resultados evidenciam, no contexto investigado, que a seleção de atributos orientada exclusivamente por métricas internas de validação pode privilegiar estruturas geométricas que não correspondem às características de interesse do domínio de aplicação. Essa constatação reforça a observação de \citeonline{cornish2007statistics} de que a seleção dos atributos deve considerar o conhecimento do domínio, uma vez que os agrupamentos podem ser influenciados por variáveis pouco informativas para os objetivos da investigação.
+
+
+
+O terceiro fator está relacionado à representação dos dados disponibilizados ao processo de seleção de atributos. A comparação entre os dois cenários experimentais evidencia que a composição do conjunto de atributos influencia a seleção realizada e, consequentemente, a formação dos agrupamentos.
+
+No primeiro experimento, a seleção da dívida total privilegiou uma dimensão associada ao porte econômico das empresas. No segundo experimento, a exclusão dos indicadores absolutos deslocou a seleção, na maior parte das repetições, para um indicador relativo de eficiência, a margem operacional. Essa alteração produziu uma redução expressiva na qualidade geométrica dos agrupamentos, com o Índice de Silhueta médio passando de 0,9140 para 0,6480 na configuração com um atributo (redução de 29,10\%), diferença que se manteve nas configurações com maior quantidade de atributos.
+
+Em contrapartida, a associação com o ISF aumentou ($\eta^2_{ISF}$ de 0,0053 para 0,2439). Esse aumento, contudo, não decorre de uma preferência do critério geométrico por partições financeiramente relevantes: na única repetição em que o atributo selecionado foi o P/L, a partição obtida apresentou a maior Silhueta do experimento relativo (0,7978) e praticamente nenhuma associação com o ISF ($\eta^2_{ISF} = 0{,}0055$). Tal comportamento sugere que a simples exclusão de atributos associados ao porte econômico não é suficiente para assegurar a relevância financeira dos agrupamentos quando o processo de seleção permanece orientado exclusivamente por critérios geométricos.
+
+A análise de sensibilidade complementa essa interpretação ao evidenciar que a partição com maior associação ao ISF foi obtida quando o atributo selecionado também constituía um componente do próprio índice, a margem operacional. Embora essa situação tenha ocorrido em nove das dez repetições do experimento relativo, ela deve ser interpretada com cautela, considerando a sobreposição entre os atributos utilizados no agrupamento e aqueles empregados na construção do ISF.
+
+
+Em relação à análise retrospectiva da valorização das ações no período de 2019 a 2024, não foram identificadas diferenças estatisticamente significativas entre os grupos dos modelos finais em nenhum dos dois cenários experimentais. A única diferença significativa, observada na partição alternativa pelo P/L (Kruskal-Wallis $p = 0{,}0024$), é compatível com o viés temporal da comparação, pois o P/L medido após a janela de valorização incorpora a valorização passada das ações. Esse resultado não implica, necessariamente, a inexistência de diferenças entre as populações analisadas, mas indica que, considerando a amostra, o período e os procedimentos estatísticos adotados, não foram obtidas evidências suficientes para rejeitar a hipótese nula.
+
+A interpretação desses resultados deve considerar o tamanho reduzido da amostra, o desequilíbrio entre as quantidades de ações pertencentes aos grupos, a elevada dispersão dos retornos e a possível dependência entre os retornos dos ativos em decorrência de fatores comuns de mercado.
+
+Adicionalmente, por se tratar de uma análise retrospectiva, os resultados não permitem estabelecer conclusões sobre a capacidade preditiva dos agrupamentos em relação ao desempenho futuro das ações.
+
+Esses achados dialogam com a literatura revisada. Trabalhos como o de \citeonline{tekin2017classification} utilizaram indicadores relativos selecionados com base no conhecimento do domínio para obter agrupamentos com perfis financeiros distintos, enquanto \citeonline{wu2020application} e \citeonline{nanda2010clustering} combinaram técnicas de agrupamento com estratégias de seleção de ativos baseadas em retornos históricos e risco. O presente estudo complementa essas investigações ao evidenciar experimentalmente a dissociação entre a qualidade geométrica e a relevância financeira dos agrupamentos, e ao mostrar que a restrição a indicadores relativos pode aproximar os grupos da solidez financeira, sem que a qualidade geométrica seja um indicador confiável dessa aproximação.
+
+Sob a perspectiva da Ciência da Computação, a principal contribuição desta investigação consiste na obtenção de evidências experimentais sobre as limitações da seleção de atributos orientada exclusivamente por métricas internas de validação de agrupamentos. Os resultados indicam que a maximização da qualidade geométrica pode favorecer a seleção de subconjuntos reduzidos de atributos e a formação de agrupamentos geometricamente bem definidos, mas com limitada relevância semântica para o problema investigado.
+
+Nesse sentido, o domínio financeiro constitui um ambiente de investigação experimental de um problema mais abrangente do aprendizado de máquina não supervisionado: a relação entre a representação dos dados, os critérios de seleção de atributos, a qualidade geométrica dos agrupamentos e sua relevância no domínio de aplicação.
+
+Embora os resultados estejam condicionados à base de dados, ao algoritmo e aos critérios de avaliação empregados, a investigação reforça a importância da utilização de critérios complementares na avaliação e interpretação de agrupamentos.
+
 
 \chapter{Conclusão}
 
 Este trabalho investigou a aplicação de técnicas de aprendizado de máquina não supervisionado na identificação de grupos de empresas listadas na B3 com características fundamentalistas semelhantes, avaliando a relação entre a seleção de atributos, a qualidade geométrica dos agrupamentos e sua relevância financeira. Para isso, foi desenvolvido um \textit{pipeline} completo e reprodutível em Python que coleta 25 indicadores fundamentalistas de 53 ações da carteira teórica do Ibovespa de maio a agosto de 2019 via \textit{yfinance}, trata e normaliza os dados, seleciona atributos com uma adaptação não supervisionada do RFE, agrupa os ativos com o \textit{K-means}, caracteriza a solidez financeira por meio de um Índice de Solidez Financeira (ISF) e compara retrospectivamente a valorização histórica das ações entre 2019 e 2024 com verificação formal dos pressupostos estatísticos.
 
-Os objetivos específicos foram atendidos integralmente por meio da execução comparativa de dois experimentos. Em ambos, a Silhueta média decresceu com o aumento do número de atributos, e a configuração selecionada utilizou um único atributo. No experimento original (25 indicadores disponíveis), o atributo selecionado, em todas as dez repetições, foi a dívida total (\texttt{totalDebt}), uma variável absoluta de porte, formando dois grupos muito bem separados geometricamente (Silhueta de 0,9140 e Davies-Bouldin de 0,0885) --- cinco grandes empresas, quatro delas bancos, contra as demais ---, mas que explicaram apenas 0,53\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}0053$). No experimento complementar restrito a 13 indicadores financeiros relativos, o atributo mais frequentemente selecionado (nove de dez repetições) foi a margem operacional, com qualidade geométrica inferior (Silhueta média de 0,6480 e Davies-Bouldin médio de 0,5426), mas com associação moderada à solidez financeira ($\eta^2_{\text{ISF}} = 0{,}2439$), em parte mecânica, já que a margem operacional é componente do próprio índice. A análise de sensibilidade mostrou que a seleção alternativa, o P/L, produziu a partição de maior Silhueta do experimento relativo, mas sem associação com o ISF ($\eta^2_{\text{ISF}} = 0{,}0055$).
+Os objetivos específicos foram atendidos integralmente por meio da execução comparativa de dois experimentos. Em ambos, a Silhueta média tendeu a decrescer com o aumento do número de atributos, e a configuração selecionada utilizou um único atributo. No experimento original (25 indicadores disponíveis), o atributo selecionado, em todas as dez repetições, foi a dívida total (\texttt{totalDebt}), uma variável absoluta de porte, formando dois grupos muito bem separados geometricamente (Silhueta de 0,9140 e Davies-Bouldin de 0,0885) --- cinco grandes empresas, quatro delas bancos, contra as demais ---, mas que explicaram apenas 0,53\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}0053$). No experimento complementar restrito a 13 indicadores financeiros relativos, o atributo mais frequentemente selecionado (nove de dez repetições) foi a margem operacional, com qualidade geométrica inferior (Silhueta média de 0,6480 e Davies-Bouldin médio de 0,5426), mas com associação moderada à solidez financeira ($\eta^2_{\text{ISF}} = 0{,}2439$), em parte mecânica, já que a margem operacional é componente do próprio índice. A análise de sensibilidade mostrou que a seleção alternativa, o P/L, produziu a partição de maior Silhueta do experimento relativo, mas sem associação com o ISF ($\eta^2_{\text{ISF}} = 0{,}0055$).
 
 Na análise retrospectiva da valorização histórica (2019--2024), após a verificação dos pressupostos pelos testes de Shapiro-Wilk, gráficos Q-Q e teste de Levene, nem a ANOVA convencional ($p = 0{,}4615$ no original; $p = 0{,}4930$ nos relativos), nem a ANOVA de Welch ($p = 0{,}6367$; $p = 0{,}4938$), nem o teste não paramétrico de Kruskal-Wallis ($p = 0{,}9031$; $p = 0{,}6530$) indicaram diferenças estatisticamente significativas entre os grupos dos modelos finais ao nível de 5\%. A única diferença significativa, observada na partição alternativa pelo P/L (Kruskal-Wallis $p = 0{,}0024$), é compatível com o viés temporal da comparação, pois o P/L medido após a janela incorpora a valorização passada das ações.
 
 A principal contribuição científica deste trabalho consiste em demonstrar experimentalmente que a maximização exclusiva de métricas internas de agrupamento, como a Silhueta, favorece configurações com poucos atributos e, quando variáveis de porte estão disponíveis, variáveis de distribuição fortemente assimétrica, e não garante a seleção de atributos alinhados aos objetivos da análise fundamentalista. A restrição a indicadores relativos aproximou os grupos da solidez financeira, mas a partição de maior Silhueta nesse cenário foi justamente a menos associada ao ISF. A qualidade geométrica dos agrupamentos e sua relevância financeira constituem, portanto, dimensões distintas de avaliação, evidenciando que a aplicação de aprendizado não supervisionado em finanças requer a combinação de critérios computacionais com critérios quantitativos fundamentados no domínio financeiro.
 
+
 \section{Limitações}
 
-O estudo apresenta algumas limitações relevantes. A amostra é reduzida (53 ações), resultando em grupos desbalanceados e baixo poder estatístico para detectar diferenças de retorno. Como a amostra parte da carteira do Ibovespa de 2019 e exclui os onze ativos que deixaram de ter dados disponíveis até a coleta, há viés de sobrevivência; além disso, a composição da carteira foi obtida das prévias divulgadas pela B3, que podem diferir pontualmente da carteira final. A exposição comum dos ativos a fatores macroeconômicos viola parcialmente o pressuposto de independência das observações nos testes inferenciais.
+O estudo apresenta algumas limitações relevantes. A amostra é reduzida, composta por 53 ações, todas com séries completas de preços entre 2019 e 2024. O tamanho da amostra e o desequilíbrio entre os grupos podem limitar o poder estatístico dos testes empregados para detectar diferenças na valorização das ações. Como a amostra parte da carteira do Ibovespa de 2019 e exclui os onze ativos que deixaram de ter dados disponíveis até a data da coleta, há viés de sobrevivência; além disso, a composição da carteira foi obtida das prévias divulgadas pela B3, que podem diferir pontualmente da carteira final. A exposição comum dos ativos a fatores macroeconômicos pode, ainda, comprometer o pressuposto de independência das observações nos testes inferenciais.
 
-Os dados coletados pelo Yahoo Finance podem conter lacunas, e a imputação pela mediana — como no caso do EBITDA de instituições financeiras — e a mistura de setores com estruturas contábeis heterogêneas (bancos, utilidades públicas, indústria e varejo) podem influenciar a posição relativa de certos ativos.
+Os dados coletados pelo Yahoo Finance podem conter lacunas, e a imputação pela mediana, como no caso do EBITDA de instituições financeiras, pode influenciar os resultados. Adicionalmente, a presença de empresas pertencentes a setores econômicos com estruturas contábeis heterogêneas, como instituições financeiras, empresas de utilidade pública, indústrias e empresas varejistas, pode afetar a comparabilidade dos indicadores e, consequentemente, a formação dos agrupamentos.
 
-Uma limitação metodológica importante refere-se à diferença temporal entre os indicadores fundamentalistas e o histórico de preços: os indicadores refletem as informações disponíveis no momento da coleta, enquanto a valorização foi medida para a janela de 2019 a 2024. Caso fosse interpretada como validação preditiva, haveria viés temporal (\textit{look-ahead bias}); por isso, toda a análise de retorno tem caráter exclusivamente retrospectivo e exploratório.
+Uma limitação metodológica importante refere-se à diferença temporal entre os indicadores fundamentalistas e o histórico de preços. Os indicadores refletem as informações disponíveis no momento da coleta, enquanto a valorização das ações foi analisada no período de 2019 a 2024. Caso essa análise fosse interpretada como uma validação preditiva, haveria viés temporal (\textit{look-ahead bias}). Por essa razão, a análise da valorização das ações possui caráter exclusivamente retrospectivo e exploratório.
 
-Do ponto de vista metodológico, o critério de seleção baseado na Silhueta favoreceu configurações com um único atributo nos dois experimentos, o que reduz o agrupamento à divisão de uma variável em faixas e limita o aproveitamento do caráter multidimensional dos dados. Além disso, no experimento com indicadores relativos, o atributo selecionado variou entre as repetições, e a relevância financeira dos grupos mostrou-se sensível a essa escolha (Seção \ref{sec:sensibilidade}). A associação do modelo final relativo com o ISF também é em parte mecânica, pois a margem operacional compõe o próprio índice.
+Do ponto de vista computacional, o critério de seleção de atributos baseado no Índice de Silhueta favoreceu configurações com um único atributo nos dois experimentos, reduzindo o agrupamento à segmentação de uma variável em faixas e limitando o aproveitamento do caráter multidimensional dos dados. Além disso, no experimento com indicadores relativos, o atributo selecionado variou entre as repetições, e a relevância financeira dos agrupamentos mostrou-se sensível a essa escolha.
 
-Embora tenha sido proposto um Índice de Solidez Financeira para complementar a caracterização dos agrupamentos, sua formulação apresenta caráter exploratório. A atribuição de pesos iguais às dimensões financeiras constitui uma escolha metodológica que pode influenciar os resultados. Além disso, a utilização de indicadores presentes na própria base de agrupamento não configura uma validação externa independente. Investigações futuras poderão avaliar diferentes mecanismos de ponderação, critérios setoriais e medidas externas de qualidade financeira.
+Reconhece-se também que o algoritmo \textit{K-means} apresenta limitações relacionadas à sensibilidade à inicialização dos centroides, à presença de valores extremos e à geometria dos agrupamentos. Dessa forma, os resultados obtidos devem ser interpretados considerando as características específicas desse algoritmo, não sendo necessariamente extensíveis a outros métodos de agrupamento. Adicionalmente, a ausência de comparações experimentais com outros algoritmos de agrupamento e métodos de seleção de atributos limita a generalização das conclusões quanto às abordagens computacionais empregadas.
+
+Embora tenha sido proposto um Índice de Solidez Financeira (ISF) para complementar a avaliação dos agrupamentos, sua formulação apresenta caráter exploratório e não possui validação externa independente. A atribuição de pesos iguais às dimensões financeiras constitui uma escolha metodológica que pode influenciar os resultados. Além disso, a utilização de indicadores presentes na própria base de agrupamento limita a independência desse critério de avaliação. No experimento com indicadores relativos, em particular, a associação do modelo final com o ISF é em parte mecânica, pois a margem operacional compõe o próprio índice. Investigações futuras poderão considerar diferentes mecanismos de ponderação, critérios setoriais e medidas externas de qualidade financeira.
+
+Por fim, os resultados obtidos estão condicionados à amostra, à representação dos dados, aos métodos computacionais e aos critérios de avaliação adotados. Portanto, sua generalização para outros conjuntos de dados, domínios de aplicação e configurações experimentais requer investigações adicionais.
 
 \section{Trabalhos futuros}
 
