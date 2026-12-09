@@ -111,11 +111,11 @@
   \end{acknowledgement}
 
   \begin{abstract}
-Este trabalho investiga a aplicação de técnicas de aprendizado de máquina não supervisionado na identificação de grupos de empresas listadas na B3 com características fundamentalistas semelhantes, avaliando a influência da seleção de atributos sobre a qualidade geométrica e a relevância financeira dos agrupamentos. Foram coletados, por meio da biblioteca \textit{yfinance}, 24 indicadores fundamentalistas de 69 ações, majoritariamente integrantes do Ibovespa. Após o pré-processamento dos dados, com imputação pela mediana, winsorização iterativa e normalização Min-Max, foi aplicado um método de eliminação recursiva de atributos (RFE) adaptado ao cenário não supervisionado, combinado ao algoritmo \textit{K-means}. Foram realizados dois experimentos: o primeiro com o conjunto original de 24 indicadores e o segundo exclusivamente com 13 indicadores financeiros relativos. Em ambos os experimentos, a Silhueta média decresceu com o aumento do número de atributos, e a configuração selecionada utilizou um único atributo: no primeiro, o caixa total, variável absoluta de porte, selecionado em todas as dez repetições, com Silhueta média de 0,7697 e Davies-Bouldin médio de 0,4442; no segundo, o P/L, selecionado em oito de dez repetições, com Silhueta média de 0,7489 e Davies-Bouldin médio de 0,4317. Para avaliar a relevância financeira dos grupos, propôs-se um Índice de Solidez Financeira (ISF) multidimensional: as partições explicaram apenas 0,54\% ($\eta^2_{\text{ISF}} = 0,0054$) e 0,85\% ($\eta^2_{\text{ISF}} = 0,0085$) da sua variabilidade, respectivamente. A análise de sensibilidade mostrou que partições mais associadas ao ISF surgem apenas quando o atributo retido é componente do próprio índice. A análise retrospectiva da valorização histórica das ações (2019--2024) não identificou diferenças estatisticamente significativas em nenhum dos experimentos (ANOVA convencional $p = 0,9413$ e $p = 0,5899$; Kruskal-Wallis $p = 0,5653$ e $p = 0,1780$). Conclui-se que a seleção automática de atributos guiada exclusivamente por métricas internas favorece configurações com poucos atributos e variáveis de distribuição assimétrica, de porte ou de precificação, e que a qualidade geométrica dos agrupamentos não implica relevância financeira, mesmo quando a entrada é restrita a indicadores relativos.
+Este trabalho investiga a aplicação de técnicas de aprendizado de máquina não supervisionado na identificação de grupos de empresas listadas na B3 com características fundamentalistas semelhantes, avaliando a influência da seleção de atributos sobre a qualidade geométrica e a relevância financeira dos agrupamentos. Foram coletados, por meio da biblioteca \textit{yfinance}, 25 indicadores fundamentalistas de 53 ações da carteira teórica do Ibovespa vigente de maio a agosto de 2019. Após o pré-processamento dos dados, com imputação pela mediana, winsorização iterativa e normalização Min-Max, foi aplicado um método de eliminação recursiva de atributos (RFE) adaptado ao cenário não supervisionado, combinado ao algoritmo \textit{K-means}. Foram realizados dois experimentos: o primeiro com o conjunto original de 25 indicadores e o segundo exclusivamente com 13 indicadores financeiros relativos. Em ambos os experimentos, a Silhueta média tendeu a decrescer com o aumento do número de atributos, e a configuração selecionada utilizou um único atributo: no primeiro, a dívida total, variável absoluta de porte, selecionada em todas as dez repetições, com Silhueta média de 0,9140 e Davies-Bouldin médio de 0,0885; no segundo, a margem operacional, selecionada em nove de dez repetições, com Silhueta média de 0,6480 e Davies-Bouldin médio de 0,5426. Para avaliar a relevância financeira dos grupos, propôs-se um Índice de Solidez Financeira (ISF) multidimensional: as partições explicaram 0,53\% ($\eta^2_{\text{ISF}} = 0,0053$) e 24,39\% ($\eta^2_{\text{ISF}} = 0,2439$) da sua variabilidade, respectivamente, sendo a segunda associação em parte mecânica, pois a margem operacional compõe o índice. A análise de sensibilidade mostrou que a seleção alternativa do experimento relativo, o P/L, gerou a partição de maior Silhueta e praticamente nenhuma associação com o ISF. A análise retrospectiva da valorização histórica das ações (2019--2024) não identificou diferenças estatisticamente significativas nos modelos finais (ANOVA convencional $p = 0,4615$ e $p = 0,4930$; Kruskal-Wallis $p = 0,9031$ e $p = 0,6530$). Conclui-se que a seleção automática de atributos guiada exclusivamente por métricas internas favorece configurações com poucos atributos e, quando disponíveis, variáveis de porte de distribuição assimétrica, e que a qualidade geométrica dos agrupamentos não implica relevância financeira.
   \end{abstract}
 
   \begin{foreignabstract}
-This study investigates the application of unsupervised machine learning techniques to identify groups of companies listed on B3 with similar fundamental characteristics, evaluating the influence of feature selection on the geometric quality and financial relevance of the resulting clusters. Twenty-four fundamental indicators from 69 stocks, mostly from the Ibovespa index, were collected using the \textit{yfinance} library. After preprocessing with median imputation, iterative winsorization, and Min-Max normalization, a recursive feature elimination (RFE) method adapted to unsupervised learning was combined with the \textit{K-means} algorithm. Two experiments were conducted: the first considering the original set of 24 indicators and the second using exclusively 13 relative financial indicators. In both experiments, the average Silhouette index decreased as the number of features increased, and the selected configuration used a single feature: in the first, total cash, an absolute scale variable, selected in all ten repetitions, with an average Silhouette index of 0.7697 and an average Davies-Bouldin index of 0.4442; in the second, the price-to-earnings ratio, selected in eight of ten repetitions, with an average Silhouette index of 0.7489 and an average Davies-Bouldin index of 0.4317. To evaluate the financial relevance of the clusters, a multidimensional Financial Soundness Index (ISF) was proposed: the partitions explained only 0.54\% ($\eta^2_{\text{ISF}} = 0.0054$) and 0.85\% ($\eta^2_{\text{ISF}} = 0.0085$) of its variance, respectively. A sensitivity analysis showed that partitions more associated with the ISF arise only when the retained feature is a component of the index itself. Retrospective analysis of historical stock returns (2019--2024) found no statistically significant differences in either experiment (conventional ANOVA $p = 0.9413$ and $p = 0.5899$; Kruskal-Wallis $p = 0.5653$ and $p = 0.1780$). It is concluded that automatic feature selection guided solely by internal clustering metrics favors low-dimensional configurations and highly skewed variables, whether of scale or pricing, and that geometric clustering quality does not imply financial relevance, even when the input is restricted to relative indicators.
+This study investigates the application of unsupervised machine learning techniques to identify groups of companies listed on B3 with similar fundamental characteristics, evaluating the influence of feature selection on the geometric quality and financial relevance of the resulting clusters. Twenty-five fundamental indicators were collected with the \textit{yfinance} library for 53 stocks from the Ibovespa theoretical portfolio in force from May to August 2019. After preprocessing with median imputation, iterative winsorization, and Min-Max normalization, a recursive feature elimination (RFE) method adapted to unsupervised learning was combined with the \textit{K-means} algorithm. Two experiments were conducted: the first considering the original set of 25 indicators and the second using exclusively 13 relative financial indicators. In both experiments, the average Silhouette index tended to decrease as the number of features increased, and the selected configuration used a single feature: in the first, total debt, an absolute scale variable, selected in all ten repetitions, with an average Silhouette index of 0.9140 and an average Davies-Bouldin index of 0.0885; in the second, operating margin, selected in nine of ten repetitions, with an average Silhouette index of 0.6480 and an average Davies-Bouldin index of 0.5426. To evaluate the financial relevance of the clusters, a multidimensional Financial Soundness Index (ISF) was proposed: the partitions explained 0.53\% ($\eta^2_{\text{ISF}} = 0.0053$) and 24.39\% ($\eta^2_{\text{ISF}} = 0.2439$) of its variance, respectively, the latter association being partly mechanical, since operating margin is a component of the index. A sensitivity analysis showed that the alternative selection in the relative experiment, the price-to-earnings ratio, produced the partition with the highest Silhouette and virtually no association with the ISF. Retrospective analysis of historical stock returns (2019--2024) found no statistically significant differences between the clusters of the final models (conventional ANOVA $p = 0.4615$ and $p = 0.4930$; Kruskal-Wallis $p = 0.9031$ and $p = 0.6530$). It is concluded that automatic feature selection guided solely by internal clustering metrics favors low-dimensional configurations and, when available, highly skewed scale variables, and that geometric clustering quality does not imply financial relevance.
   \end{foreignabstract}
   \printlosymbols  
   \printloabbreviations
@@ -515,11 +515,19 @@ O fluxo da pesquisa, apresentado na Figura \ref{fig:fluxoPesquisa}, foi conduzid
 
 \subsection{Seleção da amostra}
 
-A amostra foi definida a partir de uma lista de \textit{tickers} composta pelas ações da carteira do Ibovespa, complementada por outras ações negociadas na B3. Dessa lista foram retirados os \textit{tickers} repetidos e o BOVA11, que é um fundo de índice (ETF) e não uma empresa. Ativos que deixaram de ser negociados ou para os quais a fonte de dados não retornou nenhuma informação foram descartados automaticamente durante a coleta. Ao final, a base ficou composta por 69 ações. Cabe observar que a Eletrobras aparece com duas classes de ações (ELET3 e ELET6), que compartilham os mesmos dados fundamentalistas.
+A amostra foi definida a partir da carteira teórica do Ibovespa vigente entre 6 de maio e 30 de agosto de 2019, composta por 66 ativos de 63 empresas \cite{b3_carteira_ibovespa_2019}. Essa carteira foi escolhida por estar em vigor no início da janela de valorização analisada (junho de 2019, Seção \ref{sec:coleta}), de modo que a amostra reúne as ações mais negociadas da B3 naquele momento, segundo os critérios de liquidez do próprio índice. A partir dos 66 ativos da carteira, foram aplicados três ajustes:
 
-\subsection{Coleta dos dados}
+\begin{itemize}
+    \item \textbf{Mudanças de código de negociação:} treze ativos continuam sendo negociados, mas com outro código, por mudança de razão social, conversão de classe de ações ou reorganização societária. Seus dados foram coletados pelo código atual: BTOW3 (atual AMER3), CCRO3 (MOTV3), ELET3 (AXIA3), EMBR3 (EMBJ3), ESTC3 (YDUQ3), IGTA3 (IGTI3), KROT3 (COGN3), MRFG3 (MBRF3), PCAR4 (PCAR3), BRDT3 (VBBR3), VIVT4 (VIVT3), TIMP3 (TIMS3) e VVAR3 (BHIA3).
+    \item \textbf{Ativos sem dados utilizáveis:} onze ativos foram descartados por não terem dados disponíveis na fonte na data da coleta. Três não retornaram informações (AZUL4, ELET6 e GOLL4); dois deixaram de ser negociados após o fechamento de capital (CIEL3 e ENBR3); quatro foram incorporados por outras companhias (BRFS3, pela Marfrig; BRML3, pela Aliansce Sonae; LAME4, pela Americanas; e SMLS3, pela Gol); a JBSS3 passou a ser negociada apenas como BDR, com valores em dólar, após a migração da JBS para a bolsa de Nova York; e a NATU3 tem o histórico de preços interrompido em 2019.
+    \item \textbf{Classes duplicadas:} quando a carteira incluía duas classes de ações da mesma empresa, manteve-se apenas uma (BBDC4, em vez de BBDC3, e PETR4, em vez de PETR3), pois ambas compartilham os mesmos dados fundamentalistas e duplicariam observações, violando a independência da amostra.
+\end{itemize}
 
-Os dados fundamentalistas foram obtidos com a biblioteca \textit{yfinance} \cite{yahoo_finance}, que acessa as informações publicadas pelo Yahoo Finance. Para cada ação, foram consultados 26 campos; dois deles (\texttt{pegRatio} e \texttt{earningsPerShare}) vieram vazios para todas as empresas e foram removidos, restando os 24 indicadores listados na Tabela \ref{tb:indicadores}. Para evitar o bloqueio da fonte por excesso de requisições, as consultas foram feitas uma a uma, com intervalo de um segundo, e os dados coletados foram armazenados em um arquivo CSV, reutilizado nas execuções seguintes. O código de coleta é apresentado no Apêndice \ref{ap:codigos}.
+Ao final, a amostra ficou composta por 53 ações, todas com indicadores fundamentalistas e com histórico de preços completo na janela de valorização. Ressalta-se que a exclusão dos ativos que deixaram de ser negociados introduz um viés de sobrevivência, pois as empresas descartadas podem ter tido desempenho diferente das que permaneceram na amostra.
+
+\subsection{Coleta dos dados}\label{sec:coleta}
+
+Os dados fundamentalistas foram obtidos com a biblioteca \textit{yfinance} \cite{yahoo_finance}, que acessa as informações publicadas pelo Yahoo Finance. Para cada ação, foram consultados 26 campos; um deles (\texttt{earningsPerShare}) veio vazio para todas as empresas e foi removido, restando os 25 indicadores listados na Tabela \ref{tb:indicadores}. O índice PEG (\texttt{pegRatio}) foi informado pela fonte para 36 das 53 ações; nas demais, o valor ausente foi tratado como descrito na Seção \ref{sec:preproc}. Para evitar o bloqueio da fonte por excesso de requisições, as consultas foram feitas uma a uma, com intervalo de um segundo, e os dados coletados foram armazenados em um arquivo CSV, reutilizado nas execuções seguintes. O código de coleta é apresentado no Apêndice \ref{ap:codigos}.
 
 \begin{table}[htbp]
   \centering
@@ -539,6 +547,7 @@ Os dados fundamentalistas foram obtidos com a biblioteca \textit{yfinance} \cite
     \texttt{freeCashflow} & Fluxo de caixa livre \\
     \texttt{trailingPE} & Preço sobre lucro (P/L) dos últimos 12 meses \\
     \texttt{forwardPE} & P/L projetado \\
+    \texttt{pegRatio} & Índice PEG (P/L sobre crescimento do lucro) \\
     \texttt{priceToBook} & Preço sobre valor patrimonial (P/VP) \\
     \texttt{bookValue} & Valor patrimonial por ação (VPA) \\
     \texttt{trailingEps} & Lucro por ação (LPA) dos últimos 12 meses \\
@@ -621,7 +630,7 @@ A configuração com a maior Silhueta média foi escolhida como modelo final. Em
 
 Os grupos obtidos nos dois experimentos foram comparados quanto à valorização histórica das ações no período de 2019 a 2024 (Equação \ref{eq:valorizacao}). Para cada grupo, foram calculados a média, a mediana e o desvio-padrão da valorização.
 
-Previamente à aplicação da análise de variância (ANOVA), foram investigados seus pressupostos: a normalidade das observações em cada grupo foi avaliada pelo teste de Shapiro-Wilk e pela inspeção de gráficos quantil-quantil (Q-Q); a homogeneidade das variâncias foi avaliada pelo teste de Levene centrado na mediana; e a independência das observações foi analisada considerando a presença de duas classes de ações da mesma empresa (ELET3 e ELET6) e a exposição comum dos ativos a fatores de mercado.
+Previamente à aplicação da análise de variância (ANOVA), foram investigados seus pressupostos: a normalidade das observações em cada grupo foi avaliada pelo teste de Shapiro-Wilk e pela inspeção de gráficos quantil-quantil (Q-Q); a homogeneidade das variâncias foi avaliada pelo teste de Levene centrado na mediana; e a independência das observações foi analisada considerando a exposição comum dos ativos a fatores de mercado (a duplicação de empresas com mais de uma classe de ações foi evitada na seleção da amostra).
 
 Além da ANOVA convencional de um fator, foram aplicados a ANOVA de Welch, adequada a situações com variâncias ou tamanhos amostrais heterogêneos, e o teste não paramétrico de Kruskal-Wallis, utilizado como análise complementar diante de desvios acentuados de normalidade. Ressalta-se que o teste de Kruskal-Wallis avalia diferenças entre as distribuições por meio dos postos das observações, não constituindo um teste direto de igualdade das médias. Adotou-se nível de significância de 5\% e reportaram-se ainda o intervalo de confiança de 95\% para a diferença de médias (Welch) e medidas de tamanho de efeito ($g$ de Hedges e $\eta^2$). Essa análise possui caráter exclusivamente retrospectivo e exploratório, não constituindo uma avaliação da capacidade preditiva dos modelos.
 
@@ -725,7 +734,7 @@ Este capítulo apresenta os resultados obtidos com a aplicação dos procediment
 
 \section{Base de dados}
 
-Após a coleta e a limpeza, a base ficou composta por 69 ações e 24 indicadores fundamentalistas (Tabela \ref{tb:indicadores}). Parte dos indicadores não se aplica a todos os setores. O caso mais evidente é o dos bancos (ITUB4, BBDC4, BBAS3 e BPAC11), para os quais a fonte não informa o EBITDA, por ser uma medida pouco usual na análise de instituições financeiras. Nesses casos, o valor ausente foi substituído pela mediana da amostra, conforme descrito na Seção \ref{sec:preproc}, o que deve ser levado em conta na interpretação dos resultados.
+Após a coleta e a limpeza, a base ficou composta por 53 ações e 25 indicadores fundamentalistas (Tabela \ref{tb:indicadores}). Parte dos indicadores não se aplica a todos os setores. O caso mais evidente é o dos bancos (ITUB4, BBDC4, BBAS3 e SANB11), para os quais a fonte não informa o EBITDA, a liquidez corrente e a relação dívida/patrimônio, por serem medidas pouco usuais na análise de instituições financeiras. Nesses casos, o valor ausente foi substituído pela mediana da amostra, conforme descrito na Seção \ref{sec:preproc}, o que deve ser levado em conta na interpretação dos resultados. O P/L também não foi informado para doze empresas, em geral por apresentarem lucro negativo nos últimos doze meses.
 
 \section{Seleção de atributos e número de grupos}
 
@@ -739,16 +748,16 @@ A Tabela \ref{tb:sweep} apresenta as médias dos índices de Silhueta e de Davie
     \hline
     \textbf{Nº de atributos} & \textbf{Silhueta (média)} & \textbf{Davies-Bouldin (média)} \\
     \hline
-    \textbf{1}  & \textbf{0,7697} & \textbf{0,4442} \\
-    2  & 0,7487 & 0,4804 \\
-    3  & 0,7332 & 0,5330 \\
-    4  & 0,7065 & 0,6021 \\
-    5  & 0,6872 & 0,6724 \\
-    6  & 0,6676 & 0,7624 \\
-    7  & 0,6377 & 0,7964 \\
-    8  & 0,6118 & 0,8326 \\
-    9  & 0,5870 & 0,8581 \\
-    10 & 0,5666 & 0,8942 \\
+    \textbf{1}  & \textbf{0,9140} & \textbf{0,0885} \\
+    2  & 0,8992 & 0,1611 \\
+    3  & 0,8621 & 0,2327 \\
+    4  & 0,8039 & 0,3042 \\
+    5  & 0,7592 & 0,3527 \\
+    6  & 0,7224 & 0,4165 \\
+    7  & 0,6897 & 0,4754 \\
+    8  & 0,6547 & 0,6366 \\
+    9  & 0,6322 & 0,6868 \\
+    10 & 0,6104 & 0,7087 \\
     \hline
   \end{tabular}
 \end{table}
@@ -767,9 +776,9 @@ A Tabela \ref{tb:sweep} apresenta as médias dos índices de Silhueta e de Davie
     \includegraphics[width=0.95\textwidth]{imagens/variabilidade_execucoes.png}
 \end{figure}
 
-A Silhueta média decresceu de forma monotônica com o aumento do número de atributos, de 0,7697 (um atributo) para 0,5666 (dez atributos), enquanto o índice de Davies-Bouldin médio cresceu, também de forma monotônica, de 0,4442 para 0,8942. As duas métricas apontaram, portanto, a mesma configuração: o modelo final utilizou um único atributo, com Silhueta média de 0,7697 e Davies-Bouldin médio de 0,4442, sem que fosse necessário aplicar o critério de desempate. A seleção mostrou-se estável: nas dez repetições dessa configuração, o RFE selecionou sempre o mesmo atributo, o caixa total (\texttt{totalCash}). Esse comportamento indica que, nesta amostra, cada atributo acrescentado ao conjunto selecionado diluiu a separação produzida pelos atributos de distribuição mais assimétrica, o que favorece configurações de baixa dimensionalidade quando a seleção é guiada exclusivamente pela Silhueta.
+A Silhueta média decresceu de forma monotônica com o aumento do número de atributos, de 0,9140 (um atributo) para 0,6104 (dez atributos), enquanto o índice de Davies-Bouldin médio cresceu, também de forma monotônica, de 0,0885 para 0,7087. As duas métricas apontaram, portanto, a mesma configuração: o modelo final utilizou um único atributo, com Silhueta média de 0,9140 e Davies-Bouldin médio de 0,0885, sem que fosse necessário aplicar o critério de desempate. A seleção mostrou-se estável: nas dez repetições dessa configuração, o RFE selecionou sempre o mesmo atributo, a dívida total (\texttt{totalDebt}). Esse comportamento indica que, nesta amostra, cada atributo acrescentado ao conjunto selecionado diluiu a separação produzida pelos atributos de distribuição mais assimétrica, o que favorece configurações de baixa dimensionalidade quando a seleção é guiada exclusivamente pela Silhueta.
 
-A Figura \ref{fig:ranking} mostra a ordem de eliminação produzida pelo RFE no ajuste final. Os primeiros indicadores eliminados foram, em ordem, a liquidez corrente, o P/L, a liquidez seca, a relação dívida/patrimônio, a receita por ação e o P/VP, ou seja, majoritariamente os indicadores relativos mais usados na análise fundamentalista para avaliar preço e saúde financeira (Seção \ref{cap:dados_fundamentalistas}). Os últimos atributos a permanecer foram o valor da firma (\texttt{enterpriseValue}), a dívida total (\texttt{totalDebt}), eliminada na etapa final, e o caixa total (\texttt{totalCash}), único atributo do modelo final. Todos são valores monetários absolutos, expressos em reais, ligados diretamente ao porte econômico das companhias.
+A Figura \ref{fig:ranking} mostra a ordem de eliminação produzida pelo RFE no ajuste final. Os primeiros indicadores eliminados foram, em ordem, o índice PEG, a relação dívida/patrimônio, a receita por ação, a liquidez seca, a liquidez corrente e a margem operacional, ou seja, majoritariamente indicadores relativos usados na análise fundamentalista para avaliar a saúde financeira das empresas (Seção \ref{cap:dados_fundamentalistas}). Os últimos atributos a permanecer foram o lucro por ação (\texttt{trailingEps}), o valor da firma (\texttt{enterpriseValue}), o caixa total (\texttt{totalCash}), eliminado na etapa final, e a dívida total (\texttt{totalDebt}), único atributo do modelo final. Com exceção do lucro por ação, todos são valores monetários absolutos, expressos em reais, ligados diretamente ao porte econômico das companhias.
 
 \begin{figure}[htbp]
     \centering
@@ -780,13 +789,13 @@ A Figura \ref{fig:ranking} mostra a ordem de eliminação produzida pelo RFE no 
 
 \section{Modelo final e composição dos grupos}
 
-O modelo final, ajustado com o atributo selecionado (\texttt{totalCash}), formou $K = 2$ grupos, apresentando Índice de Silhueta de 0,7697 e Índice de Davies-Bouldin de 0,4442. Como o K-means foi executado com múltiplas inicializações, o ajuste final convergiu para a mesma partição obtida nas repetições do \textit{sweep}, de modo que esses valores coincidem com as médias da Tabela \ref{tb:sweep}. Uma Silhueta próxima de 0,77 indica grupos geometricamente bem separados.
+O modelo final, ajustado com o atributo selecionado (\texttt{totalDebt}), formou $K = 2$ grupos, apresentando Índice de Silhueta de 0,9140 e Índice de Davies-Bouldin de 0,0885. Como o K-means foi executado com múltiplas inicializações, o ajuste final convergiu para a mesma partição obtida nas repetições do \textit{sweep}, de modo que esses valores coincidem com as médias da Tabela \ref{tb:sweep}. Uma Silhueta próxima de 0,91 indica grupos geometricamente muito bem separados.
 
-A Figura \ref{fig:dispersao} mostra a distribuição das ações ao longo do atributo selecionado (caixa total normalizado) e a Figura \ref{fig:tamanho_orig} apresenta o tamanho dos grupos. O Grupo 0, composto por 61 ações, concentra-se nos valores mais baixos da escala, enquanto o Grupo 1, reunindo apenas 8 ações, ocupa o extremo superior. As ações posicionadas em 1,0 correspondem ao limite superior imposto pela winsorização.
+A Figura \ref{fig:dispersao} mostra a distribuição das ações ao longo do atributo selecionado (dívida total normalizada) e a Figura \ref{fig:tamanho_orig} apresenta o tamanho dos grupos. O Grupo 0, reunindo apenas 5 ações, ocupa o extremo superior da escala, enquanto o Grupo 1, composto por 48 ações, concentra-se nos valores mais baixos. As ações posicionadas em 1,0 correspondem ao limite superior imposto pela winsorização.
 
 \begin{figure}[htbp]
     \centering
-    \caption{Dispersão das ações nos dois grupos do modelo final do experimento original, ao longo do caixa total normalizado}
+    \caption{Dispersão das ações nos dois grupos do modelo final do experimento original, ao longo da dívida total normalizada}
     \label{fig:dispersao}
     \includegraphics[width=0.85\textwidth]{imagens/dispersao_clusters.png}
 \end{figure}
@@ -798,25 +807,22 @@ A Figura \ref{fig:dispersao} mostra a distribuição das ações ao longo do atr
     \includegraphics[width=0.65\textwidth]{imagens/tamanho_clusters.png}
 \end{figure}
 
-A Tabela \ref{tb:grupo1} lista as oito ações do Grupo 1. Trata-se de grandes companhias de elevada escala financeira: Itaú Unibanco, Vale, Bradesco, BTG Pactual, Eletrobras (com duas classes de ações), Banco do Brasil e Marfrig, das quais quatro são instituições financeiras. A Tabela \ref{tb:medianas} compara as medianas de indicadores selecionados nos dois grupos e confirma que a separação entre eles é determinada pela escala: a mediana do caixa total do Grupo 1 é cerca de 51 vezes maior que a do Grupo 0, e a mediana da dívida total, aproximadamente 25 vezes maior. O EBITDA não foi incluído na comparação porque, para os bancos do Grupo 1, seu valor resulta da imputação pela mediana da amostra (Seção \ref{sec:preproc}).
+A Tabela \ref{tb:grupo0} lista as cinco ações do Grupo 0. Trata-se de grandes companhias de elevada escala financeira: Petrobras, Itaú Unibanco, Bradesco, Santander Brasil e Banco do Brasil, das quais quatro são instituições financeiras. A Tabela \ref{tb:medianas} compara as medianas de indicadores selecionados nos dois grupos e confirma que a separação entre eles é determinada pela escala: a mediana da dívida total do Grupo 0 é cerca de 66 vezes maior que a do Grupo 1, e a mediana do caixa total, aproximadamente 41 vezes maior. O EBITDA não foi incluído na comparação porque, para os bancos do Grupo 0, seu valor resulta da imputação pela mediana da amostra (Seção \ref{sec:preproc}).
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Ações que compõem o Grupo 1 do experimento original, ordenadas por valor de mercado}
-  \label{tb:grupo1}
+  \caption{Ações que compõem o Grupo 0 do experimento original, ordenadas por valor de mercado}
+  \label{tb:grupo0}
   \begin{tabular}{llrrrr}
     \hline
     \textbf{Ticker} & \textbf{Empresa} & \textbf{Val. merc. (R\$ bi)} & \textbf{Caixa (R\$ bi)} & \textbf{Dívida (R\$ bi)} & \textbf{ISF} \\
     \hline
-    ITUB4  & Itaú Unibanco    & 386,1 & 415,3 & 1.012,4 & 0,5300 \\
-    VALE3  & Vale             & 263,5 &  31,1 &   110,8 & 0,5301 \\
-    BBDC4  & Bradesco         & 177,5 & 262,6 &   747,8 & 0,5181 \\
-    BPAC11 & BTG Pactual      & 159,3 & 324,3 &   341,5 & 0,5475 \\
-    ELET3  & Eletrobras (ON)  & 122,6 &  27,5 &    75,0 & 0,5076 \\
-    ELET6  & Eletrobras (PNB) & 122,6 &  27,5 &    75,0 & 0,5076 \\
-    BBAS3  & Banco do Brasil  & 117,1 & 328,2 & 1.068,3 & 0,5177 \\
-    MRFG3  & Marfrig          &  30,4 &  23,0 &    66,3 & 0,2807 \\
+    PETR4  & Petrobras         & 565,5 &  62,6 &   362,5 & 0,5337 \\
+    ITUB4  & Itaú Unibanco     & 428,1 & 602,1 & 1.173,0 & 0,4971 \\
+    BBDC4  & Bradesco          & 156,9 & 340,0 &   873,9 & 0,4756 \\
+    SANB11 & Santander Brasil  & 149,0 & 162,7 &   332,7 & 0,4808 \\
+    BBAS3  & Banco do Brasil   &  90,4 & 232,8 & 1.090,2 & 0,4802 \\
     \hline
   \end{tabular}
 \end{table}
@@ -827,26 +833,26 @@ A Tabela \ref{tb:grupo1} lista as oito ações do Grupo 1. Trata-se de grandes c
   \label{tb:medianas}
   \begin{tabular}{lrr}
     \hline
-    \textbf{Indicador} & \textbf{Grupo 0 (61 ações)} & \textbf{Grupo 1 (8 ações)} \\
+    \textbf{Indicador} & \textbf{Grupo 0 (5 ações)} & \textbf{Grupo 1 (48 ações)} \\
     \hline
-    Valor de mercado (R\$ bi) & 12,69 & 140,94 \\
-    Valor da firma (R\$ bi)   & 24,17 & 300,00 \\
-    Caixa total (R\$ bi)      &  2,90 & 146,83 \\
-    Dívida total (R\$ bi)     &  8,87 & 226,14 \\
+    Valor de mercado (R\$ bi) & 156,87 & 26,02 \\
+    Valor da firma (R\$ bi)   & 823,96 & 52,10 \\
+    Caixa total (R\$ bi)      & 232,80 &  5,70 \\
+    Dívida total (R\$ bi)     & 873,91 & 13,24 \\
     \hline
-    ROE (\%)                  & 12,86 & 12,59 \\
-    Margem líquida (\%)       &  9,73 & 19,36 \\
-    P/L                       & 11,87 & 11,34 \\
-    P/VP                      &  1,41 &  1,16 \\
+    ROE (\%)                  & 14,19 & 13,57 \\
+    Margem líquida (\%)       & 27,27 &  5,26 \\
+    P/L                       &  8,21 & 11,65 \\
+    P/VP                      &  0,81 &  1,25 \\
     \hline
   \end{tabular}
 \end{table}
 
-Os indicadores de rentabilidade e de preço apresentados na parte inferior da Tabela \ref{tb:medianas} não foram utilizados pelo modelo final. Embora o Grupo 1 apresente mediana superior de margem líquida, as medianas de ROE e de P/L são muito próximas nos dois grupos. Esses resultados não permitem classificar um dos grupos como financeiramente superior ao outro: o Grupo 1 é pequeno, dominado por bancos, cuja estrutura contábil difere da das demais empresas, e a separação produzida pelo algoritmo foi determinada exclusivamente por uma variável absoluta de escala.
+Os indicadores de rentabilidade e de preço apresentados na parte inferior da Tabela \ref{tb:medianas} não foram utilizados pelo modelo final. Embora o Grupo 0 apresente mediana superior de margem líquida, as medianas de ROE são muito próximas nos dois grupos, e os múltiplos de preço (P/L e P/VP) mais baixos do Grupo 0 são típicos de grandes bancos. Esses resultados não permitem classificar um dos grupos como financeiramente superior ao outro: o Grupo 0 é pequeno, dominado por bancos, cuja estrutura contábil difere da das demais empresas, e a separação produzida pelo algoritmo foi determinada exclusivamente por uma variável absoluta de escala.
 
 \section{Análise retrospectiva da valorização das ações}
 
-A Tabela \ref{tb:valorizacao} apresenta as estatísticas de valorização das ações de cada grupo entre junho de 2019 e junho de 2024. Entre as 69 ações da amostra, 60 possuíam cotações válidas para toda a janela analisada (55 no Grupo 0 e 5 no Grupo 1); as nove restantes ficaram fora desse cálculo. A Figura \ref{fig:valorizacao} mostra a distribuição dessas valorizações e a Figura \ref{fig:qq_orig} apresenta os gráficos Q-Q utilizados para inspecionar a normalidade em cada grupo.
+A Tabela \ref{tb:valorizacao} apresenta as estatísticas de valorização das ações de cada grupo entre junho de 2019 e junho de 2024. Todas as 53 ações da amostra possuem cotações válidas para toda a janela analisada. A Figura \ref{fig:valorizacao} mostra a distribuição dessas valorizações e a Figura \ref{fig:qq_orig} apresenta os gráficos Q-Q utilizados para inspecionar a normalidade em cada grupo.
 
 \begin{table}[htbp]
   \centering
@@ -854,12 +860,12 @@ A Tabela \ref{tb:valorizacao} apresenta as estatísticas de valorização das a�
   \label{tb:valorizacao}
   \begin{tabular}{lcccc}
     \hline
-    \textbf{Grupo} & \textbf{Ações (c/ hist.)} & \textbf{Média (\%)} & \textbf{Mediana (\%)} & \textbf{Desvio-padrão (\%)} \\
+    \textbf{Grupo} & \textbf{Ações} & \textbf{Média (\%)} & \textbf{Mediana (\%)} & \textbf{Desvio-padrão (\%)} \\
     \hline
-    Grupo 0 & 61 (55) & 58,48 & 25,70 & 168,15 \\
-    Grupo 1 &  8 (5)  & 64,15 & 46,55 &  93,64 \\
+    Grupo 0 &  5 & 63,09 & 14,38 & 141,50 \\
+    Grupo 1 & 48 & 30,34 & 20,42 &  88,72 \\
     \hline
-    \multicolumn{2}{l}{Média geral (60 ações)} & 58,95 & -- & -- \\
+    \multicolumn{2}{l}{Média geral (53 ações)} & 33,43 & -- & -- \\
     \hline
   \end{tabular}
 \end{table}
@@ -878,9 +884,9 @@ A Tabela \ref{tb:valorizacao} apresenta as estatísticas de valorização das a�
     \includegraphics[width=0.88\textwidth]{imagens/qq_valorizacao.png}
 \end{figure}
 
-O Grupo 1 apresentou valorização média de 64,15\% e mediana de 46,55\%, superiores às do Grupo 0 (média de 58,48\% e mediana de 25,70\%), resultando em uma diferença de médias de $+5{,}67$ pontos percentuais (IC 95\% de Welch: $[-108{,}17;\ 119{,}50]$, $g$ de Hedges $= 0{,}0341$, $\eta^2 = 0{,}0001$). Contudo, a dispersão interna dos retornos é elevada, especialmente no Grupo 0 (desvio-padrão de 168,15\%, influenciado por uma ação com valorização superior a 1.000\% e por várias quedas acentuadas), e o Grupo 1 conta com apenas cinco ações com histórico completo.
+O Grupo 0 apresentou valorização média de 63,09\%, superior à do Grupo 1 (30,34\%), mas mediana inferior (14,38\% contra 20,42\%), resultando em uma diferença de médias (Grupo 1 menos Grupo 0) de $-32{,}75$ pontos percentuais (IC 95\% de Welch: $[-206{,}69;\ 141{,}19]$, $g$ de Hedges $= -0{,}3435$, $\eta^2 = 0{,}0107$). A média do Grupo 0 é fortemente influenciada por uma única ação (PETR4, com valorização de 309,44\%), enquanto duas das cinco ações do grupo tiveram desvalorização no período. A dispersão interna dos retornos é elevada nos dois grupos: no Grupo 1, as valorizações variam de $-98{,}75\%$ (AMER3) a 326,98\% (WEGE3), e onze ações perderam mais da metade do valor no período.
 
-A verificação dos pressupostos (Tabela \ref{tb:testes_orig}) confirmou desvio acentuado de normalidade no Grupo 0 (Shapiro-Wilk $W = 0{,}5897$, $p < 0{,}0001$), coerente com a inspeção visual do gráfico Q-Q (Figura \ref{fig:qq_orig}), enquanto o Grupo 1 não rejeitou normalidade ($p = 0{,}8283$), resultado de baixo poder dado o tamanho do grupo; o teste de Levene não indicou heterogeneidade significativa de variâncias ($p = 0{,}7630$). Nenhum dos testes comparativos apontou diferença estatisticamente significativa: ANOVA convencional ($p = 0{,}9413$), ANOVA de Welch ($p = 0{,}9088$) e Kruskal-Wallis ($p = 0{,}5653$).
+A verificação dos pressupostos (Tabela \ref{tb:testes_orig}) rejeitou a normalidade nos dois grupos ao nível de 5\% (Shapiro-Wilk $W = 0{,}7642$, $p = 0{,}0401$, no Grupo 0 e $W = 0{,}9476$, $p = 0{,}0320$, no Grupo 1), coerente com a inspeção visual dos gráficos Q-Q (Figura \ref{fig:qq_orig}); no Grupo 0, o teste tem baixo poder, dado o tamanho do grupo. O teste de Levene não indicou heterogeneidade significativa de variâncias ($p = 0{,}6258$). Nenhum dos testes comparativos apontou diferença estatisticamente significativa: ANOVA convencional ($p = 0{,}4615$), ANOVA de Welch ($p = 0{,}6367$) e Kruskal-Wallis ($p = 0{,}9031$).
 
 \begin{table}[htbp]
   \centering
@@ -890,12 +896,12 @@ A verificação dos pressupostos (Tabela \ref{tb:testes_orig}) confirmou desvio 
     \hline
     \textbf{Teste} & \textbf{Estatística} & \textbf{p-valor} \\
     \hline
-    Shapiro-Wilk --- Grupo 0 ($n=55$) & 0,5897 & $< 0{,}0001$ \\
-    Shapiro-Wilk --- Grupo 1 ($n=5$)  & 0,9629 & 0,8283 \\
-    Levene (centrado na mediana)      & 0,0918 & 0,7630 \\
-    ANOVA convencional                & 0,0055 & 0,9413 \\
-    ANOVA de Welch                    & 0,0142 & 0,9088 \\
-    Kruskal-Wallis                    & 0,3307 & 0,5653 \\
+    Shapiro-Wilk --- Grupo 0 ($n=5$)  & 0,7642 & 0,0401 \\
+    Shapiro-Wilk --- Grupo 1 ($n=48$) & 0,9476 & 0,0320 \\
+    Levene (centrado na mediana)      & 0,2406 & 0,6258 \\
+    ANOVA convencional                & 0,5505 & 0,4615 \\
+    ANOVA de Welch                    & 0,2574 & 0,6367 \\
+    Kruskal-Wallis                    & 0,0148 & 0,9031 \\
     \hline
   \end{tabular}
 \end{table}
@@ -918,16 +924,16 @@ A Tabela \ref{tb:comparacao_experimentos} compara os resultados das métricas in
         \textbf{Nº de atributos} & \textbf{Silhueta} & \textbf{Davies-Bouldin}
                   & \textbf{Silhueta} & \textbf{Davies-Bouldin} \\
         \hline
-        1  & \textbf{0,7697} & \textbf{0,4442} & \textbf{0,7489} & \textbf{0,4317} \\
-        2  & 0,7487 & 0,4804 & 0,6194 & 0,6655 \\
-        3  & 0,7332 & 0,5330 & 0,5592 & 0,8533 \\
-        4  & 0,7065 & 0,6021 & 0,5015 & 0,9633 \\
-        5  & 0,6872 & 0,6724 & 0,4575 & 1,1123 \\
-        6  & 0,6676 & 0,7624 & 0,3991 & 1,2326 \\
-        7  & 0,6377 & 0,7964 & 0,3795 & 1,2849 \\
-        8  & 0,6118 & 0,8326 & 0,3447 & 1,3072 \\
-        9  & 0,5870 & 0,8581 & 0,3354 & 1,4183 \\
-        10 & 0,5666 & 0,8942 & 0,3065 & 1,4315 \\
+        1  & \textbf{0,9140} & \textbf{0,0885} & \textbf{0,6480} & \textbf{0,5426} \\
+        2  & 0,8992 & 0,1611 & 0,5731 & 0,6856 \\
+        3  & 0,8621 & 0,2327 & 0,4753 & 0,8283 \\
+        4  & 0,8039 & 0,3042 & 0,5361 & 0,6000 \\
+        5  & 0,7592 & 0,3527 & 0,4948 & 0,7219 \\
+        6  & 0,7224 & 0,4165 & 0,4813 & 0,7948 \\
+        7  & 0,6897 & 0,4754 & 0,4095 & 0,9198 \\
+        8  & 0,6547 & 0,6366 & 0,4131 & 0,9294 \\
+        9  & 0,6322 & 0,6868 & 0,3852 & 0,9769 \\
+        10 & 0,6104 & 0,7087 & 0,3855 & 1,0070 \\
         \hline
     \end{tabular}
 \end{table}
@@ -939,11 +945,11 @@ A Tabela \ref{tb:comparacao_experimentos} compara os resultados das métricas in
     \includegraphics[width=0.95\textwidth]{imagens/comparacao_metricas_sweep.png}
 \end{figure}
 
-No experimento relativo, a Silhueta média também decresceu de forma monotônica com o aumento do número de atributos, e a melhor configuração utilizou igualmente um único atributo, com Silhueta média de 0,7489 e Davies-Bouldin médio de 0,4317. Com um atributo, os dois experimentos apresentaram qualidade geométrica semelhante (Silhueta 2,70\% menor e Davies-Bouldin 2,81\% menor no experimento relativo). A diferença, porém, amplia-se à medida que mais atributos são incluídos: com seis atributos, a Silhueta média do experimento relativo é 40,22\% inferior à do original, e o experimento original apresentou Silhueta superior em todas as quantidades de atributos avaliadas.
+No experimento relativo, a Silhueta média também tendeu a decrescer com o aumento do número de atributos, embora não de forma monotônica (houve pequenas elevações com quatro, oito e dez atributos), e a melhor configuração utilizou igualmente um único atributo, com Silhueta média de 0,6480 e Davies-Bouldin médio de 0,5426. Já com um atributo, a qualidade geométrica do experimento relativo foi bem inferior à do original (Silhueta 29,10\% menor e Davies-Bouldin cerca de seis vezes maior), e o experimento original apresentou Silhueta superior em todas as quantidades de atributos avaliadas; com seis atributos, por exemplo, a Silhueta média do experimento relativo é 33,37\% inferior à do original.
 
-Diferentemente do experimento original, a seleção de atributos no experimento relativo foi menos estável. Nas dez repetições da configuração com um atributo, o RFE selecionou o P/L (\texttt{trailingPE}) em oito, a liquidez corrente (\texttt{currentRatio}) em uma e o ROE (\texttt{returnOnEquity}) em outra. Conforme o procedimento descrito no Capítulo 3, o modelo final adotou a seleção mais frequente, o P/L, e as demais foram tratadas como análise de sensibilidade (Seção \ref{sec:sensibilidade}).
+Diferentemente do experimento original, a seleção de atributos no experimento relativo não foi totalmente estável. Nas dez repetições da configuração com um atributo, o RFE selecionou a margem operacional (\texttt{operatingMargins}) em nove e o P/L (\texttt{trailingPE}) em uma. Conforme o procedimento descrito no Capítulo 3, o modelo final adotou a seleção mais frequente, a margem operacional, e a outra foi tratada como análise de sensibilidade (Seção \ref{sec:sensibilidade}).
 
-A Figura \ref{fig:rel_ranking} apresenta a ordem de eliminação do RFE no ajuste final: os primeiros indicadores eliminados foram a margem bruta, a liquidez corrente, a liquidez seca e a relação dívida/patrimônio, e os últimos a permanecer foram o P/VP, o P/L projetado e o P/L. A Figura \ref{fig:rel_dispersao} mostra a distribuição das ações no ajuste final ($K = 2$, Silhueta de 0,7530 e Davies-Bouldin de 0,4379). O Grupo 1 reuniu doze empresas com P/L elevado (WEGE3, BPAC11, KLBN11, EMBR3, RADL3, TOTS3, ENGI11, SMFT3, IGTI11, TAEE11, ALPA4 e EVEN3), cuja mediana de P/L (30,28) é cerca de 2,6 vezes a do Grupo 0 (11,87), enquanto o Grupo 0 concentrou as 57 ações restantes, entre elas Itaú Unibanco, Bradesco e Banco do Brasil. Trata-se, portanto, de uma separação por precificação, e não por solidez financeira.
+A Figura \ref{fig:rel_ranking} apresenta a ordem de eliminação do RFE no ajuste final: os primeiros indicadores eliminados foram a relação dívida/patrimônio, o EV/EBITDA, o P/L e o P/L projetado, e os últimos a permanecer foram o ROE, a margem líquida e a margem operacional. A Figura \ref{fig:rel_dispersao} mostra a distribuição das ações no ajuste final ($K = 2$, Silhueta de 0,6324 e Davies-Bouldin de 0,5938). O Grupo 0 reuniu onze empresas com margem operacional elevada (PETR4, ITUB4, SANB11, AXIA3, B3SA3, BBSE3, TAEE11, EGIE3, RAIL3, MULT3 e IGTI3), todas acima de 36\% e com mediana de 43,10\%, enquanto o Grupo 1 concentrou as 42 ações restantes, todas com margem operacional abaixo de 34\% e mediana de 14,76\%. O Grupo 0 reúne bancos (ITUB4 e SANB11), empresas de energia elétrica (AXIA3, TAEE11 e EGIE3), administradoras de \textit{shopping centers} (MULT3 e IGTI3), a B3, a BB Seguridade, a Petrobras e a Rumo, a maioria de setores cujos modelos de negócio tendem a produzir margens elevadas. Trata-se, portanto, de uma separação por eficiência operacional, uma das dimensões da solidez financeira adotadas neste trabalho, mas que também reflete diferenças estruturais entre setores.
 
 \begin{figure}[htbp]
     \centering
@@ -954,12 +960,12 @@ A Figura \ref{fig:rel_ranking} apresenta a ordem de eliminação do RFE no ajust
 
 \begin{figure}[htbp]
     \centering
-    \caption{Dispersão das ações nos dois grupos do experimento com indicadores relativos, ao longo do P/L normalizado}
+    \caption{Dispersão das ações nos dois grupos do experimento com indicadores relativos, ao longo da margem operacional normalizada}
     \label{fig:rel_dispersao}
     \includegraphics[width=0.85\textwidth]{imagens/relativo_dispersao_clusters.png}
 \end{figure}
 
-Na análise retrospectiva da valorização (2019--2024), o Grupo 0 (57 ações, sendo 49 com histórico completo) obteve média de 53,53\%, mediana de 22,79\% e desvio-padrão de 172,92\%, ao passo que o Grupo 1 (12 ações, 11 com histórico) registrou média de 83,13\%, mediana de 73,58\% e desvio-padrão de 109,06\% (diferença de $+29{,}60$ p.p., IC 95\% de Welch: $[-55{,}49;\ 114{,}69]$, $g$ de Hedges $= 0{,}1785$, $\eta^2 = 0{,}0050$). O Grupo 0 violou a normalidade no teste de Shapiro-Wilk ($p < 0{,}0001$), ao contrário do Grupo 1 ($p = 0{,}2606$), e o teste de Levene não indicou heterogeneidade de variâncias ($p = 0{,}9327$). Não houve diferença estatisticamente significativa pela ANOVA convencional ($p = 0{,}5899$), pela ANOVA de Welch ($p = 0{,}4790$) nem pelo teste de Kruskal-Wallis ($p = 0{,}1780$); o intervalo de confiança da diferença de médias inclui o zero. As Figuras \ref{fig:rel_val} e \ref{fig:rel_qq} ilustram a distribuição e os gráficos Q-Q desses retornos.
+Na análise retrospectiva da valorização (2019--2024), o Grupo 0 (11 ações) obteve média de 50,85\%, mediana de 16,60\% e desvio-padrão de 92,21\%, ao passo que o Grupo 1 (42 ações) registrou média de 28,86\%, mediana de 20,42\% e desvio-padrão de 94,44\% (diferença de médias, Grupo 1 menos Grupo 0, de $-21{,}99$ p.p., IC 95\% de Welch: $[-88{,}55;\ 44{,}57]$, $g$ de Hedges $= -0{,}2304$, $\eta^2 = 0{,}0093$). Os dois grupos violaram a normalidade no teste de Shapiro-Wilk (Grupo 0: $W = 0{,}6354$, $p = 0{,}0001$; Grupo 1: $W = 0{,}9447$, $p = 0{,}0417$), e o teste de Levene não indicou heterogeneidade de variâncias ($p = 0{,}2111$). Não houve diferença estatisticamente significativa pela ANOVA convencional ($p = 0{,}4930$), pela ANOVA de Welch ($p = 0{,}4938$) nem pelo teste de Kruskal-Wallis ($p = 0{,}6530$); o intervalo de confiança da diferença de médias inclui o zero. As Figuras \ref{fig:rel_val} e \ref{fig:rel_qq} ilustram a distribuição e os gráficos Q-Q desses retornos.
 
 \begin{figure}[htbp]
     \centering
@@ -986,26 +992,26 @@ Para investigar se algum dos experimentos produziu grupos com perfis de solidez 
   \label{tb:caracterizacao_isf}
   \begin{tabular}{lrrrr}
     \hline
-    \textbf{Indicador} & \textbf{Orig. G0 (61)} & \textbf{Orig. G1 (8)} & \textbf{Rel. G0 (57)} & \textbf{Rel. G1 (12)} \\
+    \textbf{Indicador} & \textbf{Orig. G0 (5)} & \textbf{Orig. G1 (48)} & \textbf{Rel. G0 (11)} & \textbf{Rel. G1 (42)} \\
     \hline
-    ROE mediano (\%)             & 12,86 & 12,59 & 12,84 & 17,86 \\
-    ROA mediano (\%)             &  4,93 &  2,20 &  4,54 &  5,44 \\
-    Margem líquida (\%)          &  9,73 & 19,36 & 11,15 &  9,99 \\
-    Margem operacional (\%)      & 17,50 & 24,39 & 17,50 & 18,73 \\
-    Liquidez corrente            &  1,48 &  1,48 &  1,48 &  1,63 \\
-    Liquidez seca                &  1,24 &  1,24 &  1,24 &  1,34 \\
-    Dívida/patrimônio (\%)       & 87,33 & 87,33 & 87,33 & 89,05 \\
+    ROE mediano (\%)             & 14,19 & 13,57 & 20,95 & 10,67 \\
+    ROA mediano (\%)             &  1,54 &  6,03 &  6,83 &  5,51 \\
+    Margem líquida (\%)          & 27,27 &  5,26 & 41,11 &  3,60 \\
+    Margem operacional (\%)      & 36,56 & 16,37 & 43,10 & 14,76 \\
+    Liquidez corrente            &  1,56 &  1,62 &  1,81 &  1,55 \\
+    Liquidez seca                &  1,20 &  1,23 &  1,28 &  1,17 \\
+    Dívida/patrimônio (\%)       & 82,82 & 82,82 & 82,82 & 82,82 \\
     \hline
-    ISF médio                    & 0,5185 & 0,4924 & 0,5107 & 0,5383 \\
-    ISF mediano                  & 0,5164 & 0,5179 & 0,5164 & 0,5513 \\
-    Desvio-padrão do ISF         & 0,1179 & 0,0866 & 0,1182 & 0,0960 \\
+    ISF médio                    & 0,4935 & 0,4603 & 0,5920 & 0,4298 \\
+    ISF mediano                  & 0,4808 & 0,4732 & 0,5602 & 0,4597 \\
+    Desvio-padrão do ISF         & 0,0239 & 0,1409 & 0,1241 & 0,1165 \\
     \hline
   \end{tabular}
 \end{table}
 
-Os resultados, sintetizados na Tabela \ref{tb:sintese_isf} e ilustrados nas Figuras \ref{fig:comp_isf} e \ref{fig:comp_dim_isf}, mostram que nenhum dos dois agrupamentos distingue as empresas pela solidez financeira. No experimento original, apesar da Silhueta elevada (0,7697), a partição explica apenas 0,54\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}0054$); a média ligeiramente menor do Grupo 1 (0,4924) decorre de um único caso extremo (Marfrig, com ISF de 0,2807), já que as medianas são praticamente iguais (0,5164 e 0,5179). As medianas idênticas de liquidez e de endividamento nos dois grupos refletem, em parte, a imputação pela mediana desses indicadores para os bancos.
+Os resultados, sintetizados na Tabela \ref{tb:sintese_isf} e ilustrados nas Figuras \ref{fig:comp_isf} e \ref{fig:comp_dim_isf}, mostram comportamentos distintos nos dois experimentos. No experimento original, apesar da Silhueta elevada (0,9140), a partição explica apenas 0,53\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}0053$): as medianas do ISF são praticamente iguais nos dois grupos (0,4808 e 0,4732), e a média ligeiramente maior do Grupo 0 (0,4935 contra 0,4603) reflete sobretudo a menor dispersão de um grupo de apenas cinco empresas. As medianas idênticas de endividamento em todos os grupos refletem a imputação pela mediana desse indicador para os bancos e para outras empresas sem a informação, o que também afeta a liquidez dos bancos.
 
-No experimento com indicadores relativos, a partição por P/L explica apenas 0,85\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}0085$). O Grupo 1 relativo apresenta ROE mediano mais alto (17,86\% contra 12,84\%), mas liquidez, endividamento e ISF médio próximos aos do Grupo 0 (0,5383 contra 0,5107). Assim, a restrição a indicadores relativos não alterou a conclusão: a seleção guiada pela Silhueta conduziu a um único indicador de precificação, que separa as empresas pelo múltiplo de mercado, e não pelos fundamentos.
+No experimento com indicadores relativos, a partição pela margem operacional explica 24,39\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}2439$). O Grupo 0 relativo apresenta ROE mediano mais alto (20,95\% contra 10,67\%), margem líquida muito superior (41,11\% contra 3,60\%), liquidez ligeiramente maior e ISF médio de 0,5920, contra 0,4298 no Grupo 1. Essa associação, contudo, deve ser interpretada com cautela: a margem operacional é um dos componentes da dimensão de eficiência do ISF (Equação \ref{eq:isf_e}) e é fortemente relacionada à margem líquida, que compõe a mesma dimensão, de modo que parte da diferença entre os grupos é mecânica. Além disso, como discutido na seção anterior, a separação por margem operacional reflete em boa medida diferenças estruturais entre setores.
 
 \begin{table}[htbp]
   \centering
@@ -1015,19 +1021,19 @@ No experimento com indicadores relativos, a partição por P/L explica apenas 0,
     \hline
     \textbf{Métrica} & \textbf{Experimento original} & \textbf{Indicadores relativos} \\
     \hline
-    Atributo selecionado                 & \texttt{totalCash} & \texttt{trailingPE} \\
-    Frequência da seleção nas repetições & 10/10  & 8/10 \\
+    Atributo selecionado                 & \texttt{totalDebt} & \texttt{operatingMargins} \\
+    Frequência da seleção nas repetições & 10/10  & 9/10 \\
     Número de grupos                     & 2      & 2 \\
-    Silhueta média (sweep)               & 0,7697 & 0,7489 \\
-    Davies-Bouldin médio (sweep)         & 0,4442 & 0,4317 \\
-    Silhueta (ajuste final)              & 0,7697 & 0,7530 \\
-    Davies-Bouldin (ajuste final)        & 0,4442 & 0,4379 \\
-    Maior ISF médio entre grupos         & 0,5185 & 0,5383 \\
-    Menor ISF médio entre grupos         & 0,4924 & 0,5107 \\
-    Eta-quadrado do ISF ($\eta^2_{\text{ISF}}$) & 0,0054 & 0,0085 \\
-    ANOVA convencional (valorização, $p$)       & 0,9413 & 0,5899 \\
-    ANOVA de Welch (valorização, $p$)           & 0,9088 & 0,4790 \\
-    Kruskal-Wallis (valorização, $p$)           & 0,5653 & 0,1780 \\
+    Silhueta média (sweep)               & 0,9140 & 0,6480 \\
+    Davies-Bouldin médio (sweep)         & 0,0885 & 0,5426 \\
+    Silhueta (ajuste final)              & 0,9140 & 0,6324 \\
+    Davies-Bouldin (ajuste final)        & 0,0885 & 0,5938 \\
+    Maior ISF médio entre grupos         & 0,4935 & 0,5920 \\
+    Menor ISF médio entre grupos         & 0,4603 & 0,4298 \\
+    Eta-quadrado do ISF ($\eta^2_{\text{ISF}}$) & 0,0053 & 0,2439 \\
+    ANOVA convencional (valorização, $p$)       & 0,4615 & 0,4930 \\
+    ANOVA de Welch (valorização, $p$)           & 0,6367 & 0,4938 \\
+    Kruskal-Wallis (valorização, $p$)           & 0,9031 & 0,6530 \\
     \hline
   \end{tabular}
 \end{table}
@@ -1059,46 +1065,47 @@ Como a seleção de atributos no experimento relativo variou entre as repetiçõ
     \hline
     \textbf{Atributo} & \textbf{Freq.} & \textbf{K} & \textbf{Grupos} & \textbf{Silhueta} & \textbf{$\eta^2_{\text{ISF}}$} & \textbf{K-W ($p$)} \\
     \hline
-    \texttt{trailingPE} (modelo final) & 8/10 & 2 & 57 / 12     & 0,7530 & 0,0085 & 0,1780 \\
-    \texttt{currentRatio}             & 1/10 & 2 & 55 / 14     & 0,7047 & 0,2245 & 0,0968 \\
-    \texttt{returnOnEquity}           & 1/10 & 3 & 4 / 61 / 4  & 0,7609 & 0,3187 & 0,1037 \\
+    \texttt{operatingMargins} (modelo final) & 9/10 & 2 & 11 / 42 & 0,6324 & 0,2439 & 0,6530 \\
+    \texttt{trailingPE}                      & 1/10 & 2 & 47 / 6  & 0,7978 & 0,0055 & 0,0024 \\
     \hline
   \end{tabular}
 \end{table}
 
-As seleções menos frequentes produziram valores de $\eta^2_{\text{ISF}}$ substancialmente maiores (0,2245 com a liquidez corrente e 0,3187 com o ROE). Esse aumento, contudo, deve ser interpretado com cautela: ambos os indicadores são componentes diretos do ISF (dimensões de liquidez e de rentabilidade, respectivamente), de modo que parte da associação é mecânica. Além disso, essas seleções ocorreram em apenas uma de dez repetições cada, e a partição baseada no ROE isola grupos extremos de apenas quatro empresas. Nenhuma das seleções produziu diferença estatisticamente significativa na valorização histórica ao nível de 5\%. A análise de sensibilidade reforça, portanto, que a relevância financeira dos grupos depende de qual indicador é retido, e não da qualidade geométrica medida pela Silhueta.
+As duas seleções produziram resultados opostos. A partição pelo P/L, observada em apenas uma das dez repetições, obteve Silhueta mais alta (0,7978) que a do modelo final (0,6324), mas praticamente não se associou ao ISF ($\eta^2_{\text{ISF}} = 0{,}0055$): ela isolou seis empresas com P/L elevado (EMBJ3, EQTL3, MBRF3, TAEE11, VALE3 e WEGE3, com mediana de P/L de 46,52, contra 11,65 nas demais). Já a partição pela margem operacional, de menor Silhueta, explicou 24,39\% da variabilidade do ISF, associação que, como discutido, é em parte mecânica. A análise de sensibilidade reforça, portanto, que a relevância financeira dos grupos depende de qual indicador é retido, e não da qualidade geométrica medida pela Silhueta.
+
+A partição pelo P/L foi também a única a apresentar diferença estatisticamente significativa na valorização histórica (Kruskal-Wallis $p = 0{,}0024$): as seis empresas de P/L elevado valorizaram-se em média 142,49\% (mediana de 105,16\%) entre 2019 e 2024, contra 19,50\% (mediana de 13,33\%) das demais. Esse resultado não deve ser interpretado como capacidade preditiva: o P/L foi medido no momento da coleta, posterior à janela de valorização, e tem o preço da ação no numerador, de modo que empresas cujas ações se valorizaram muito tendem, por construção, a apresentar P/L elevado hoje. Trata-se, portanto, de um efeito esperado do viés temporal descrito na Seção \ref{sec:coleta}, observado em uma única repetição e em um grupo de apenas seis empresas.
 
 \section{Discussão}
 
-Os resultados dos dois experimentos permitem responder diretamente à questão de pesquisa proposta. Em ambos, a seleção automática de atributos guiada pela Silhueta produziu agrupamentos geometricamente consistentes (Silhueta próxima de 0,75 a 0,77), mas sem relevância financeira: as partições explicaram menos de 1\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}0054$ no original e $0{,}0085$ no relativo). Três fatores explicam esse comportamento.
+Os resultados dos dois experimentos permitem responder diretamente à questão de pesquisa proposta. Em ambos, a seleção automática de atributos guiada pela Silhueta reduziu o agrupamento a um único atributo, mas os resultados financeiros foram distintos. No experimento original, a partição foi geometricamente muito bem separada (Silhueta de 0,9140), mas sem relevância financeira: explicou apenas 0,53\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}0053$). No experimento relativo, a partição do modelo final teve qualidade geométrica menor (Silhueta de 0,6324), mas explicou 24,39\% da variabilidade do ISF, associação em parte mecânica, por envolver um componente do próprio índice. Três fatores explicam esse comportamento.
 
-O primeiro é a distribuição fortemente assimétrica dos indicadores que acabam selecionados. No experimento original, poucas instituições financeiras e grandes companhias acumulam caixa muito superior ao das demais empresas; no relativo, um pequeno conjunto de empresas negocia a múltiplos de lucro muito acima da mediana. Mesmo após a winsorização iterativa e a normalização Min-Max, esses casos permanecem distantes do restante da amostra, formando um grupo isolado que a Silhueta avalia como bem separado.
+O primeiro é a distribuição fortemente assimétrica dos indicadores de porte. No experimento original, poucas instituições financeiras e a Petrobras acumulam dívida total muito superior à das demais empresas. Mesmo após a winsorização iterativa e a normalização Min-Max, esses casos permanecem distantes do restante da amostra, formando um grupo isolado que a Silhueta avalia como muito bem separado.
 
-O segundo é o critério utilizado na seleção automática de atributos. O RFE proposto mantém os atributos que maximizam a Silhueta, e a Silhueta privilegia grupos geometricamente bem separados, independentemente do significado financeiro dessa separação. Nos dois experimentos, a Silhueta média decresceu a cada atributo acrescentado, de modo que o critério conduziu a modelos com um único atributo: a seleção guiada exclusivamente pela métrica interna reduz a análise multidimensional, própria da análise fundamentalista, à variável isolada de distribuição mais assimétrica --- uma variável de porte (caixa total) no experimento original e um múltiplo de preço (P/L) no relativo. Isso confirma o alerta de \citeonline{cornish2007statistics} de que a escolha das variáveis precisa ter embasamento no domínio, pois o agrupamento pode ser dominado por variáveis pouco informativas para o objetivo do estudo.
+O segundo é o critério utilizado na seleção automática de atributos. O RFE proposto mantém os atributos que maximizam a Silhueta, e a Silhueta privilegia grupos geometricamente bem separados, independentemente do significado financeiro dessa separação. Nos dois experimentos, a Silhueta média tendeu a decrescer a cada atributo acrescentado, de modo que o critério conduziu a modelos com um único atributo: a seleção guiada exclusivamente pela métrica interna reduz a análise multidimensional, própria da análise fundamentalista, a uma variável isolada --- uma variável de porte (dívida total) no experimento original e um indicador de eficiência (margem operacional) no relativo. Isso confirma o alerta de \citeonline{cornish2007statistics} de que a escolha das variáveis precisa ter embasamento no domínio, pois o agrupamento pode ser dominado por variáveis pouco informativas para o objetivo do estudo.
 
-O terceiro fator é que a simples restrição a indicadores relativos não resolve o problema. A remoção das variáveis de porte reduziu pouco a separação geométrica na configuração com um atributo (Silhueta média de 0,7697 para 0,7489), mas a diferença cresce com o número de atributos, e o indicador retido passou a ser de precificação, igualmente desvinculado da solidez financeira. A análise de sensibilidade mostra que partições com maior relevância financeira só surgem quando o atributo retido é um componente do próprio ISF, como a liquidez corrente ou o ROE, situação pouco frequente nas repetições e que envolve sobreposição mecânica com o índice. Em nenhum dos cenários a diferença de valorização histórica (2019--2024) foi estatisticamente significativa, o que se explica pelo tamanho reduzido e desbalanceado da amostra, pela alta dispersão dos retornos e pelo caráter retrospectivo do delineamento.
+O terceiro fator é que a qualidade geométrica e a relevância financeira variaram em sentidos opostos. A remoção das variáveis de porte reduziu a separação geométrica (Silhueta média de 0,9140 para 0,6480 com um atributo) e, na maior parte das repetições, levou à retenção de um indicador ligado à solidez financeira, com associação moderada ao ISF. Na análise de sensibilidade, a única seleção alternativa, o P/L, produziu a partição de maior Silhueta do experimento relativo (0,7978) e praticamente nenhuma associação com o ISF. A restrição a indicadores relativos, portanto, aproximou os grupos da solidez financeira, mas não porque a Silhueta favoreça esse tipo de separação: o critério geométrico, por si só, não distingue uma partição financeiramente relevante de uma que não é. Quanto à valorização histórica (2019--2024), nenhum dos modelos finais apresentou diferença estatisticamente significativa, o que se explica pelo tamanho reduzido e desbalanceado da amostra, pela alta dispersão dos retornos e pelo caráter retrospectivo do delineamento; a única diferença significativa, na partição pelo P/L, é compatível com o viés temporal da comparação.
 
-Esses achados dialogam com a literatura revisada. Trabalhos como o de \citeonline{tekin2017classification} partiram deliberadamente de indicadores relativos selecionados pelo domínio (P/L, P/VP, \textit{dividend yield}, ROA e ROE) para obter grupos com perfis financeiros distintos, enquanto \citeonline{wu2020application} e \citeonline{nanda2010clustering} combinaram agrupamento com seleção de ativos baseada em retornos históricos e risco. O presente estudo complementa essa literatura ao evidenciar experimentalmente o descompasso entre a otimização puramente geométrica (via Silhueta) e a relevância fundamentalista (via ISF), e ao mostrar que esse descompasso persiste mesmo quando a entrada é restrita a indicadores relativos.
+Esses achados dialogam com a literatura revisada. Trabalhos como o de \citeonline{tekin2017classification} partiram deliberadamente de indicadores relativos selecionados pelo domínio (P/L, P/VP, \textit{dividend yield}, ROA e ROE) para obter grupos com perfis financeiros distintos, enquanto \citeonline{wu2020application} e \citeonline{nanda2010clustering} combinaram agrupamento com seleção de ativos baseada em retornos históricos e risco. O presente estudo complementa essa literatura ao evidenciar experimentalmente o descompasso entre a otimização puramente geométrica (via Silhueta) e a relevância fundamentalista (via ISF), e ao mostrar que a restrição a indicadores relativos pode aproximar os grupos da solidez financeira, sem que a qualidade geométrica seja um indicador confiável dessa aproximação.
 
 \chapter{Conclusão}
 
-Este trabalho investigou a aplicação de técnicas de aprendizado de máquina não supervisionado na identificação de grupos de empresas listadas na B3 com características fundamentalistas semelhantes, avaliando a relação entre a seleção de atributos, a qualidade geométrica dos agrupamentos e sua relevância financeira. Para isso, foi desenvolvido um \textit{pipeline} completo e reprodutível em Python que coleta 24 indicadores fundamentalistas de 69 ações via \textit{yfinance}, trata e normaliza os dados, seleciona atributos com uma adaptação não supervisionada do RFE, agrupa os ativos com o \textit{K-means}, caracteriza a solidez financeira por meio de um Índice de Solidez Financeira (ISF) e compara retrospectivamente a valorização histórica das ações entre 2019 e 2024 com verificação formal dos pressupostos estatísticos.
+Este trabalho investigou a aplicação de técnicas de aprendizado de máquina não supervisionado na identificação de grupos de empresas listadas na B3 com características fundamentalistas semelhantes, avaliando a relação entre a seleção de atributos, a qualidade geométrica dos agrupamentos e sua relevância financeira. Para isso, foi desenvolvido um \textit{pipeline} completo e reprodutível em Python que coleta 25 indicadores fundamentalistas de 53 ações da carteira teórica do Ibovespa de maio a agosto de 2019 via \textit{yfinance}, trata e normaliza os dados, seleciona atributos com uma adaptação não supervisionada do RFE, agrupa os ativos com o \textit{K-means}, caracteriza a solidez financeira por meio de um Índice de Solidez Financeira (ISF) e compara retrospectivamente a valorização histórica das ações entre 2019 e 2024 com verificação formal dos pressupostos estatísticos.
 
-Os objetivos específicos foram atendidos integralmente por meio da execução comparativa de dois experimentos. Em ambos, a Silhueta média decresceu com o aumento do número de atributos, e a configuração selecionada utilizou um único atributo. No experimento original (24 indicadores disponíveis), o atributo selecionado, em todas as dez repetições, foi o caixa total (\texttt{totalCash}), uma variável absoluta de porte, formando dois grupos bem separados geometricamente (Silhueta de 0,7697 e Davies-Bouldin de 0,4442), mas que explicaram apenas 0,54\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}0054$). No experimento complementar restrito a 13 indicadores financeiros relativos, o atributo mais frequentemente selecionado (oito de dez repetições) foi o P/L, com qualidade geométrica semelhante (Silhueta média de 0,7489 e Davies-Bouldin médio de 0,4317), mas que também não distinguiu as empresas pela solidez financeira ($\eta^2_{\text{ISF}} = 0{,}0085$). A análise de sensibilidade mostrou que partições com maior associação ao ISF surgem apenas quando o atributo retido é componente do próprio índice, o que ocorreu em poucas repetições.
+Os objetivos específicos foram atendidos integralmente por meio da execução comparativa de dois experimentos. Em ambos, a Silhueta média decresceu com o aumento do número de atributos, e a configuração selecionada utilizou um único atributo. No experimento original (25 indicadores disponíveis), o atributo selecionado, em todas as dez repetições, foi a dívida total (\texttt{totalDebt}), uma variável absoluta de porte, formando dois grupos muito bem separados geometricamente (Silhueta de 0,9140 e Davies-Bouldin de 0,0885) --- cinco grandes empresas, quatro delas bancos, contra as demais ---, mas que explicaram apenas 0,53\% da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0{,}0053$). No experimento complementar restrito a 13 indicadores financeiros relativos, o atributo mais frequentemente selecionado (nove de dez repetições) foi a margem operacional, com qualidade geométrica inferior (Silhueta média de 0,6480 e Davies-Bouldin médio de 0,5426), mas com associação moderada à solidez financeira ($\eta^2_{\text{ISF}} = 0{,}2439$), em parte mecânica, já que a margem operacional é componente do próprio índice. A análise de sensibilidade mostrou que a seleção alternativa, o P/L, produziu a partição de maior Silhueta do experimento relativo, mas sem associação com o ISF ($\eta^2_{\text{ISF}} = 0{,}0055$).
 
-Na análise retrospectiva da valorização histórica (2019--2024), após a verificação dos pressupostos pelos testes de Shapiro-Wilk, gráficos Q-Q e teste de Levene, nem a ANOVA convencional ($p = 0{,}9413$ no original; $p = 0{,}5899$ nos relativos), nem a ANOVA de Welch ($p = 0{,}9088$; $p = 0{,}4790$), nem o teste não paramétrico de Kruskal-Wallis ($p = 0{,}5653$; $p = 0{,}1780$) indicaram diferenças estatisticamente significativas entre os grupos ao nível de 5\%.
+Na análise retrospectiva da valorização histórica (2019--2024), após a verificação dos pressupostos pelos testes de Shapiro-Wilk, gráficos Q-Q e teste de Levene, nem a ANOVA convencional ($p = 0{,}4615$ no original; $p = 0{,}4930$ nos relativos), nem a ANOVA de Welch ($p = 0{,}6367$; $p = 0{,}4938$), nem o teste não paramétrico de Kruskal-Wallis ($p = 0{,}9031$; $p = 0{,}6530$) indicaram diferenças estatisticamente significativas entre os grupos dos modelos finais ao nível de 5\%. A única diferença significativa, observada na partição alternativa pelo P/L (Kruskal-Wallis $p = 0{,}0024$), é compatível com o viés temporal da comparação, pois o P/L medido após a janela incorpora a valorização passada das ações.
 
-A principal contribuição científica deste trabalho consiste em demonstrar experimentalmente que a maximização exclusiva de métricas internas de agrupamento, como a Silhueta, favorece configurações com poucos atributos e variáveis de distribuição fortemente assimétrica --- de porte econômico ou de precificação --- e não garante a seleção de atributos alinhados aos objetivos da análise fundamentalista, mesmo quando a entrada é restrita a indicadores relativos. A qualidade geométrica dos agrupamentos e sua relevância financeira constituem dimensões distintas de avaliação, evidenciando que a aplicação de aprendizado não supervisionado em finanças requer a combinação de critérios computacionais com critérios quantitativos fundamentados no domínio financeiro.
+A principal contribuição científica deste trabalho consiste em demonstrar experimentalmente que a maximização exclusiva de métricas internas de agrupamento, como a Silhueta, favorece configurações com poucos atributos e, quando variáveis de porte estão disponíveis, variáveis de distribuição fortemente assimétrica, e não garante a seleção de atributos alinhados aos objetivos da análise fundamentalista. A restrição a indicadores relativos aproximou os grupos da solidez financeira, mas a partição de maior Silhueta nesse cenário foi justamente a menos associada ao ISF. A qualidade geométrica dos agrupamentos e sua relevância financeira constituem, portanto, dimensões distintas de avaliação, evidenciando que a aplicação de aprendizado não supervisionado em finanças requer a combinação de critérios computacionais com critérios quantitativos fundamentados no domínio financeiro.
 
 \section{Limitações}
 
-O estudo apresenta algumas limitações relevantes. A amostra é reduzida (69 ações, das quais 60 com série completa de preços entre 2019 e 2024), resultando em grupos desbalanceados e baixo poder estatístico para detectar diferenças de retorno. A inclusão simultânea de duas classes de ações da mesma companhia (\texttt{ELET3} e \texttt{ELET6}) e a exposição comum dos ativos a fatores macroeconômicos violam parcialmente o pressuposto de independência das observações nos testes inferenciais.
+O estudo apresenta algumas limitações relevantes. A amostra é reduzida (53 ações), resultando em grupos desbalanceados e baixo poder estatístico para detectar diferenças de retorno. Como a amostra parte da carteira do Ibovespa de 2019 e exclui os onze ativos que deixaram de ter dados disponíveis até a coleta, há viés de sobrevivência; além disso, a composição da carteira foi obtida das prévias divulgadas pela B3, que podem diferir pontualmente da carteira final. A exposição comum dos ativos a fatores macroeconômicos viola parcialmente o pressuposto de independência das observações nos testes inferenciais.
 
 Os dados coletados pelo Yahoo Finance podem conter lacunas, e a imputação pela mediana — como no caso do EBITDA de instituições financeiras — e a mistura de setores com estruturas contábeis heterogêneas (bancos, utilidades públicas, indústria e varejo) podem influenciar a posição relativa de certos ativos.
 
 Uma limitação metodológica importante refere-se à diferença temporal entre os indicadores fundamentalistas e o histórico de preços: os indicadores refletem as informações disponíveis no momento da coleta, enquanto a valorização foi medida para a janela de 2019 a 2024. Caso fosse interpretada como validação preditiva, haveria viés temporal (\textit{look-ahead bias}); por isso, toda a análise de retorno tem caráter exclusivamente retrospectivo e exploratório.
 
-Do ponto de vista metodológico, o critério de seleção baseado na Silhueta favoreceu configurações com um único atributo nos dois experimentos, o que reduz o agrupamento à divisão de uma variável em faixas e limita o aproveitamento do caráter multidimensional dos dados. Além disso, no experimento com indicadores relativos, o atributo selecionado variou entre as repetições, e a relevância financeira dos grupos mostrou-se sensível a essa escolha (Seção \ref{sec:sensibilidade}).
+Do ponto de vista metodológico, o critério de seleção baseado na Silhueta favoreceu configurações com um único atributo nos dois experimentos, o que reduz o agrupamento à divisão de uma variável em faixas e limita o aproveitamento do caráter multidimensional dos dados. Além disso, no experimento com indicadores relativos, o atributo selecionado variou entre as repetições, e a relevância financeira dos grupos mostrou-se sensível a essa escolha (Seção \ref{sec:sensibilidade}). A associação do modelo final relativo com o ISF também é em parte mecânica, pois a margem operacional compõe o próprio índice.
 
 Embora tenha sido proposto um Índice de Solidez Financeira para complementar a caracterização dos agrupamentos, sua formulação apresenta caráter exploratório. A atribuição de pesos iguais às dimensões financeiras constitui uma escolha metodológica que pode influenciar os resultados. Além disso, a utilização de indicadores presentes na própria base de agrupamento não configura uma validação externa independente. Investigações futuras poderão avaliar diferentes mecanismos de ponderação, critérios setoriais e medidas externas de qualidade financeira.
 
@@ -1109,7 +1116,7 @@ Como continuidade desta pesquisa, sugere-se:
     \item investigar métodos de seleção de atributos que combinem métricas internas de qualidade dos agrupamentos com critérios quantitativos de solidez financeira, buscando agrupamentos simultaneamente consistentes sob as perspectivas geométrica e fundamentalista;
     \item tratar setores separadamente ou padronizar os indicadores dentro de cada setor econômico, evitando que diferenças contábeis estruturais (especialmente entre instituições financeiras e empresas não financeiras) distorçam os grupos e o ISF;
     \item avaliar diferentes esquemas de ponderação e análise de sensibilidade para o Índice de Solidez Financeira, bem como métricas externas independentes de qualidade creditícia ou operacional;
-    \item comparar o \textit{K-means} com outros algoritmos de agrupamento descritos na fundamentação teórica, como o \textit{K-medoids}, o DBSCAN e o agrupamento hierárquico, além de remover classes duplicadas de uma mesma empresa para preservar a independência amostral;
+    \item comparar o \textit{K-means} com outros algoritmos de agrupamento descritos na fundamentação teórica, como o \textit{K-medoids}, o DBSCAN e o agrupamento hierárquico;
     \item utilizar demonstrações financeiras históricas oficiais divulgadas à CVM medidas no início de múltiplas janelas temporais sucessivas, eliminando o \textit{look-ahead bias} e permitindo avaliar rigorosamente a capacidade preditiva dos agrupamentos.
 \end{itemize}
 
