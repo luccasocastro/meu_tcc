@@ -1,6 +1,6 @@
 # Relatório Final — Experimento com Indicadores Financeiros Relativos
 
-Gerado automaticamente em 08/12/2026 10:14.
+Gerado automaticamente em 09/12/2026 12:31.
 
 Este experimento utiliza exclusivamente os 13 indicadores financeiros relativos selecionados, mantendo o mesmo pipeline de limpeza, RFE, K-means, repetições e métricas do experimento original.
 
@@ -28,30 +28,30 @@ Este experimento utiliza exclusivamente os 13 indicadores financeiros relativos 
 | --- | --- |
 | Número de atributos do modelo final | 1 |
 | Número de grupos (k) | 2 |
-| Silhouette médio (sweep) | 0.7489 |
-| Davies-Bouldin médio (sweep) | 0.4317 |
-| Silhouette (ajuste final) | 0.7530 |
-| Davies-Bouldin (ajuste final) | 0.4379 |
-| Eta-quadrado do ISF | 0.0085 |
-| Valorização média geral no período | 58.95% |
-| p-valor ANOVA convencional | 0.5899 |
-| p-valor ANOVA de Welch | 0.4790 |
-| p-valor Kruskal-Wallis | 0.1780 |
+| Silhouette médio (sweep) | 0.6480 |
+| Davies-Bouldin médio (sweep) | 0.5426 |
+| Silhouette (ajuste final) | 0.6324 |
+| Davies-Bouldin (ajuste final) | 0.5938 |
+| Eta-quadrado do ISF | 0.2439 |
+| Valorização média geral no período | 33.43% |
+| p-valor ANOVA convencional | 0.4930 |
+| p-valor ANOVA de Welch | 0.4938 |
+| p-valor Kruskal-Wallis | 0.6530 |
 
 ## Resultados do sweep (1 a 10 atributos)
 
 | Nº de atributos | Silhouette (médio) | Davies-Bouldin (médio) |
 | --- | --- | --- |
-| 1 | 0.7489 | 0.4317 |
-| 2 | 0.6194 | 0.6655 |
-| 3 | 0.5592 | 0.8533 |
-| 4 | 0.5015 | 0.9633 |
-| 5 | 0.4575 | 1.1123 |
-| 6 | 0.3991 | 1.2326 |
-| 7 | 0.3795 | 1.2849 |
-| 8 | 0.3447 | 1.3072 |
-| 9 | 0.3354 | 1.4183 |
-| 10 | 0.3065 | 1.4315 |
+| 1 | 0.6480 | 0.5426 |
+| 2 | 0.5731 | 0.6856 |
+| 3 | 0.4753 | 0.8283 |
+| 4 | 0.5361 | 0.6000 |
+| 5 | 0.4948 | 0.7219 |
+| 6 | 0.4813 | 0.7948 |
+| 7 | 0.4095 | 0.9198 |
+| 8 | 0.4131 | 0.9294 |
+| 9 | 0.3852 | 0.9769 |
+| 10 | 0.3855 | 1.0070 |
 
 ![Silhouette e Davies-Bouldin por número de atributos](figures/silhouette_davies_bouldin.png)
 
@@ -59,13 +59,13 @@ Este experimento utiliza exclusivamente os 13 indicadores financeiros relativos 
 
 ## Modelo final selecionado
 
-- **Atributos utilizados:** trailingPE (selecionados em 8 de 10 repetições)
+- **Atributos utilizados:** operatingMargins (selecionados em 9 de 10 repetições)
 - **Número de grupos (k):** 2
-- **Silhouette:** 0.7530
-- **Davies-Bouldin:** 0.4379
+- **Silhouette:** 0.6324
+- **Davies-Bouldin:** 0.5938
 
-- **Grupo 0 (57 ações):** PETR4.SA, ITUB4.SA, VALE3.SA, ABEV3.SA, BBDC4.SA, ITSA4.SA, ELET3.SA, ELET6.SA, BBAS3.SA, B3SA3.SA, BBSE3.SA, SUZB3.SA, TIMS3.SA, EQTL3.SA, RENT3.SA, CPLE6.SA, GGBR4.SA, CMIG4.SA, EGIE3.SA, CMIN3.SA, MRFG3.SA, PRIO3.SA, BRFS3.SA, CGAS5.SA, HAPV3.SA, HYPE3.SA, LREN3.SA, MULT3.SA, BPAN4.SA, CSNA3.SA, CSAN3.SA, CYRE3.SA, GOAU3.SA, DIRR3.SA, FLRY3.SA, BEEF3.SA, BRAP4.SA, COGN3.SA, USIM5.SA, BRKM5.SA, GRND3.SA, JHSF3.SA, IRBR3.SA, CLSC3.SA, YDUQ3.SA, FESA4.SA, LIGT3.SA, BMGB4.SA, CAML3.SA, SEER3.SA, AZUL4.SA, AALR3.SA, AMAR3.SA, DOHL3.SA, CRPG5.SA, BRPR3.SA, CTSA3.SA
-- **Grupo 1 (12 ações):** WEGE3.SA, BPAC11.SA, KLBN11.SA, EMBR3.SA, RADL3.SA, TOTS3.SA, ENGI11.SA, SMFT3.SA, IGTI11.SA, TAEE11.SA, ALPA4.SA, EVEN3.SA
+- **Grupo 0 (11 ações):** PETR4.SA, ITUB4.SA, SANB11.SA, AXIA3.SA, B3SA3.SA, BBSE3.SA, TAEE11.SA, EGIE3.SA, RAIL3.SA, MULT3.SA, IGTI3.SA
+- **Grupo 1 (42 ações):** VALE3.SA, ABEV3.SA, WEGE3.SA, BBDC4.SA, ITSA4.SA, VIVT3.SA, KLBN11.SA, SBSP3.SA, BBAS3.SA, EMBJ3.SA, SUZB3.SA, TIMS3.SA, GGBR4.SA, EQTL3.SA, VBBR3.SA, UGPA3.SA, MOTV3.SA, CMIG4.SA, RENT3.SA, RADL3.SA, MBRF3.SA, HYPE3.SA, GOAU4.SA, CSAN3.SA, FLRY3.SA, LREN3.SA, CYRE3.SA, MGLU3.SA, BRAP4.SA, USIM5.SA, IRBR3.SA, ECOR3.SA, CSNA3.SA, COGN3.SA, MRVE3.SA, YDUQ3.SA, PCAR3.SA, BRKM5.SA, AMER3.SA, BHIA3.SA, QUAL3.SA, CVCB3.SA
 
 ![Dispersão dos grupos](figures/dispersao_clusters.png)
 
@@ -77,9 +77,8 @@ como análise de sensibilidade.
 
 | Atributos | Frequência | k | Tamanhos dos grupos | Silhouette | Davies-Bouldin | Eta² do ISF | Kruskal-Wallis (p) | Modelo final |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| trailingPE | 8/10 | 2 | 57 / 12 | 0.7530 | 0.4379 | 0.0085 | 0.1780 | sim |
-| currentRatio | 1/10 | 2 | 55 / 14 | 0.7047 | 0.5042 | 0.2245 | 0.0968 |  |
-| returnOnEquity | 1/10 | 3 | 4 / 61 / 4 | 0.7609 | 0.3100 | 0.3187 | 0.1037 |  |
+| operatingMargins | 9/10 | 2 | 11 / 42 | 0.6324 | 0.5938 | 0.2439 | 0.6530 | sim |
+| trailingPE | 1/10 | 2 | 47 / 6 | 0.7978 | 0.3060 | 0.0055 | 0.0024 |  |
 
 ![Tamanho de cada grupo](figures/tamanho_clusters.png)
 
@@ -87,23 +86,23 @@ como análise de sensibilidade.
 
 O ISF combina em escala normalizada $[0, 1]$ as quatro dimensões de solidez financeira:
 Rentabilidade ($R$), Eficiência Operacional ($E$), Liquidez ($L$) e Endividamento ($D = 1 - DP'$).
-Variabilidade do ISF explicada pelos grupos: $\eta^2_{\text{ISF}} = 0.0085$.
+Variabilidade do ISF explicada pelos grupos: $\eta^2_{\text{ISF}} = 0.2439$.
 
 | Indicador | Grupo 0 | Grupo 1 |
 | --- | --- | --- |
-| Número de ações | 57 | 12 |
-| ROE mediano (%) | 12.84 | 17.86 |
-| ROA mediano (%) | 4.54 | 5.44 |
-| Margem líquida (%) | 11.15 | 9.99 |
-| Margem operacional (%) | 17.50 | 18.73 |
-| Liquidez corrente | 1.48 | 1.63 |
-| Liquidez seca | 1.24 | 1.34 |
-| Dívida/patrimônio (%) | 87.33 | 89.05 |
-| P/L mediano | 11.87 | 30.28 |
-| P/VP mediano | 1.15 | 4.29 |
-| ISF médio | 0.5107 | 0.5383 |
-| ISF mediano | 0.5164 | 0.5513 |
-| Desvio-padrão do ISF | 0.1182 | 0.0960 |
+| Número de ações | 11 | 42 |
+| ROE mediano (%) | 20.95 | 10.67 |
+| ROA mediano (%) | 6.83 | 5.51 |
+| Margem líquida (%) | 41.11 | 3.60 |
+| Margem operacional (%) | 43.10 | 14.76 |
+| Liquidez corrente | 1.81 | 1.55 |
+| Liquidez seca | 1.28 | 1.17 |
+| Dívida/patrimônio (%) | 82.82 | 82.82 |
+| P/L mediano | 9.34 | 11.65 |
+| P/VP mediano | 1.71 | 1.08 |
+| ISF médio | 0.5920 | 0.4298 |
+| ISF mediano | 0.5602 | 0.4597 |
+| Desvio-padrão do ISF | 0.1241 | 0.1165 |
 
 ![Perfil fundamentalista médio por grupo](figures/perfil_fundamentalista.png)
 
@@ -113,21 +112,21 @@ Variabilidade do ISF explicada pelos grupos: $\eta^2_{\text{ISF}} = 0.0085$.
 
 | Grupo | Nº de ações | Valorização média (%) | Valorização mediana (%) | Desvio-padrão (%) |
 | --- | --- | --- | --- | --- |
-| Grupo 0 | 57 | 53.53 | 22.79 | 172.92 |
-| Grupo 1 | 12 | 83.13 | 73.58 | 109.06 |
+| Grupo 0 | 11 | 50.85 | 16.60 | 92.21 |
+| Grupo 1 | 42 | 28.86 | 20.42 | 94.44 |
 
 ### Verificação dos pressupostos e testes estatísticos
 
 | Teste | Estatística | p-valor |
 | --- | --- | --- |
-| Shapiro-Wilk — Grupo 0 (n=49) | 0.5566 | 0.0000 |
-| Shapiro-Wilk — Grupo 1 (n=11) | 0.9124 | 0.2606 |
-| Levene (centrado na mediana) | 0.0072 | 0.9327 |
-| ANOVA convencional | 0.2937 | 0.5899 |
-| ANOVA de Welch | 0.5180 | 0.4790 |
-| Kruskal-Wallis | 1.8140 | 0.1780 |
+| Shapiro-Wilk — Grupo 0 (n=11) | 0.6354 | 0.0001 |
+| Shapiro-Wilk — Grupo 1 (n=42) | 0.9447 | 0.0417 |
+| Levene (centrado na mediana) | 1.6037 | 0.2111 |
+| ANOVA convencional | 0.4768 | 0.4930 |
+| ANOVA de Welch | 0.4905 | 0.4938 |
+| Kruskal-Wallis | 0.2021 | 0.6530 |
 
-- **Contraste (Cluster 1 - Cluster 0):** diferença de médias = **+29.60 p.p.** (IC 95% Welch: [-55.49, 114.69]), Hedges' $g$ = **0.1785**, $\eta^2$ (valorização) = **0.0050**.
+- **Contraste (Cluster 1 - Cluster 0):** diferença de médias = **-21.99 p.p.** (IC 95% Welch: [-88.55, 44.57]), Hedges' $g$ = **-0.2304**, $\eta^2$ (valorização) = **0.0093**.
 
 ![Valorização real por grupo](figures/valorizacao_por_cluster.png)
 
@@ -139,14 +138,15 @@ Variabilidade do ISF explicada pelos grupos: $\eta^2_{\text{ISF}} = 0.0085$.
 
 ## Considerações finais
 
-Com base na execução do pipeline, entre as 10 configurações testadas (1 a 10 atributos), a que obteve o melhor silhouette médio usou **1 atributo(s)** (silhouette médio de **0.7489**, Davies-Bouldin médio de **0.4317**). O ajuste final, determinístico, aplicado a essa configuração formou **2 grupos** (silhouette **0.7530**, Davies-Bouldin **0.4379**).
+Com base na execução do pipeline, entre as 10 configurações testadas (1 a 10 atributos), a que obteve o melhor silhouette médio usou **1 atributo(s)** (silhouette médio de **0.6480**, Davies-Bouldin médio de **0.5426**). O ajuste final, determinístico, aplicado a essa configuração formou **2 grupos** (silhouette **0.6324**, Davies-Bouldin **0.5938**).
 
-Na avaliação pelo Índice de Solidez Financeira (ISF), a divisão em grupos explicou **0.85%** da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0.0085$). Considerando a valorização histórica das ações no período analisado, o **Grupo 1** teve a maior valorização média (**83.13%**), enquanto o **Grupo 0** teve a menor (**53.53%**), frente a uma valorização média geral de **58.95%** no período. Os testes estatísticos não indicaram diferença significativa na valorização entre os grupos (ANOVA p=0.5899; Welch p=0.4790; Kruskal-Wallis p=0.1780).
+Na avaliação pelo Índice de Solidez Financeira (ISF), a divisão em grupos explicou **24.39%** da variabilidade do ISF ($\eta^2_{\text{ISF}} = 0.2439$). Considerando a valorização histórica das ações no período analisado, o **Grupo 0** teve a maior valorização média (**50.85%**), enquanto o **Grupo 1** teve a menor (**28.86%**), frente a uma valorização média geral de **33.43%** no período. Os testes estatísticos não indicaram diferença significativa na valorização entre os grupos (ANOVA p=0.4930; Welch p=0.4938; Kruskal-Wallis p=0.6530).
 
 ## Limitações
 
-- **Amostra pequena:** a base final tem 69 ações, o que limita o poder estatístico dos testes e favorece grupos desbalanceados.
-- **Dependência entre observações:** a presença de duas classes de ações da Eletrobras (`ELET3.SA` e `ELET6.SA`) e a exposição comum a fatores macroeconômicos violam parcialmente o pressuposto de independência.
+- **Amostra pequena:** a base final tem 53 ações, o que limita o poder estatístico dos testes e favorece grupos desbalanceados.
+- **Viés de sobrevivência:** a amostra parte da carteira teórica do Ibovespa de maio a agosto de 2019, mas ações que deixaram de ser negociadas ou foram incorporadas até a coleta não têm dados no Yahoo Finance e ficaram de fora.
+- **Dependência entre observações:** a exposição comum das ações a fatores macroeconômicos viola parcialmente o pressuposto de independência.
 - **Viés temporal (*look-ahead bias*):** os indicadores fundamentalistas refletem a data da coleta, enquanto a valorização é retrospectiva (2019–2024), portanto a análise não avalia capacidade preditiva.
 - **Qualidade dos dados:** os indicadores vêm do Yahoo Finance (`yfinance`), com valores ausentes (como o EBITDA de bancos) imputados pela mediana e sem tratamento setorial específico.
 - **Caráter exploratório do ISF:** a atribuição de pesos iguais às quatro dimensões pode influenciar os resultados e, por utilizar indicadores presentes na própria base, o ISF não configura uma validação externa independente.

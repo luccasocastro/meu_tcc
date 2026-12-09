@@ -11,7 +11,7 @@ the most relevant features for clustering, then runs KMeans over many `k` and fe
 scoring each with silhouette and Davies-Bouldin indices to find the best stock groupings. Afterwards it
 computes actual price appreciation over a historical window to compare against the clusters found.
 
-Two experiments run side by side: the **original** one (all ~24 fundamentalist columns, including
+Two experiments run side by side: the **original** one (all ~25 fundamentalist columns, including
 absolute/scale variables like total cash and total debt) and a **relative-indicators** one (only the
 13 ratios in `config.RELATIVE_INDICATORS`). Clusters from both are characterized with a custom
 **Índice de Solidez Financeira (ISF)**, and a comparison report contrasts them. The thesis text itself
@@ -43,7 +43,10 @@ relative to the module file (via `Path(__file__)`), so this works regardless of 
 
 The pipeline lives under `codigo/src/`, split by pipeline stage:
 
-- **`config.py`** — the `TICKERS` list (iBovespa constituents, deduplicated) and
+- **`config.py`** — the sample: `IBOVESPA_MAI_AGO_2019` (the 66 assets of the May–Aug/2019 Ibovespa
+  theoretical portfolio), mapped to current tickers via `TICKERS_RENOMEADOS`, minus
+  `TICKERS_DESCARTADOS` (no yfinance data / delisted / merged) and `CLASSES_DUPLICADAS` (one share
+  class per company), yielding `TICKERS` (53 stocks); plus
   `RELATIVE_INDICATORS` (yfinance column → (label, category)) defining the relative experiment.
 - **`data_collection.py`** — `get_fundamental_data1` and `calcular_valorizacao`, both pulling data
   per-ticker from `yfinance`. Fetching is slow (rate-limited with `time.sleep(1)` per ticker) and flaky

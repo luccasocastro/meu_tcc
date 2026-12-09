@@ -1,32 +1,57 @@
-# Lista de tickers do iBovespa 1T/2025
-TICKERS = [
-    "PETR4.SA", "VALE3.SA", "ABEV3.SA", "ITUB4.SA", "BBDC4.SA",
-    "B3SA3.SA", "WEGE3.SA", "EQTL3.SA", "RADL3.SA", "BBAS3.SA",
-    "ITSA4.SA", "JBSS3.SA", "RENT3.SA", "HAPV3.SA", "LREN3.SA",
-    "SUZB3.SA", "KLBN11.SA", "GGBR4.SA", "ENBR3.SA", "CSNA3.SA",
-    "ELET3.SA", "TAEE11.SA", "CMIG4.SA", "BRKM5.SA", "EMBR3.SA",
-    "CPLE6.SA", "AZUL4.SA", "CCRO3.SA", "PRIO3.SA", "BRAP4.SA",
-    "GOLL4.SA", "YDUQ3.SA", "HYPE3.SA", "TIMS3.SA", "FLRY3.SA",
-    "CRFB3.SA", "MULT3.SA", "MRFG3.SA", "ALPA4.SA", "EGIE3.SA",
-    "BPAC11.SA", "BRML3.SA", "TOTS3.SA", "COGN3.SA", "USIM5.SA",
-    "CSAN3.SA", "BRFS3.SA", "IGTI11.SA", "SEER3.SA", "CIEL3.SA",
-    "AALR3.SA", "AMAR3.SA", "ALSO3.SA", "ARZZ3.SA", "BEEF3.SA",
-    "BBSE3.SA", "BIDI11.SA", "BIDI3.SA", "BIDI4.SA", "BMGB4.SA",
-    "BPAN4.SA", "BRDT3.SA", "BRPR3.SA", "BTOW3.SA",
-    "CAML3.SA", "CEPE3.SA", "CGAS5.SA", "CIEL3.SA", "CLSC3.SA",
-    "CMIN3.SA", "CNTO3.SA", "COGN3.SA", "CRPG5.SA", "CTSA3.SA",
-    "CYRE3.SA", "DIRR3.SA", "DOHL3.SA", "ELET6.SA", "ENGI11.SA",
-    "ESTC3.SA", "EVEN3.SA", "FESA4.SA", "FLRY3.SA", "FSA3.SA",
-    "GENI3.SA", "GNDI3.SA", "GOAU3.SA", "GRND3.SA", "GRAF3.SA",
-    "HGTX3.SA", "HYPE3.SA", "IGTA3.SA", "IRBR3.SA", "ITSA4.SA",
-    "JHSF3.SA", "KLBN11.SA", "LCAM3.SA", "LIGT3.SA", "LREN3.SA",
-    "SMFT3.SA"
+# Amostra: carteira teórica do Ibovespa vigente de 06/05/2019 a 30/08/2019 (66 ativos de
+# 63 empresas, composição da 1ª prévia divulgada pela B3 com base no pregão de 29/03/2019).
+IBOVESPA_MAI_AGO_2019 = [
+    "ABEV3", "AZUL4", "BTOW3", "B3SA3", "BBSE3", "BRML3", "BBDC3", "BBDC4", "BRAP4",
+    "BBAS3", "BRKM5", "BRFS3", "CCRO3", "CMIG4", "CIEL3", "CSAN3", "CVCB3", "CYRE3",
+    "ECOR3", "ELET3", "ELET6", "EMBR3", "ENBR3", "EGIE3", "EQTL3", "ESTC3", "FLRY3",
+    "GGBR4", "GOAU4", "GOLL4", "HYPE3", "IGTA3", "IRBR3", "ITSA4", "ITUB4", "JBSS3",
+    "KLBN11", "KROT3", "RENT3", "LAME4", "LREN3", "MGLU3", "MRFG3", "MRVE3", "MULT3",
+    "NATU3", "PCAR4", "PETR3", "PETR4", "BRDT3", "QUAL3", "RADL3", "RAIL3", "SBSP3",
+    "SANB11", "CSNA3", "SMLS3", "SUZB3", "TAEE11", "VIVT4", "TIMP3", "UGPA3", "USIM5",
+    "VALE3", "VVAR3", "WEGE3",
 ]
 
+# Mesma empresa negociada hoje com outro código: os dados são coletados pelo código atual.
+TICKERS_RENOMEADOS = {
+    "BTOW3": "AMER3",   # B2W -> Americanas
+    "CCRO3": "MOTV3",   # CCR -> Motiva
+    "ELET3": "AXIA3",   # Eletrobras -> Axia Energia
+    "EMBR3": "EMBJ3",   # Embraer
+    "ESTC3": "YDUQ3",   # Estácio -> Yduqs
+    "IGTA3": "IGTI3",   # Iguatemi
+    "KROT3": "COGN3",   # Kroton -> Cogna
+    "MRFG3": "MBRF3",   # Marfrig -> MBRF
+    "PCAR4": "PCAR3",   # GPA (conversão das PN em ON)
+    "BRDT3": "VBBR3",   # BR Distribuidora -> Vibra
+    "VIVT4": "VIVT3",   # Telefônica Brasil (conversão das PN em ON)
+    "TIMP3": "TIMS3",   # TIM Participações -> TIM S.A.
+    "VVAR3": "BHIA3",   # Via Varejo -> Casas Bahia
+}
 
-# Remove tickers repetidos mantendo a ordem original (a lista acima tinha duplicatas,
-# o que gerava linhas repetidas na base e inflava a contagem dos clusters).
-TICKERS = list(dict.fromkeys(TICKERS))
+# Ativos da carteira sem dados utilizáveis no Yahoo Finance na data da coleta.
+TICKERS_DESCARTADOS = {
+    "AZUL4": "sem dados no Yahoo Finance",
+    "ELET6": "sem dados no Yahoo Finance",
+    "GOLL4": "sem dados no Yahoo Finance",
+    "CIEL3": "fechou o capital",
+    "ENBR3": "fechou o capital",
+    "BRFS3": "incorporada pela Marfrig (MBRF3)",
+    "BRML3": "incorporada pela Aliansce Sonae",
+    "LAME4": "incorporada pela Americanas",
+    "SMLS3": "incorporada pela Gol",
+    "JBSS3": "migrou para a NYSE; no Brasil só há BDR, cotado em dólar",
+    "NATU3": "histórico de preços interrompido em 2019",
+}
+
+# Segunda classe de ações da mesma empresa: os dados fundamentalistas são idênticos aos da
+# classe mantida e duplicariam observações.
+CLASSES_DUPLICADAS = {"BBDC3": "BBDC4", "PETR3": "PETR4"}
+
+TICKERS = [
+    TICKERS_RENOMEADOS.get(t, t) + ".SA"
+    for t in IBOVESPA_MAI_AGO_2019
+    if t not in TICKERS_DESCARTADOS and t not in CLASSES_DUPLICADAS
+]
 
 
 RELATIVE_INDICATORS = {

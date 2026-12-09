@@ -680,8 +680,9 @@ enquanto o **Grupo {pior_cluster}** teve a menor \
 geral de **{kpis['valorizacao_media_geral']:.2f}%** no período. {interpretacao_anova}"""
 
 
-LIMITACOES = """- **Amostra pequena:** a base final tem 69 ações, o que limita o poder estatístico dos testes e favorece grupos desbalanceados.
-- **Dependência entre observações:** a presença de duas classes de ações da Eletrobras (`ELET3.SA` e `ELET6.SA`) e a exposição comum a fatores macroeconômicos violam parcialmente o pressuposto de independência.
+LIMITACOES = """- **Amostra pequena:** a base final tem {n_acoes} ações, o que limita o poder estatístico dos testes e favorece grupos desbalanceados.
+- **Viés de sobrevivência:** a amostra parte da carteira teórica do Ibovespa de maio a agosto de 2019, mas ações que deixaram de ser negociadas ou foram incorporadas até a coleta não têm dados no Yahoo Finance e ficaram de fora.
+- **Dependência entre observações:** a exposição comum das ações a fatores macroeconômicos viola parcialmente o pressuposto de independência.
 - **Viés temporal (*look-ahead bias*):** os indicadores fundamentalistas refletem a data da coleta, enquanto a valorização é retrospectiva (2019–2024), portanto a análise não avalia capacidade preditiva.
 - **Qualidade dos dados:** os indicadores vêm do Yahoo Finance (`yfinance`), com valores ausentes (como o EBITDA de bancos) imputados pela mediana e sem tratamento setorial específico.
 - **Caráter exploratório do ISF:** a atribuição de pesos iguais às quatro dimensões pode influenciar os resultados e, por utilizar indicadores presentes na própria base, o ISF não configura uma validação externa independente."""
@@ -862,7 +863,7 @@ Variabilidade do ISF explicada pelos grupos: $\\eta^2_{{\\text{{ISF}}}} = {kpis[
 
 ## Limitações
 
-{LIMITACOES}
+{LIMITACOES.format(n_acoes=sum(kpis["tamanho_clusters"].values()))}
 """
     output_path.write_text(conteudo, encoding="utf-8")
 
